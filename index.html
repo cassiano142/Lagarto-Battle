@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Lagarto Battle</title><link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#2a1450"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234a22b8'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle'%3E🦎%3C/text%3E%3C/svg%3E"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1450"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234a22b8'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle'%3E🦎%3C/text%3E%3C/svg%3E"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--ink:#fff;--acc:#39e04a;--f:'Lilita One',Impact,'Arial Black',sans-serif;color-scheme:dark}
 html,body{height:100%;margin:0;overflow:hidden;background:#2a1450;font-family:system-ui,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -311,4 +311,4 @@ $('v1').style.display='none';$('v2').style.display='none';$('v3').style.display=
 $('rkB').onclick=()=>{$('v3').style.display='none';$('v1').style.display='block';$('pnl').style.display='none'};
 $('rkG').onclick=()=>{au();snd('click');RKD=1;MOD=pm;$('v3').style.display='none';$('v1').style.display='block';startGame(Math.random()*1e9|0,0);msg('🏅 Rankeado: '+(MODS.find(x=>x[0]==MOD)||[0,''])[1])};
 document.body.classList.add('m');menuMode(1);buildInv();setW(-1);stat();requestAnimationFrame(loop);
-</script></body></html>
+</script><script>try{if('serviceWorker' in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}</script></body></html>
