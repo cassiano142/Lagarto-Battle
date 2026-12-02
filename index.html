@@ -60,6 +60,7 @@ h1{font-family:var(--f);font-weight:400;margin:14px 0 0;font-size:clamp(40px,11v
 .hr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.hr small{width:100%;font-size:12px}.hr .it{width:84px;flex:none}
 .it{border:3px solid #1a1030;border-radius:12px;background:#1a1030aa;color:#fff;font:400 13px var(--f);padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .it i{font-style:normal;font-size:26px}.it small{font:12px var(--f);opacity:.9}.it.on{border-color:#39e04a;background:#1d5a2a}.it.lk{opacity:.85}.it .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff}
+#v0 .big{font-size:24px;padding:4px 40px 8px}#v0 .big.bl{font-size:22px}
 </style></head><body>
 <div class="h" id="top"><div id="hpw"><div id="hp"></div></div><span id="al"></span><span id="wp"></span></div>
 <div class="h" id="zn"></div><div class="h" id="ch"></div><div class="h" id="msg"></div><div class="h" id="pr">[E] Abrir baú</div><div id="fl"></div>
@@ -67,8 +68,8 @@ h1{font-family:var(--f);font-weight:400;margin:14px 0 0;font-size:clamp(40px,11v
 <div id="bg"></div><div id="menu"><div id="mbar"><div class="pill"><span class="av">🦎</span>LAGARTO</div><div class="pill" id="st0"></div></div>
 <div id="side"><button class="sb" id="bi">🎒<small>Inventário</small></button><button class="sb" id="bs">🛒<small>Loja</small></button><button class="sb" id="snd">🔊<small>Som</small></button></div>
 <h1 id="tt">LAGARTO BATTLE</h1>
-<div id="card"><p id="sub"></p><div id="mode">⚔ BATTLE ROYALE · ilhas e paraquedas</div><div id="mm"><button class="big" id="go">SOLO</button><button class="big bl" id="mp">MULTIPLAYER</button><button class="big" id="rk" style="font-size:26px;background:linear-gradient(#b07cff,#6a2fd0);box-shadow:0 7px 0 #3a1a80,0 7px 0 4px #1a1030,0 14px 20px #0008">🏅 RANKEADO</button></div><small id="hint">PC: WASD, mouse, clique atira, E baú, Espaço pula/abre paraquedas, 1-4 armas, Q guarda (se o mouse não prender: segure o botão e arraste, ou use as setas) · Celular: esquerda anda, direita mira</small></div></div>
-<div id="pnl"><div class="pc" id="v1"><h2>MULTIPLAYER</h2>
+<div id="card"><p id="sub"></p><div id="mode">⚔ BATTLE ROYALE · ilhas e paraquedas</div><div id="mm"><button class="big" id="go">JOGAR</button></div><small id="hint">PC: WASD, mouse, clique atira, E baú, Espaço pula/abre paraquedas, 1-4 armas, Q guarda (se o mouse não prender: segure o botão e arraste, ou use as setas) · Celular: esquerda anda, direita mira</small></div></div>
+<div id="pnl"><div class="pc" id="v0" style="display:none;text-align:center"><h2>ESCOLHA O MODO</h2><div style="display:flex;flex-direction:column;gap:14px;align-items:center;padding:6px 0 14px"><button class="big" id="sg">SOLO</button><button class="big bl" id="mp">MULTIPLAYER</button><button class="big" id="rk" style="font-size:26px;background:linear-gradient(#b07cff,#6a2fd0);box-shadow:0 7px 0 #3a1a80,0 7px 0 4px #1a1030,0 14px 20px #0008">🏅 RANKEADO</button></div><button class="sm bl" id="v0x">Voltar</button></div><div class="pc" id="v1" style="display:none"><h2>MULTIPLAYER</h2>
 <div class="row"><input type="text" id="nk" maxlength="12" placeholder="Seu apelido"></div>
 <div class="row"><button class="sm" id="cr">Criar sala</button><label style="font-size:13px"><input type="checkbox" id="pb" checked> Pública (aparece na lista)</label></div>
 <div class="row"><input type="text" id="cin" maxlength="4" placeholder="CÓDIGO" style="text-transform:uppercase"><button class="sm bl" id="jn">Entrar</button></div>
@@ -227,7 +228,7 @@ const i=IS[Math.random()*IS.length|0],p=pt(i,6)||[i.x,i.z];Object.assign(P,{x:p[
 {const z=MOD=='gg'?1.7:MOD=='mn'?.55:1;[P.g,...bots.map(b=>b.g)].forEach(g=>{g.sz=z;g.scale.set(z,z,z)})}
 if(MOD=='nt'){const nc=0x0b0b2a;BGC.setHex(nc);FOG.color.setHex(nc);FOG.near=6;FOG.far=95;sky.material=new THREE.MeshBasicMaterial({color:nc,side:THREE.BackSide,fog:false,depthWrite:false});sm.visible=hl.visible=cg.visible=false;S.children.forEach(o=>{if(o.isLight)o.intensity*=.3});window.NL=new THREE.PointLight(0xffeeaa,1.6,48);S.add(NL)}
 state='play';T=0;kills=0;menuMode(0);document.body.classList.remove('m');$('bg').style.display='none';P.g.A1.rotation.x=0;$('menu').style.display='none';$('pnl').style.display='none';msg('Salte! Toque ⬆ ou Espaço para abrir o paraquedas 🪂');if(!touch){try{R.domElement.requestPointerLock()}catch(e){}setTimeout(()=>{if(state=='play'&&!document.pointerLockElement)msg('Para olhar: segure o botão do mouse e arraste, ou use as setas ←→↑↓')},3200)}}
-$('go').onclick=()=>{au();snd('click');RKD=0;MOD='';startGame(Math.random()*1e9|0,0)};
+$('sg').onclick=()=>{au();snd('click');RKD=0;MOD='';startGame(Math.random()*1e9|0,0)};$('go').onclick=()=>{au();snd('click');$('v1').style.display='none';$('v2').style.display='none';$('v3').style.display='none';$('v0').style.display='block';$('pnl').style.display='flex'};$('v0x').onclick=()=>$('pnl').style.display='none';
 // ---- multiplayer ----
 let RM=null,GR=null,rooms=[],myPeer=null,hostPeer=null,isHost=false,code='',PUB=1,lastL='',NK;try{NK=localStorage.getItem('lbn')}catch(e){}NK=NK||'Lagarto'+(100+Math.random()*899|0);
 (async()=>{try{if(window.claude&&claude.use)RM=await claude.use('room')}catch(e){}if(RM)RM.onPeers(ch=>{rooms=ch.peers.filter(p=>!p.isMe&&p.presence.rm&&p.presence.rm.s=='l').map(p=>p.presence.rm);drawRooms()},()=>{})})();
@@ -250,7 +251,7 @@ const d=$('pl');d.textContent='';ps.forEach(p=>{const e=document.createElement('
 $('stt').style.display=isHost?'':'none';$('mn2').textContent=isHost?'Compartilhe o código com os amigos ('+ps.length+'/8 na sala)':'Aguardando o anfitrião iniciar...';
 const L=JSON.stringify(PUB&&isHost&&RM?{c:code,n:NK,p:ps.length,s:'l'}:null);if(L!=lastL&&RM){lastL=L;RM.presence({rm:JSON.parse(L)}).catch(()=>{})}}
 $('stt').onclick=()=>{if(GR&&isHost)GR.presence({go:{s:[...code].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),t:Date.now()}}).catch(()=>{})};
-$('lv').onclick=leaveRoom;$('mp').onclick=()=>{au();snd('click');$('nk').value=NK;$('pnl').style.display='flex';mnote(RM?'':'Conectando...')};$('bk').onclick=()=>$('pnl').style.display='none';
+$('lv').onclick=leaveRoom;$('mp').onclick=()=>{au();snd('click');$('nk').value=NK;$('v0').style.display='none';$('v1').style.display='block';$('pnl').style.display='flex';mnote(RM?'':'Conectando...')};$('bk').onclick=()=>{$('v1').style.display='none';$('v0').style.display='block'};
 $('cr').onclick=()=>{NK=nick();joinRoom(mkCode(),1)};$('jn').onclick=()=>{NK=nick();joinRoom($('cin').value)};
 function mkRemote(p){const g=lagarto(((+p.presence.col||0x8a3fd6)&0xffffff)),b={rp:p.peer,alive:1,meshes:[],x:0,z:0};try{dress(g,p.presence.ac||{})}catch(e){}g.traverse(o=>{if(o.isMesh){o.userData.bot=b;b.meshes.push(o)}});const cv=document.createElement('canvas');cv.width=256;cv.height=64;const tx=new THREE.CanvasTexture(cv),tg=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,fog:false}));tg.scale.set(4,1,1);tg.position.y=3.9;g.add(tg);g.position.set(+p.presence.x||0,+p.presence.y||0,+p.presence.z||0);WG.add(g);return rp[p.peer]={g,b,cv,tx,nm:'',hp:-1}}
 function tag(r,nm,hp){if(r.nm==nm&&r.hp==hp)return;r.nm=nm;r.hp=hp;const c=r.cv.getContext('2d');c.clearRect(0,0,256,64);c.font='bold 26px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=5;c.strokeText(nm,128,24);c.fillText(nm,128,24);c.fillStyle='#0008';c.fillRect(48,36,160,12);c.fillStyle=hp>40?'#39e04a':'#f33';c.fillRect(50,38,156*Math.max(0,hp)/100,8);r.tx.needsUpdate=true}
@@ -307,8 +308,8 @@ chests.forEach(c=>{if(!c.open)c.g.rotation.y+=dt});sky.position.copy(C.position)
 $('rk').onclick=()=>{au();snd('click');const a=rk(),n=RK[a+1],m=MODS[Math.random()*MODS.length|0];pm=m[0];
 $('rkI').innerHTML='<div style="font-size:54px">'+RK[a][3]+'</div><div style="font:400 24px var(--f)">'+RK[a][1]+' · '+RK[a][2]+'</div><div>'+ST.rp+' RP'+(n?' · faltam '+(n[0]-ST.rp)+' para '+n[1]:' · NÍVEL MÁXIMO!')+'</div>';
 $('rkM').innerHTML='Modificador: <b>'+m[1]+'</b><br>'+m[2]+'<br><small>Vitória +45 RP · Top 3 +22 · Top 7 +8 · Abate +4 · Fora do top 7 −6<br>Chegue ao Legend e ganhe a roupa Lenda T1 👑</small>';
-$('v1').style.display='none';$('v2').style.display='none';$('v3').style.display='block';$('pnl').style.display='flex'};
-$('rkB').onclick=()=>{$('v3').style.display='none';$('v1').style.display='block';$('pnl').style.display='none'};
-$('rkG').onclick=()=>{au();snd('click');RKD=1;MOD=pm;$('v3').style.display='none';$('v1').style.display='block';startGame(Math.random()*1e9|0,0);msg('🏅 Rankeado: '+(MODS.find(x=>x[0]==MOD)||[0,''])[1])};
+$('v1').style.display='none';$('v2').style.display='none';$('v0').style.display='none';$('v3').style.display='block';$('pnl').style.display='flex'};
+$('rkB').onclick=()=>{$('v3').style.display='none';$('v0').style.display='block'};
+$('rkG').onclick=()=>{au();snd('click');RKD=1;MOD=pm;$('v3').style.display='none';$('v0').style.display='block';startGame(Math.random()*1e9|0,0);msg('🏅 Rankeado: '+(MODS.find(x=>x[0]==MOD)||[0,''])[1])};
 document.body.classList.add('m');menuMode(1);buildInv();setW(-1);stat();requestAnimationFrame(loop);
 </script><script>try{if('serviceWorker' in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}</script></body></html>
