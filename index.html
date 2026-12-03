@@ -67,6 +67,17 @@ h1{font-family:var(--f);font-weight:400;margin:14px 0 0;font-size:clamp(40px,11v
 #gol{position:fixed;left:0;right:0;top:20%;text-align:center;font:400 clamp(44px,12vw,92px) var(--f);color:#ffd21f;-webkit-text-stroke:3px #1a1030;paint-order:stroke fill;text-shadow:0 6px 0 #1a1030;z-index:60;display:none;pointer-events:none}#gol.on{animation:gp .55s ease-out}@keyframes gp{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
 #chg{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);width:min(60vw,260px);height:16px;border:3px solid #1a1030;border-radius:10px;background:#1a103099;z-index:55;display:none;overflow:hidden}#chgi{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dff6a,#ffd21f,#ff4a3a)}
 #rlt{display:flex;gap:10px;justify-content:center;margin:8px 0}.rw{flex:1;max-width:190px;text-align:center;font:400 13px var(--f);color:#ffd21f}.rl{height:132px;overflow:hidden;position:relative;border:4px solid #1a1030;border-radius:14px;background:#2b1763;margin-top:4px}.rl:after{content:'';position:absolute;left:0;right:0;top:44px;height:44px;border-top:3px solid #ffd21f;border-bottom:3px solid #ffd21f;pointer-events:none;box-shadow:0 0 14px #ffd21f88}.ri{height:44px;display:flex;align-items:center;justify-content:center;font:400 13px var(--f);color:#fff;white-space:nowrap;padding:0 4px;overflow:hidden}#rkG:disabled{opacity:.45;filter:grayscale(1)}
+@media (max-height:520px){
+#menu{padding:calc(env(safe-area-inset-top,0px) + 6px) calc(env(safe-area-inset-right,0px) + 10px) calc(env(safe-area-inset-bottom,0px) + 6px) calc(env(safe-area-inset-left,0px) + 10px)}
+.pill{font-size:14px;padding:2px 10px 2px 4px;border-width:2px}.av{width:26px;height:26px;font-size:14px;border-width:2px}
+h1{margin:0;font-size:clamp(28px,16vh,56px);-webkit-text-stroke:2px #1a1030;text-shadow:0 4px 0 #1a1030,0 6px 10px #0008}
+#side{top:calc(env(safe-area-inset-top,0px) + 44px);left:calc(env(safe-area-inset-left,0px) + 8px);gap:6px}
+.sb,#side{}.sb{width:52px!important;height:46px;font-size:18px;border-radius:10px;border-width:2px;box-shadow:0 3px 0 #0f2f7a}.sb small{font-size:9px}
+#mode{font-size:13px;margin-bottom:6px}
+.big{font-size:22px;padding:4px 40px 8px;border-width:3px;box-shadow:0 5px 0 #b36b00,0 5px 0 3px #1a1030,0 8px 12px #0008}.big.bl{font-size:18px}
+#mm{gap:8px}#hint{font-size:9px;margin-top:8px;max-height:2.4em;overflow:hidden}
+#card{max-width:min(520px,70vw)}
+}
 </style></head><body>
 <div class="h" id="top"><div id="hpw"><div id="hp"></div></div><span id="al"></span><span id="wp"></span></div>
 <div class="h" id="zn"></div><div class="h" id="zs" style="display:none"></div><div class="h" id="ch"></div><div class="h" id="msg"></div><div class="h" id="cdn"></div><div class="h" id="pr">[E] Abrir baú</div><div id="fl"></div><div id="gol"></div><div id="chg"><i id="chgi"></i></div>
@@ -669,4 +680,8 @@ if(!sp){if(b.tw<=0){b.tw=rnd(1.2,3);b.tx=rnd(-QW+2,QW-2);b.tz=s*rnd(3,QL-2)}mx=b
 const ml=Math.hypot(mx,mz);if(sp&&ml>.4){mx/=ml;mz/=ml;mv(b,mx*sp*dt,mz*sp*dt)}else sp=0;
 b.g.rotation.y=fc&&sp?Math.atan2(-mx,-mz):(b.tm?Math.PI:0);qClamp(b);b.g.position.set(b.x,sp?Math.abs(Math.sin(T*11+b.cd))*.12:0,b.z);anim(b.g,sp?1:0,T+b.cd)}
 document.body.classList.add('m');menuMode(1);buildInv();setW(-1);showName();stat();requestAnimationFrame(loop);
-</script><script>try{if('serviceWorker' in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}</script></body></html>
+</script><script>try{if('serviceWorker' in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}</script><script>
+(function(){var d=document.documentElement;function fs(){try{if(document.fullscreenElement||window.matchMedia('(display-mode: standalone)').matches)return;var r=d.requestFullscreen||d.webkitRequestFullscreen;if(r){var p=r.call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(function(){})}catch(e){}}catch(e){}}
+var go=document.getElementById('go');if(go)go.addEventListener('click',fs,true);})();
+</script>
+</body></html>
