@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.cassiano142.twa",
+        "sha256_cert_fingerprints": ["D2:DE:31:A9:33:21:7A:AD:F3:2C:1F:3B:87:7F:9D:27:7A:FE:8C:D6:FE:3E:D1:22:2C:47:8A:3D:B7:F4:1D:D3"]
+      }
+    }]
