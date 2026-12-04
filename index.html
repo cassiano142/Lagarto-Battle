@@ -78,6 +78,9 @@ h1{margin:0;font-size:clamp(28px,16vh,56px);-webkit-text-stroke:2px #1a1030;text
 #mm{gap:8px}#hint{font-size:9px;margin-top:8px;max-height:2.4em;overflow:hidden}
 #card{max-width:min(520px,70vw)}
 }
+.gpf{outline:4px solid #fff!important;outline-offset:-4px!important;box-shadow:inset 0 0 0 8px #39e04a,0 0 14px 5px #39e04a!important;filter:brightness(1.12);animation:gpp .7s ease-in-out infinite alternate}
+@keyframes gpp{from{box-shadow:inset 0 0 0 8px #39e04a,0 0 8px 2px #39e04a}to{box-shadow:inset 0 0 0 8px #39e04a,0 0 26px 10px #39e04a}}
+body.gp .b{display:none!important}
 </style></head><body>
 <div class="h" id="top"><div id="hpw"><div id="hp"></div></div><span id="al"></span><span id="wp"></span></div>
 <div class="h" id="zn"></div><div class="h" id="zs" style="display:none"></div><div class="h" id="ch"></div><div class="h" id="msg"></div><div class="h" id="cdn"></div><div class="h" id="pr">[E] Abrir baú</div><div id="fl"></div><div id="gol"></div><div id="chg"><i id="chgi"></i></div>
@@ -85,7 +88,7 @@ h1{margin:0;font-size:clamp(28px,16vh,56px);-webkit-text-stroke:2px #1a1030;text
 <div id="bg"></div><div id="menu"><div id="mbar"><div class="pill" id="acc" style="cursor:pointer"><span class="av">🦎</span>LAGARTO 💾</div><div class="pill" id="st0"></div></div>
 <div id="side"><button class="sb" id="bi">🎒<small>Inventário</small></button><button class="sb" id="bs">🛒<small>Loja</small></button><button class="sb" id="bpo">🎟<small>Passe</small></button><button class="sb" id="snd">🔊<small>Som</small></button></div>
 <h1 id="tt">LAGARTO BATTLE</h1>
-<div id="card"><p id="sub"></p><div id="mode">⚔ BATTLE ROYALE · ilhas e paraquedas</div><div id="mm"><button class="big" id="go">JOGAR</button></div><small id="hint">PC: WASD, mouse, clique atira, E baú, Espaço pula/abre paraquedas, 1-4 armas, Q guarda (se o mouse não prender: segure o botão e arraste, ou use as setas) · Celular: esquerda anda, direita mira</small></div></div>
+<div id="card"><p id="sub"></p><div id="mode">⚔ BATTLE ROYALE · ilhas e paraquedas</div><div id="mm"><button class="big" id="go">JOGAR</button></div><small id="hint">PC: WASD, mouse, clique atira, E baú, Espaço pula/abre paraquedas, 1-4 armas, Q guarda (se o mouse não prender: segure o botão e arraste, ou use as setas) · Celular: esquerda anda, direita mira · 🎮 Controle: analógico esq. anda, dir. mira, RT/RB atira, A pula, X baú, Y troca arma, B guarda · menus: D-pad/analógico + A, B volta</small></div></div>
 <div id="pnl"><div class="pc" id="v4" style="display:none"><h2>💾 MINHA CONTA</h2><div class="row"><input type="text" id="pn" maxlength="12" placeholder="Seu nome de jogador"></div><div class="row"><button class="sm" id="pns">Salvar nome</button></div><div class="nt" style="color:#fff;font-size:13px">Para jogar em outro celular: aqui gere seu código e guarde. No outro celular, cole o código e toque em Carregar. Moedas, rank e itens vêm juntos.</div><textarea id="sc" rows="4" placeholder="Seu código aparece aqui. Para carregar, cole aqui." style="width:100%;box-sizing:border-box;font:12px monospace;border-radius:10px;border:3px solid #1a1030;padding:6px;user-select:text;-webkit-user-select:text"></textarea><div class="row"><button class="sm" id="ag">Gerar código</button><button class="sm bl" id="ac2">Copiar</button></div><div class="row"><button class="sm bl" id="al">Carregar código</button><button class="sm bl" id="ax">Voltar</button></div><div class="nt" id="an"></div></div><div class="pc" id="v5" style="display:none"><h2 id="pkt">ESCOLHA O MODO</h2><div id="mpk"></div><button class="sm bl" id="m0">Voltar</button></div><div class="pc" id="v0" style="display:none;text-align:center"><h2>ESCOLHA O MODO</h2><div style="display:flex;flex-direction:column;gap:9px;align-items:center;padding:2px 0 10px"><button class="big" id="sg">SOLO</button><button class="big bl" id="mp">MULTIPLAYER</button><button class="big" id="rk" style="font-size:26px;background:linear-gradient(#b07cff,#6a2fd0);box-shadow:0 7px 0 #3a1a80,0 7px 0 4px #1a1030,0 14px 20px #0008">🏅 RANKEADO</button></div><button class="sm bl" id="v0x">Voltar</button></div><div class="pc" id="v1" style="display:none"><h2>MULTIPLAYER</h2>
 <div class="row"><input type="text" id="nk" maxlength="12" placeholder="Seu apelido"></div>
 <div class="row"><button class="sm" id="cr">Criar sala</button><label style="font-size:13px"><input type="checkbox" id="pb" checked> Pública (aparece na lista)</label></div>
@@ -309,7 +312,7 @@ const i=IS[Math.random()*IS.length|0],p=pt(i,6)||[i.x,i.z];Object.assign(P,{x:p[
 if(AM){P.hl=0;P.air=0;P.y=0;P.vy=0;{const R0=AM=='qm'?34:AM=='zn'?ZBS:AM=='fb'?20:26;let ix0=0,n0=1;if(mp&&GR){const q=GR.peers().filter(p=>p.presence.nm).sort((a,b)=>a.peer<b.peer?-1:1);n0=Math.max(1,q.length);ix0=Math.max(0,q.findIndex(p=>p.peer===myPeer));TM={};q.forEach((p,i)=>{TM[p.peer]=i%2})}P.tm=TMM()&&mp?ix0%2:(AM=='qt'?SQT:0);const a0=TMM()?(P.tm?4.71:1.57)+((ix0>>1)-((n0+1>>1)-1)/2)*.45:mp?ix0/n0*6.283+1.57:1.57;P.x=Math.cos(a0)*R0;P.z=Math.sin(a0)*R0;P.yaw=Math.atan2(P.x,P.z)}P.jw=0;P.g.visible=true;P.inv=AM=='fb'||AM=='qt'?[null,null,null,null]:TMM()?[{a:999},{a:999},{a:999},{a:999}]:[{a:999},null,null,null];setW(AM=='qm'||AM=='fb'||AM=='qt'?-1:0);if(TMM())dress(P.g,Object.assign({},EQ(),{sh:P.tm?'s1':'s2'}))}else{const a=(seed%628)/100,R=240,sp2=22;HL={g:mkHeli(),x0:-Math.cos(a)*R,z0:-Math.sin(a)*R,dx:Math.cos(a)*sp2,dz:Math.sin(a)*sp2,t:0,T:2*R/sp2,x:-Math.cos(a)*R,z:-Math.sin(a)*R,y:170};HL.g.rotation.y=Math.atan2(-HL.dx,-HL.dz);HL.g.position.set(HL.x,HL.y,HL.z);WG.add(HL.g);P.hl=1;P.jw=0;P.g.visible=false;P.x=HL.x;P.z=HL.z}
 {const z=MOD=='gg'?1.7:MOD=='mn'?.55:1;[P.g,...bots.map(b=>b.g)].forEach(g=>{g.sz=z;g.scale.set(z,z,z)})}
 if(MOD=='nt'){const nc=0x0b0b2a;BGC.setHex(nc);FOG.color.setHex(nc);FOG.near=6;FOG.far=95;sky.material=new THREE.MeshBasicMaterial({color:nc,side:THREE.BackSide,fog:false,depthWrite:false});sm.visible=hl.visible=cg.visible=false;S.children.forEach(o=>{if(o.isLight)o.intensity*=.3});window.NL=new THREE.PointLight(0xffeeaa,1.6,48);S.add(NL)}
-if(AM=='qm'){qmInit();document.body.classList.add('qmm');$('ch').style.display='none'}else{FB=null;qcd=0;cdShow('');document.body.classList.remove('qmm');$('ch').style.display=''}$('bF').textContent=AM=='fb'?'⚽':AM=='qt'?'🏐':'🔫';if(AM=='zn')znInit();if(AM=='fb'){fbInit();$('ch').style.display='none'}if(AM=='qt')qtInit();$('zs').style.display=AM=='zn'||AM=='fb'||AM=='qt'?'block':'none';state='play';T=0;kills=0;menuMode(0);document.body.classList.remove('m');$('bg').style.display='none';P.g.A1.rotation.x=0;$('menu').style.display='none';$('pnl').style.display='none';msg(AM=='qt'?'🏐 QUEIMADA TEAMS! '+(P.tm?'Você é do time 🔴 VERMELHO. ':'Você é do time 🔵 AZUL. ')+'Pegue uma bola no seu lado, segure 🏐 para mirar e solte para lançar (toque rápido = passe). Sem a bola, aperte 🏐 na hora certa para AGARRAR a bola do rival! Você é do time 🔵 AZUL!':AM=='qm'?'🔥 QUEIMADA! Rebata a bola de fogo (clique ou botão de tiro) e fique vivo!':AM=='fb'?'⚽ FUTEBOL 5v5! Corra até a bola para dominá-la. Segure ⚽ para carregar o chute (toque rápido = passe) e aperte perto do rival para roubar. Seu time: 🔵 AZUL! Posição: '+['meio-campo','⚡ atacante','🛡 zagueiro','🧤 goleiro'][FPOS|0]+'.':AM=='zn'?'🚩 ZONA ESTRATÉGICA! Conquiste mais bandeiras que o time inimigo em 3 minutos. Você é do time '+(P.tm?'🔴 VERMELHO':'🔵 AZUL')+'!':TMM()?(P.tm?'🔴 Você é do time VERMELHO! Elimine o time azul.':'🔵 Você é do time AZUL! Elimine o time vermelho.'):AM=='sn'?'🎯 DUELO DE SNIPER! Arena pequena, mire bem.':'🚁 Você está no helicóptero! Toque ⬆ ou aperte Espaço para pular!');if(!touch){try{R.domElement.requestPointerLock()}catch(e){}setTimeout(()=>{if(state=='play'&&!document.pointerLockElement)msg('Para olhar: segure o botão do mouse e arraste, ou use as setas ←→↑↓')},3200)}}
+if(AM=='qm'){qmInit();document.body.classList.add('qmm');$('ch').style.display='none'}else{FB=null;qcd=0;cdShow('');document.body.classList.remove('qmm');$('ch').style.display=''}$('bF').textContent=AM=='fb'?'⚽':AM=='qt'?'🏐':'🔫';if(AM=='zn')znInit();if(AM=='fb'){fbInit();$('ch').style.display='none'}if(AM=='qt')qtInit();$('zs').style.display=AM=='zn'||AM=='fb'||AM=='qt'?'block':'none';state='play';T=0;kills=0;menuMode(0);document.body.classList.remove('m');$('bg').style.display='none';P.g.A1.rotation.x=0;$('menu').style.display='none';$('pnl').style.display='none';msg(AM=='qt'?'🏐 QUEIMADA TEAMS! '+(P.tm?'Você é do time 🔴 VERMELHO. ':'Você é do time 🔵 AZUL. ')+'Pegue uma bola no seu lado, segure 🏐 para mirar e solte para lançar (toque rápido = passe). Sem a bola, aperte 🏐 na hora certa para AGARRAR a bola do rival! Você é do time 🔵 AZUL!':AM=='qm'?'🔥 QUEIMADA! Rebata a bola de fogo (clique ou botão de tiro) e fique vivo!':AM=='fb'?'⚽ FUTEBOL 5v5! Corra até a bola para dominá-la. Segure ⚽ para carregar o chute (toque rápido = passe) e aperte perto do rival para roubar. Seu time: 🔵 AZUL! Posição: '+['meio-campo','⚡ atacante','🛡 zagueiro','🧤 goleiro'][FPOS|0]+'.':AM=='zn'?'🚩 ZONA ESTRATÉGICA! Conquiste mais bandeiras que o time inimigo em 3 minutos. Você é do time '+(P.tm?'🔴 VERMELHO':'🔵 AZUL')+'!':TMM()?(P.tm?'🔴 Você é do time VERMELHO! Elimine o time azul.':'🔵 Você é do time AZUL! Elimine o time vermelho.'):AM=='sn'?'🎯 DUELO DE SNIPER! Arena pequena, mire bem.':'🚁 Você está no helicóptero! Toque ⬆ ou aperte Espaço para pular!');if(!touch){try{R.domElement.requestPointerLock()}catch(e){}setTimeout(()=>{if(state=='play'&&!document.pointerLockElement&&!GPU)msg('Para olhar: segure o botão do mouse e arraste, ou use as setas ←→↑↓')},3200)}}
 $('sg').onclick=()=>{au();snd('click');openPicker('SOLO: escolha o modo',id=>{const go2=()=>{RKD=0;MOD='';AM=id;$('v5').style.display='none';$('v0').style.display='block';startGame(Math.random()*1e9|0,0)};SQT=0;FPOS=0;
 if(id=='fb')optPick('⚽ ESCOLHA SUA POSIÇÃO',[['🎯','Meio-campo','Fica perto do centro e ajuda no ataque e na defesa.',0],['⚡','Atacante','Começa perto da bola, pronto para fazer gols.',1],['🛡','Zagueiro','Fica na defesa para roubar a bola dos rivais.',2],['🧤','Goleiro','Defende o gol: pega as bolas chutadas contra o seu time.',3]],v=>{FPOS=v;go2()});
 else if(id=='qt')optPick('🏐 ESCOLHA SEU TIME',[['🔵','Time Azul','Você começa no lado azul da quadra.',0],['🔴','Time Vermelho','Você começa no lado vermelho da quadra.',1]],v=>{SQT=v;go2()});
@@ -427,7 +430,7 @@ F.ig-=dt;F.sp=Math.min(60,F.sp+.8*dt);let t=F.tgt;if(!t||!isAl(t)){pickTarget(F,
 let ang=Math.atan2(F.vz,F.vx);const want=Math.atan2(t.z-F.z,t.x-F.x),da=Math.atan2(Math.sin(want-ang),Math.cos(want-ang)),tn=(2.4+F.sp*.06)*dt;ang+=cl(da,-tn,tn);F.vx=Math.cos(ang)*F.sp;F.vz=Math.sin(ang)*F.sp;F.x+=F.vx*dt;F.z+=F.vz*dt;const rr=Math.hypot(F.x,F.z);if(rr>47){F.x*=47/rr;F.z*=47/rr}F.y=1.5+Math.sin(T*8)*.15;qmDraw(F);
 for(const u of qmPl().filter(isAl)){if(u===F.ign&&F.ig>0)continue;const d=Math.hypot(u.x-F.x,u.z-F.z),yw=u===P?P.yaw:u.yaw,front=yw==null?1:((F.x-u.x)*-Math.sin(yw)+(F.z-u.z)*-Math.cos(yw)>-1);
 if(u.swt>0&&d<3.1&&front){qmDef(u);break}if(d<1.6){qmKill(u);break}}}
-function upd(dt){T+=dt;if(HL)updHeli(dt);P.yaw+=((k.ArrowLeft?1:0)-(k.ArrowRight?1:0))*2.2*dt;P.pitch=cl(P.pitch+((k.ArrowUp?1:0)-(k.ArrowDown?1:0))*1.2*dt,-.4,1.2);let ix=(k.KeyD?1:0)-(k.KeyA?1:0)+jx,iz=(k.KeyS?1:0)-(k.KeyW?1:0)+jz;if(P.dead>0){ix=0;iz=0}const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
+function upd(dt){T+=dt;if(HL)updHeli(dt);P.yaw+=((k.ArrowLeft?1:0)-(k.ArrowRight?1:0))*2.2*dt;P.pitch=cl(P.pitch+((k.ArrowUp?1:0)-(k.ArrowDown?1:0))*1.2*dt,-.4,1.2);let ix=(k.KeyD?1:0)-(k.KeyA?1:0)+jx+gpx,iz=(k.KeyS?1:0)-(k.KeyW?1:0)+jz+gpz;if(P.dead>0){ix=0;iz=0}const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
 const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),mvp=Math.min(1,l);
 P.jw-=dt;if(P.hl){P.x=HL.x;P.z=HL.z;P.y=HL.y-.5;P.vy=0;if(k.Space||P.jp){P.hl=0;P.jw=.7;P.vy=-3;P.g.visible=true;msg('Pulou! Toque ⬆ ou Espaço para abrir o paraquedas 🪂')}}else if(P.air){if((k.Space||P.jp)&&!P.ch&&!(P.jw>0)){P.ch=1;snd('chute')}const spd=P.ch?13:10;P.vy+=((P.ch?-6:-24)-P.vy)*Math.min(1,dt*2.5);P.y+=P.vy*dt;P.x+=(ix*cy+iz*sy)*spd*dt;P.z+=(-ix*sy+iz*cy)*spd*dt;if(P.y<45&&!P.ch){P.ch=1;snd('chute')}
 if(P.y<=0){P.y=0;P.vy=0;P.air=0;P.ch=0;if(!gy(P.x,P.z))snap(P);mv(P,0,0);msg('Aterrissou! Procure baús 📦')}}
@@ -684,6 +687,59 @@ const ps=QB.find(q=>q.fl==2&&q.tg===b);if(!sp&&ps){mx=ps.x-b.x;mz=ps.z-b.z;sp=4.
 if(!sp){if(b.tw<=0){b.tw=rnd(1.2,3);b.tx=rnd(-QW+2,QW-2);b.tz=s*rnd(3,QL-2)}mx=b.tx-b.x;mz=b.tz-b.z;sp=2.8}}}
 const ml=Math.hypot(mx,mz);if(sp&&ml>.4){mx/=ml;mz/=ml;mv(b,mx*sp*dt,mz*sp*dt)}else sp=0;
 b.g.rotation.y=fc&&sp?Math.atan2(-mx,-mz):(b.tm?Math.PI:0);qClamp(b);b.g.position.set(b.x,sp?Math.abs(Math.sin(T*11+b.cd))*.12:0,b.z);anim(b.g,sp?1:0,T+b.cd)}
+// ===== SUPORTE A CONTROLE (Gamepad API) =====
+let gpx=0,gpz=0,GPU=0;
+const GP={i:-1,pc:[],pl:[],blk:[],foc:null,has:0,fx:0,fy:0,fid:'',nd:null,nt:0,fire:0,jump:0,t:performance.now()};
+const gpShown=id=>{const e=$(id);return e&&e.getClientRects().length>0?e:null};
+const gpLayer=()=>gpShown('bp')||gpShown('sp')||gpShown('pnl')||gpShown('menu');
+const gpOk=e=>!e.disabled&&e.type!='hidden'&&!e.hidden&&e.getClientRects().length>0&&getComputedStyle(e).visibility!='hidden';
+const gpList=r=>[...r.querySelectorAll('button,input,select,textarea,#acc')].filter(gpOk);
+const gpDz=(x,y,p)=>{const m=Math.hypot(x,y);if(m<.15)return[0,0];const n=Math.min(1,(m-.15)/.85),s=Math.pow(n,p||1)/m;return[x*s,y*s]};
+function gpSet(e){if(GP.foc&&GP.foc!==e)GP.foc.classList.remove('gpf');GP.foc=e||null;GP.has=e?1:0;if(!e){GP.fid='';return}e.classList.add('gpf');try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}const r=e.getBoundingClientRect();GP.fx=r.left+r.width/2;GP.fy=r.top+r.height/2;GP.fid=e.id||''}
+function gpDef(root,L){const g=$('go');return g&&L.includes(g)?g:L[0]}
+function gpCur(L){if(!GP.has)return null;const c=GP.foc;if(c&&L.includes(c))return c;if(GP.fid){const e=$(GP.fid);if(e&&L.includes(e))return e}let b=null,bd=1e9;for(const e of L){const r=e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-GP.fx,r.top+r.height/2-GP.fy);if(d<bd){bd=d;b=e}}return b}
+function gpMove(dx,dy){const root=gpLayer();if(!root)return;const L=gpList(root);if(!L.length)return;const c=gpCur(L);if(!c){gpSet(gpDef(root,L));return}if(c!==GP.foc)gpSet(c);const r0=c.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;let b=null,bs=1e9;for(const e of L){if(e===c)continue;const r=e.getBoundingClientRect(),ox=r.left+r.width/2-cx,oy=r.top+r.height/2-cy,al=dx?ox*dx:oy*dy;if(al<4)continue;const pp=Math.abs(dx?oy:ox),s=al+pp*2.2;if(s<bs){bs=s;b=e}}if(b)gpSet(b)}
+function gpNav(dx,dy,now){if(!dx&&!dy){GP.nd=null;return}const key=dx+','+dy;if(GP.nd!==key){GP.nd=key;GP.nt=now+380;gpMove(dx,dy)}else if(now>=GP.nt){GP.nt=now+140;gpMove(dx,dy)}}
+function gpAct(e){const t=e.tagName;if(t=='SELECT'){e.focus();try{e.showPicker&&e.showPicker()}catch(x){}return}if(t=='TEXTAREA'||(t=='INPUT'&&e.type!='checkbox'&&e.type!='radio'&&e.type!='button')){e.focus();return}e.click()}
+function gpBack(ui){const a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){a.blur();return}let t=null;if(ui.id=='bp')t=$('bpx');else if(ui.id=='sp')t=$('sx');else if(ui.id=='pnl'){for(const id of['ax','m0','v0x','bk','lv','rkB']){const e=$(id);if(e&&e.getClientRects().length){t=e;break}}}if(t)t.click()}
+function gpTick(now){requestAnimationFrame(gpTick);
+const dt=Math.min(.05,(now-GP.t)/1e3);GP.t=now;
+const ps=navigator.getGamepads?navigator.getGamepads():[];let gp=null;
+for(const p of ps){if(!p||!p.connected)continue;if(!gp)gp=p;if(p.buttons.some(b=>b.pressed)||Math.abs(p.axes[0]||0)>.5||Math.abs(p.axes[1]||0)>.5)GP.i=p.index}
+if(GP.i>=0&&ps[GP.i]&&ps[GP.i].connected)gp=ps[GP.i];
+const ax=gp?gp.axes:[],bt=gp?gp.buttons:[],c=[];
+for(let i=0;i<17;i++){const b=bt[i];c[i]=!!b&&(b.pressed||b.value>.5)}
+for(let i=0;i<17;i++)if(!c[i])GP.blk[i]=0;
+const L2=gp?gpDz(ax[0]||0,ax[1]||0,1):[0,0],R2=gp?gpDz(ax[2]||0,ax[3]||0,2):[0,0];
+if(!GPU&&(c.some(v=>v)||L2[0]||L2[1]||R2[0]||R2[1])){GPU=1;document.body.classList.add('gp')}
+const ui=gp?gpLayer():null;
+if(ui){
+gpx=gpz=0;if(GP.fire){P.fh=0;GP.fire=0}if(GP.jump){P.jp=0;GP.jump=0}
+for(let i=0;i<17;i++)if(c[i])GP.blk[i]=1;
+if(GP.has&&!(GP.foc&&GP.foc.isConnected&&ui.contains(GP.foc)&&gpOk(GP.foc))){const L=gpList(ui);let n=null;if(GP.foc&&GP.foc.isConnected&&!ui.contains(GP.foc))n=gpDef(ui,L);else n=gpCur(L);gpSet(n||null)}
+else if(GP.has&&!GP.foc.classList.contains('gpf'))GP.foc.classList.add('gpf');
+if(c[0]&&!GP.pc[0]){if(GP.has&&GP.foc)gpAct(GP.foc);else gpMove(0,0)}
+if(c[1]&&!GP.pc[1])gpBack(ui);
+let dx=(c[15]?1:0)-(c[14]?1:0),dy=(c[13]?1:0)-(c[12]?1:0);
+if(!dx&&!dy){const a=ax[0]||0,b=ax[1]||0;if(Math.max(Math.abs(a),Math.abs(b))>.55){if(Math.abs(a)>Math.abs(b))dx=a>0?1:-1;else dy=b>0?1:-1}}
+gpNav(dx,dy,now)
+}else{
+if(GP.has)gpSet(null);GP.nd=null;
+if(gp&&state=='play'){
+const lv=i=>c[i]&&!GP.blk[i],ed=i=>lv(i)&&!GP.pl[i];
+gpx=L2[0];gpz=L2[1];
+if(R2[0]||R2[1]){P.yaw-=R2[0]*2.9*dt;P.pitch=cl(P.pitch-R2[1]*1.7*dt,-.4,1.2)}
+if(lv(7)||lv(5)){P.fh=1;GP.fire=1}else if(GP.fire){P.fh=0;GP.fire=0}
+if(lv(0)){P.jp=1;GP.jump=1}else if(GP.jump){P.jp=0;GP.jump=0}
+if(ed(2))openChest();
+if(ed(3)){for(let j=1;j<=4;j++){const i=(P.w+j)%4;if(P.inv[i]){setW(i);break}}}
+if(ed(1))setW(-1)
+}else{gpx=gpz=0;if(GP.fire){P.fh=0;GP.fire=0}if(GP.jump){P.jp=0;GP.jump=0}}
+}
+GP.pl=c.map((v,i)=>v&&!GP.blk[i]);GP.pc=c}
+addEventListener('pointerdown',()=>{if(GP.has)gpSet(null);document.body.classList.remove('gp');GPU=0},true);
+addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index==GP.i)GP.i=-1});
+requestAnimationFrame(gpTick);
 document.body.classList.add('m');menuMode(1);buildInv();setW(-1);showName();stat();requestAnimationFrame(loop);
 </script><script>try{if('serviceWorker' in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}</script><script>
 (function(){var d=document.documentElement;function fs(){try{if(document.fullscreenElement||window.matchMedia('(display-mode: standalone)').matches)return;var r=d.requestFullscreen||d.webkitRequestFullscreen;if(r){var p=r.call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(function(){})}catch(e){}}catch(e){}}
