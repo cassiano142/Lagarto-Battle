@@ -167,7 +167,7 @@ let WG=new THREE.Group();S.add(WG);
 const bx=(w,h,d,c,x,y,z,p=WG)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);p.add(m);return m};
 const sp=(r,c,x,y,z,p)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),M(c));m.position.set(x,y,z);p.add(m);return m};
 let ST={w:0,k:0};try{ST=JSON.parse(localStorage.getItem('lb')||'')||ST}catch(e){}ST=Object.assign({c:200,own:{},eq:{},ld:null,ws:{},rp:0},ST);let GF=1,MOD='',RKD=0,pm='',HL=null,AM='',TM={},PK=null,pmd='',SQT=0,FPOS=0;
-const MODES=[{id:'',i:'⚔',n:'Battle Royale',d:'Salte do helicóptero, saqueie os baús e seja o último vivo.'},{id:'qm',i:'🔥',n:'Queimada',d:'Rebata a bola de fogo e sobreviva.'},{id:'zn',i:'🚩',n:'Zona Estratégica',d:'5 contra 5: conquiste as 7 bandeiras em 3 minutos. Quem tiver mais áreas vence.'},{id:'fb',i:'⚽',n:'Futebol 5v5',d:'5 contra 5 em um estádio com torcida. 3 minutos, vence quem fizer mais gols.',solo:1},{id:'qt',i:'🏐',n:'Queimada Teams',d:'10 contra 10 em uma quadra dividida, com uma única bola para os dois times. Lance para queimar, passe para o time e agarre a bola no tempo certo. O time que sobreviver vence.',solo:1},{id:'hs',i:'🙈',n:'Esconde-Esconde',d:'4 rodadas alternando os papéis: esconda-se dos lagartos ou ache todos antes do tempo acabar. Vence quem ganhar mais rodadas.',solo:1}];
+const MODES=[{id:'',i:'⚔',n:'Battle Royale',d:'Salte do helicóptero, saqueie os baús e seja o último vivo.'},{id:'qm',i:'🔥',n:'Queimada',d:'Rebata a bola de fogo e sobreviva.'},{id:'zn',i:'🚩',n:'Zona Estratégica',d:'5 contra 5: conquiste as 7 bandeiras em 3 minutos. Quem tiver mais áreas vence.'},{id:'fb',i:'⚽',n:'Futebol 5v5',d:'5 contra 5 em um estádio com torcida. 3 minutos, vence quem fizer mais gols.',solo:1},{id:'qt',i:'🏐',n:'Queimada Teams',d:'10 contra 10 em uma quadra dividida, com uma única bola para os dois times. Lance para queimar, passe para o time e agarre a bola no tempo certo. O time que sobreviver vence.',solo:1},{id:'hs',i:'🙈',n:'Esconde-Esconde',d:'Labirinto cheio de árvores e muros! Vire um objeto para se esconder ou ache os lagartos disfarçados. 4 rodadas alternando os papéis.',solo:1}];
 const TMM=()=>AM==="zn"||AM==="fb"||AM==="qt",ZPOS=[[0,0],[-30,0],[30,0],[-17,-22],[17,-22],[-17,22],[17,22]],ZRD=7,ZBS=42,ZC=[0x2d7be0,0xe0392d],ZG=0xd0d0d0,ZY=0xffd43b,zk=new THREE.Color(),zk2=new THREE.Color(),zx=(x,z,m)=>AM=='zn'&&(ZPOS.some(p=>Math.hypot(x-p[0],z-p[1])<ZRD+m)||Math.hypot(x,Math.abs(z)-ZBS)<ZRD+m);let ZN=[],ZT=180,ztt='',zdraw=0,zlast='',znTxt='';
 const BALL={id:'qb',n:'Bola',d:100,r:.55,s:.01,m:999,c:0xff4a4a,sn:0,i:'🏐'};
 const RK=[[0,'Bronze','Filhote de Lagarto','🟤'],[120,'Prata','Lagartixa Esperta','⚪'],[300,'Ouro','Camaleão','🟡'],[560,'Platina','Jacaré do Pântano','🔷'],[730,'Esmeralda','Lagarto Esmeralda','🟢'],[900,'Diamante','Dragão de Komodo','💎'],[1300,'Mestre','Mestre Lagarto','🟣'],[1800,'Legend','Lenda Viva do Lagarto','👑']],rk=()=>{let i=0;RK.forEach((r,j)=>{if(ST.rp>=r[0])i=j});return i},MODS=[['g0','🌌 Gravidade Zero','Seus pulos viram voos longos!'],['hp','🐢 Pouca Vida','Todo mundo com só 50 de vida'],['zr','⚡ Zona Rápida','A zona fecha bem mais cedo'],['fg','🌫 Neblina','Quase não dá para ver longe'],['nt','🌙 Noite Escura','Tudo escuro: só você tem uma lanterna'],['gg','🦖 Lagartos Gigantes','Todo mundo fica enorme e fácil de acertar'],['mn','🐜 Lagartos Minis','Todo mundo fica minúsculo e difícil de acertar'],['ba','📦 Baús Turbo','Os baús dão munição x3'],['vl','💨 Super Velocidade','Você corre 50% mais rápido'],['bf','😡 Bots Furiosos','Os bots acertam muito mais'],['dd','💥 Dano Dobro','Você e os bots tomam o dobro de dano']];
@@ -240,15 +240,15 @@ function rock(x,z){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(rnd(1.5
 function chest(x,z){if(!gy(x,z))return;const g=new THREE.Group();g.position.set(x,0,z);bx(1.6,.9,1,0xc99a1e,0,.45,0,g);bx(1.7,.15,1.1,0x6b3b12,0,.1,0,g);bx(.25,.3,.1,0xffffff,0,.85,.55,g);const lid=new THREE.Mesh(new THREE.BoxGeometry(1.7,.35,1.1),new THREE.MeshLambertMaterial({color:0xffd43b,emissive:0x664400}));lid.position.y=1.05;g.add(lid);const beam=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,14,6),new THREE.MeshBasicMaterial({color:0xffe066,transparent:true,opacity:.35}));beam.position.y=7;g.add(beam);WG.add(g);chests.push({g,lid,beam,x,z,open:0})}
 let ring;
 function build(seed){S.remove(WG);WG=new THREE.Group();S.add(WG);solids=[];col=[];chests=[];IS=[];BR=[];bots=[];const MR=Math.random;Math.random=mkr(seed);
-try{IS.push({x:0,z:0,r:AM=='fb'?76:52,h:4,t:40,c:6});[38,42,36,44,40,38].forEach((r,i)=>{const a=i/6*6.283+rnd(-.15,.15),d=rnd(120,130);IS.push({x:Math.cos(a)*d,z:Math.sin(a)*d,r,h:2,t:22,c:3})});if(AM=='qm'||AM=='fb'||AM=='qt')IS.forEach(i=>{i.h=0;i.t=0;i.c=0});
+try{IS.push({x:0,z:0,r:AM=='fb'?76:52,h:4,t:40,c:6});[38,42,36,44,40,38].forEach((r,i)=>{const a=i/6*6.283+rnd(-.15,.15),d=rnd(120,130);IS.push({x:Math.cos(a)*d,z:Math.sin(a)*d,r,h:2,t:22,c:3})});if(AM=='qm'||AM=='fb'||AM=='qt')IS.forEach(i=>{i.h=0;i.t=0;i.c=0});if(AM=='hs'){IS[0].h=0;IS[0].t=0;IS[0].c=0}
 for(let i=1;i<7;i++)for(const j of[[0,i],[i,i%6+1]]){const a=IS[j[0]],b=IS[j[1]];BR.push({ax:a.x,az:a.z,bx:b.x,bz:b.z})}
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshLambertMaterial({color:0x2a8fd6,emissive:0x0a3a66}));sea.rotation.x=-Math.PI/2;sea.position.y=-4;WG.add(sea);
 for(const i of IS){const sd=new THREE.Mesh(new THREE.CylinderGeometry(i.r+3,i.r+1,6,48),M(0xe8d39a));sd.position.set(i.x,-3.05,i.z);WG.add(sd);const m=new THREE.Mesh(new THREE.CylinderGeometry(i.r,i.r*.85,6,48),[M(0x8a5a3a),M(0x5cb85c),M(0x6b4423)]);m.position.set(i.x,-3,i.z);WG.add(m)}
 for(const b of (AM=='qm'||AM=='fb'||AM=='qt'?[]:BR)){const dx=b.bx-b.ax,dz=b.bz-b.az,L=Math.hypot(dx,dz),a=-Math.atan2(dz,dx),mx=(b.ax+b.bx)/2,mz=(b.az+b.bz)/2;const r=bx(L,.25,6.4,0x4a4a55,mx,.12,mz);r.rotation.y=a;const l=bx(L,.02,.3,0xffd43b,mx,.26,mz);l.rotation.y=a;for(let k=1;k<L/20;k++){const t=k*20/L;bx(1.4,5,1.4,0x8a8a95,b.ax+dx*t,-2.5,b.az+dz*t)}}
 const hs=[];for(const i of IS){for(let k=0;k<i.h;k++){const p=pt(i,9);if(p&&!zx(p[0],p[1],12)&&!hs.some(h=>Math.hypot(h[0]-p[0],h[1]-p[1])<20)){hs.push(p);house(p[0],p[1]);chest(p[0]+7,p[1]+rnd(-2,2))}}
 for(let k=0;k<i.t;k++){const p=pt(i,4);if(p&&!zx(p[0],p[1],4)&&!hs.some(h=>Math.hypot(h[0]-p[0],h[1]-p[1])<10))tree(p[0],p[1])}
-for(let k=0;k<(AM=='qm'||AM=='fb'||AM=='qt'?0:4);k++){const p=pt(i,5);if(p&&!zx(p[0],p[1],4))rock(p[0],p[1])}for(let k=0;k<i.c;k++){const p=pt(i,3);if(p)chest(p[0],p[1])}}
-const N=AM=='qm'||AM=='fb'||AM=='qt'?1:1800,im=new THREE.InstancedMesh(new THREE.ConeGeometry(.12,.7,4),new THREE.MeshLambertMaterial({color:0xffffff}),N),d=new THREE.Object3D(),c=new THREE.Color(),gs=[0x3f9c4a,0x6fc24a,0x8cc455,0x2f8a55];
+for(let k=0;k<(AM=='qm'||AM=='fb'||AM=='qt'||AM=='hs'&&i===IS[0]?0:4);k++){const p=pt(i,5);if(p&&!zx(p[0],p[1],4))rock(p[0],p[1])}for(let k=0;k<i.c;k++){const p=pt(i,3);if(p)chest(p[0],p[1])}}
+if(AM=='hs')hsMaze();const N=AM=='qm'||AM=='fb'||AM=='qt'?1:1800,im=new THREE.InstancedMesh(new THREE.ConeGeometry(.12,.7,4),new THREE.MeshLambertMaterial({color:0xffffff}),N),d=new THREE.Object3D(),c=new THREE.Color(),gs=[0x3f9c4a,0x6fc24a,0x8cc455,0x2f8a55];
 for(let i=0;i<N;i++){const p=pt(IS[Math.random()*7|0],3.5)||[0,0];d.position.set(p[0],.3,p[1]);d.rotation.set(rnd(-.2,.2),rnd(0,3),rnd(-.2,.2));d.scale.setScalar(rnd(.7,1.8));d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,c.setHex(gs[i%4]))}WG.add(im);
 const M2=AM=='qm'?1:400,fm=new THREE.InstancedMesh(new THREE.SphereGeometry(.18,6,5),new THREE.MeshLambertMaterial({color:0xffffff}),M2),fc=[0xffe066,0xff6ab8,0xffffff,0xff7a45,0xb07cff];
 for(let i=0;i<M2;i++){const p=pt(IS[Math.random()*7|0],3.5)||[0,0];d.position.set(p[0],.35,p[1]);d.rotation.set(0,0,0);d.scale.setScalar(rnd(.8,1.4));d.updateMatrix();fm.setMatrixAt(i,d.matrix);fm.setColorAt(i,c.setHex(fc[i%5]))}WG.add(fm);
@@ -256,7 +256,7 @@ ring=new THREE.Mesh(new THREE.CylinderGeometry(1,1,70,64,1,true),new THREE.MeshB
 function spawnBots(){bots=[];for(let i=0;i<(AM=='qt'?19:AM=='zn'?9:AM=='fb'?9:AM?7:14);i++){const tmx=i<(AM=='qt'?9:AM=='zn'?4:AM=='fb'?4:3)?SQT:1-SQT,g=lagarto(TMM()?(tmx?0xe0392d:0x2d7be0):new THREE.Color().setHSL(Math.random(),.6,.5).getHex()),isl=IS[Math.random()*7|0],p=pt(isl,6)||[isl.x,isl.z],b={g,tm:tmx,gt:0,rt:0,zi:null,hp:MOD=='hp'?50:100,cd:rnd(1,2),alive:1,meshes:[],air:1,hw:rnd(2,18),y:rnd(110,170),x:p[0]+rnd(-35,35),z:p[1]+rnd(-35,35),tx:p[0],tz:p[1]};g.gun.material=M(W[i%W.length].c);g.traverse(o=>{if(o.isMesh){o.userData.bot=b;b.meshes.push(o)}});if(AM){b.air=0;b.hw=0;b.y=0;const a=TMM()||AM=='zn'?(tmx?4.71:1.57)+rnd(AM=='zn'?-.3:-.6,AM=='zn'?.3:.6):i/7*6.283,rr=AM=='zn'?ZBS:TMM()?24:30;b.x=Math.cos(a)*rr;b.z=Math.sin(a)*rr;b.tx=b.x;b.tz=b.z;g.position.set(b.x,0,b.z)}else{g.position.set(b.x,999,b.z);g.visible=false}WG.add(g);bots.push(b)}}
 const BGC=S.background,FOG=S.fog,pad=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2.1,.3,32),new THREE.MeshBasicMaterial({color:0xffc400}));pad.position.set(0,-.15,0);S.add(pad);
 for(const [r,c,o] of [[2.9,0x7a2fe0,.35],[2.1,0xb77cff,.3]]){const au=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:THREE.BackSide}));au.position.set(0,2.4,.9);pad.add(au)}
-function menuMode(on){WG.visible=!on;sky.visible=!on;pad.visible=on;S.background=on?null:BGC;S.fog=on?null:FOG}
+function menuMode(on){if(on&&$('hsb'))$('hsb').style.display='none';WG.visible=!on;sky.visible=!on;pad.visible=on;S.background=on?null:BGC;S.fog=on?null:FOG}
 let AC,mute=0,fs=0,mu=0;
 function stat(){$('st0').textContent='🪙 '+ST.c+' · '+RK[rk()][3]+' '+ST.rp+' RP · ☠ '+ST.k+' · 🎟 Nv'+bpLv()}function save(w){ST.w+=w?1:0;ST.k+=kills;try{localStorage.setItem('lb',JSON.stringify(ST))}catch(e){}}
 function au(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.state=='suspended'&&AC.resume()}catch(e){}}
@@ -535,34 +535,63 @@ const a=P.inv[P.w];invUpd();$('hp').style.width=Math.max(0,P.hp)/(P.mh||100)*100
 const alive=MP?Object.values(rp).filter(r=>r.b.alive).length+1:bots.filter(b=>b.alive).length+1;$('al').textContent=AM=='hs'?'🏆 '+HS.w[0]+' × '+HS.w[1]:AM=='qt'?'🏐 10 × 10':AM=='fb'?'⚽ 5 × 5':AM=='zn'?'☠ '+kills:'🦎 '+alive+' vivos | ☠ '+kills;
 $('zn').textContent=AM=='hs'?HS.txt:AM=='qt'?qtHint:AM=='fb'?(fbTxt||fbHint):AM=='zn'?znTxt:AM=='qm'&&FB?(qcd>0?'Prepare-se! A bola de fogo sai em '+Math.ceil(qcd)+'s':'🔥 Velocidade da bola: '+Math.round(FB.sp*3.6)+' km/h'):P.hl?'🚁 Toque ⬆ ou Espaço para pular!':P.air?'🪂 Altura: '+Math.round(P.y)+' m':out?'⚠ Você está fora da zona! Corra para o centro':'Zona segura: '+Math.round(Zr)+' m'}
 
-const HS={w:[0,0],txt:'',ann:'',r:0,role:0,ph:0,t:0};let hsLx=0,hsLz=0,hsPv=0;
-const hsSpots=()=>col.filter(c=>Math.hypot(c.x,c.z)<50&&c.r>.6);
-function hsInit(){HS.r=0;HS.w=[0,0];HS.txt='';ztt='';zdraw=0;$('ch').style.display='none';bots.forEach(b=>b.g.gun.visible=false);hsRound()}
-function hsRound(){HS.role=HS.r%2;HS.ph=0;HS.t=15;HS.ann='🙈 Rodada '+(HS.r+1)+'/4: '+(HS.role?'você PROCURA! Os lagartos estão se escondendo...':'você SE ESCONDE! Corra para um esconderijo!');
-const sp=hsSpots().sort(()=>Math.random()-.5);P.x=rnd(-8,8);P.z=rnd(-8,8);P.yaw=rnd(0,6.28);mv(P,0,0);P.dead=0;
-bots.forEach((b,i)=>{b.alive=1;if(b.g.parent!==WG)WG.add(b.g);b.g.visible=true;b.sk=!HS.role&&i==0;b.ch=0;b.gt=rnd(2,5);b.mvr=Math.random()<.3;b.x=rnd(-14,14);b.z=rnd(-14,14);mv(b,0,0);b.hs=null;b.tx=b.x;b.tz=b.z;
-if(!b.sk&&sp.length){const c=sp[i%sp.length],a=Math.atan2(c.z,c.x);b.hs={x:c.x+Math.cos(a)*(c.r+1.2),z:c.z+Math.sin(a)*(c.r+1.2)}}})}
+let HM=null;
+function hsProp(k){const n=col.length,sn=solids.length;let g;
+if(k==0){tree(0,0);g=WG.children[WG.children.length-1]}
+else if(k==1){rock(0,0);g=WG.children[WG.children.length-1];g.scale.setScalar(.7)}
+else if(k==2){g=new THREE.Group();bx(1.8,1.8,1.8,0xb8863b,0,.9,0,g);bx(1.9,.25,1.9,0x7a4f2b,0,.4,0,g);bx(1.9,.25,1.9,0x7a4f2b,0,1.4,0,g);WG.add(g)}
+else{g=new THREE.Mesh(new THREE.SphereGeometry(1.2,10,8),MF(0x3f9c4a));g.position.y=1;g.scale.y=.85;WG.add(g)}
+col.length=n;solids.length=sn;g.userData.y0=g.position.y;return g}
+function hsCC(x,z){const N=HM.N,C=HM.C,h=N*C/2,f=v=>Math.max(0,Math.min(N-1,Math.floor((v+h)/C)));return[-h+(f(x)+.5)*C,-h+(f(z)+.5)*C,f(x)*N+f(z)]}
+function hsNav(x,z,tx,tz){const s=hsCC(x,z)[2],t=hsCC(tx,tz)[2];if(s==t)return{x:tx,z:tz};const d=new Array(HM.N*HM.N).fill(-1),q=[t];d[t]=0;
+for(let n=0;n<q.length;n++)for(const m of HM.a[q[n]])if(d[m]<0){d[m]=d[q[n]]+1;q.push(m)}
+const n=HM.a[s].find(m=>d[m]>=0&&d[m]<d[s]);if(n==null)return{x:tx,z:tz};const h=HM.N*HM.C/2;return{x:-h+((n/HM.N|0)+.5)*HM.C,z:-h+((n%HM.N)+.5)*HM.C}}
+function hsHp(c){const q=hsCC(c.x,c.z),dx=q[0]-c.x,dz=q[1]-c.z,d=Math.hypot(dx,dz)||1;return{x:c.x+dx/d*(c.r+1.1),z:c.z+dz/d*(c.r+1.1)}}
+function hsMaze(){const N=6,C=11,h=N*C/2,op=new Set(),vis=new Set([0]),st=[0],a=[...Array(N*N)].map(()=>[]);
+const nb=k=>{const i=k/N|0,j=k%N,r=[];if(i>0)r.push(k-N);if(i<N-1)r.push(k+N);if(j>0)r.push(k-1);if(j<N-1)r.push(k+1);return r};
+const key=(p,q)=>p<q?p*99+q:q*99+p,link=(p,q)=>{op.add(key(p,q));a[p].push(q);a[q].push(p)};
+while(st.length){const k=st[st.length-1],c=nb(k).filter(n=>!vis.has(n));if(!c.length){st.pop();continue}const n=c[Math.random()*c.length|0];vis.add(n);link(k,n);st.push(n)}
+for(let k=0;k<N*N;k++)for(const n of nb(k))if(n>k&&!op.has(key(k,n))&&Math.random()<.22)link(k,n);
+const wl=(x,z,vx)=>{const L=C+1.2,cc=Math.random()<.5?0x2f8a55:0xa89f91,m=vx?bx(1.2,3.4,L,cc,x,1.7,z):bx(L,3.4,1.2,cc,x,1.7,z);solids.push(m);for(let t=-C/2;t<=C/2+.01;t+=1.4)col.push({x:vx?x:x+t,z:vx?z+t:z,r:.95,w:1})};
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=i*N+j,cx=-h+(i+.5)*C,cz=-h+(j+.5)*C;
+if(i<N-1&&!op.has(key(k,k+N)))wl(cx+C/2,cz,1);if(j<N-1&&!op.has(key(k,k+1)))wl(cx,cz+C/2,0);
+if(i==0)wl(cx-C/2,cz,1);if(j==0)wl(cx,cz-C/2,0);if(i==N-1)wl(cx+C/2,cz,1);if(j==N-1)wl(cx,cz+C/2,0);
+for(const[sx,sz]of[[-1,-1],[1,-1],[-1,1],[1,1]]){if(Math.random()>.6)continue;const x=cx+sx*4,z=cz+sz*4,q=Math.random();
+if(q<.45)tree(x,z);else if(q<.65)rock(x,z);else{const g=hsProp(q<.85?2:3);g.position.set(x,g.userData.y0,z);col.push({x,z,r:1.3});solids.push(...(g.isMesh?[g]:g.children))}}}
+HM={N,C,a}}
+const HS={w:[0,0],txt:'',ann:'',r:0,role:0,ph:0,t:0,k:-1,pm:null};let hsLx=0,hsLz=0,hsPv=0;
+const hsSpots=()=>col.filter(c=>!c.w&&c.r>.6&&Math.hypot(c.x,c.z)<45);
+function hsInit(){HS.r=0;HS.w=[0,0];HS.txt='';ztt='';zdraw=0;HS.pm=null;$('ch').style.display='none';bots.forEach(b=>{b.g.gun.visible=false;b.dm=null});
+if(!$('hsb')){const d=document.createElement('div');d.id='hsb';d.style.cssText='position:fixed;inset:0;z-index:4;background:#000;display:none;pointer-events:none';d.innerHTML='<div style="position:absolute;bottom:22%;width:100%;text-align:center;color:#fff;font:700 18px system-ui">🙈 Olhos fechados... os lagartos estão se escondendo</div>';document.body.appendChild(d)}hsRound()}
+function hsRound(){HS.role=HS.r%2;HS.ph=0;HS.t=15;if(HS.pm){WG.remove(HS.pm);HS.pm=null}HS.k=-1;P.g.visible=true;$('bF').textContent=HS.role?'👆':'🔄';
+HS.ann='🙈 Rodada '+(HS.r+1)+'/4: '+(HS.role?'você PROCURA! Os lagartos estão se escondendo...':'você SE ESCONDE! Vire um objeto com 🔄 e fuja do procurador!');
+const sp=hsSpots().sort(()=>Math.random()-.5);P.x=(Math.random()<.5?-5.5:5.5)+rnd(-2,2);P.z=(Math.random()<.5?-5.5:5.5)+rnd(-2,2);P.yaw=rnd(0,6.28);mv(P,0,0);P.dead=0;
+bots.forEach((b,i)=>{if(b.dm){WG.remove(b.dm);b.dm=null}b.alive=1;if(b.g.parent!==WG)WG.add(b.g);b.g.visible=true;b.sk=!HS.role&&i==0;b.ch=0;b.gt=rnd(2,5);b.mvr=Math.random()<.3;b.x=rnd(-30,30);b.z=rnd(-30,30);mv(b,0,0);b.hs=null;b.tx=b.x;b.tz=b.z;
+if(!b.sk&&sp.length)b.hs=hsHp(sp[i%sp.length])})}
 function hsEnd(win,t){if(HS.ph==2)return;HS.ph=2;HS.t=3.5;HS.w[win?0:1]++;msg(t+' ('+HS.w[0]+' × '+HS.w[1]+')');snd(win?'kill':'hurt')}
 function hsFin(){const a=HS.w[0],b=HS.w[1];ztt=a>b?'VOCÊ VENCEU O ESCONDE-ESCONDE! 🏆':a<b?'Os lagartos venceram 🙈':'Empate no esconde-esconde!';zdraw=a==b;end(a>b?1:0)}
-function hsTag(){if(HS.role!=1||HS.ph!=1||P.cd>0)return;P.cd=.5;let best=null,bd=5;for(const b of bots){if(!b.alive)continue;const dx=b.x-P.x,dz=b.z-P.z,d=Math.hypot(dx,dz)||1;if(d<bd&&(-dx*Math.sin(P.yaw)-dz*Math.cos(P.yaw))/d>.2){bd=d;best=b}}
-if(best){best.alive=0;WG.remove(best.g);kills++;snd('kill');msg('Achou um lagarto! 🎯')}else{snd('empty');msg('Ninguém por perto... chegue mais perto 👀')}}
+function hsMorph(){if(HS.ph==2||P.cd>0)return;P.cd=.3;HS.k=HS.k>=3?-1:HS.k+1;if(HS.pm){WG.remove(HS.pm);HS.pm=null}if(HS.k>=0)HS.pm=hsProp(HS.k);P.g.visible=HS.k<0;snd('click');msg(['🌲 Árvore','🪨 Pedra','📦 Caixa','🌿 Arbusto','🦎 Lagarto'][HS.k<0?4:HS.k])}
+function hsTag(){if(HS.role==0){hsMorph();return}if(HS.ph!=1||P.cd>0)return;P.cd=.5;let best=null,bd=3.6;for(const b of bots){if(!b.alive)continue;const dx=b.x-P.x,dz=b.z-P.z,d=Math.hypot(dx,dz)||1;if(d<bd&&(-dx*Math.sin(P.yaw)-dz*Math.cos(P.yaw))/d>.3){bd=d;best=b}}
+if(best){best.alive=0;WG.remove(best.g);if(best.dm){WG.remove(best.dm);best.dm=null}kills++;snd('kill');msg('Achou um lagarto disfarçado! 🎯')}else{HS.t=Math.max(1,HS.t-2);snd('empty');msg('Errou! -2s ⏱ Só toque se achar um objeto suspeito')}}
 function hsUpd(dt){if(HS.ann){msg(HS.ann);HS.ann=''}
 hsPv=Math.hypot(P.x-hsLx,P.z-hsLz)/Math.max(dt,.001);hsLx=P.x;hsLz=P.z;
-const tl=Math.max(0,Math.ceil(HS.t)),seek=HS.role==1;
+const tl=Math.max(0,Math.ceil(HS.t)),seek=HS.role==1;$('hsb').style.display=HS.ph==0&&seek?'block':'none';if(HS.pm)HS.pm.position.set(P.x,HS.pm.userData.y0,P.z);
 $('zs').innerHTML='<span>'+(HS.ph==0?'🙈 ':'⏱ ')+(tl/60|0)+':'+String(tl%60).padStart(2,'0')+'</span><small>Rodada '+(HS.r+1)+'/4 · 🏆 '+HS.w[0]+' × '+HS.w[1]+'</small>';
 if(HS.ph==2){HS.t-=dt;P.dead=1;if(HS.t<=0){HS.r++;if(HS.r>=4){P.dead=0;hsFin()}else hsRound()}return}
 HS.t-=dt;
-if(HS.ph==0){P.dead=seek?1:0;cdShow(seek?Math.max(1,tl):'');HS.txt=seek?'🙈 Lagartos se escondendo...':'🏃 Corra e se esconda!';if(HS.t<=0){HS.ph=1;HS.t=120;P.dead=0;cdShow('');msg(seek?'🔎 Procure! Chegue perto e toque em 👆':'👀 O procurador saiu!')}}
-else{const left=bots.filter(b=>b.alive&&!b.sk).length;HS.txt=seek?'🔎 Faltam '+left+' lagartos':'🙈 Fique escondido, parado é mais difícil de ver!';
+if(HS.ph==0){P.dead=seek?1:0;cdShow(seek?Math.max(1,tl):'');HS.txt=seek?'🙈 Lagartos se escondendo...':'🔄 Vire um objeto e corra se esconder!';if(HS.t<=0){HS.ph=1;HS.t=120;P.dead=0;cdShow('');msg(seek?'🔎 Procure objetos suspeitos! Toque em 👆 perto deles':'👀 O procurador saiu!')}}
+else{const left=bots.filter(b=>b.alive&&!b.sk).length;HS.txt=seek?'🔎 Faltam '+left+' lagartos disfarçados':'🙈 Fique parado e disfarçado!';
 if(seek&&left==0)hsEnd(1,'Você achou todos! 🎉');else if(HS.t<=0)hsEnd(!seek,seek?'O tempo acabou!':'Ninguém te achou! 🏆')}}
 function hsBot(b,dt){let sp=0;
-if(HS.ph<2){if(b.sk){if(HS.ph==1){const dx=P.x-b.x,dz=P.z-b.z,d=Math.hypot(dx,dz);
-if(d<(hsPv>1?16:8)&&los(new THREE.Vector3(b.x,1.4,b.z),new THREE.Vector3(P.x,1.4+P.y,P.z)))b.ch=3;b.ch=Math.max(0,b.ch-dt);
-if(b.ch>0){b.tx=P.x;b.tz=P.z;sp=6}else{b.gt-=dt;if(b.gt<=0||Math.hypot(b.tx-b.x,b.tz-b.z)<2){const s=hsSpots(),c=s[Math.random()*s.length|0];if(c){b.tx=c.x;b.tz=c.z}b.gt=rnd(4,8)}sp=4.4}
-if(d<2.6&&!(P.dead>0))hsEnd(0,'Você foi achado! 🙈')}}
-else if(b.hs){if(HS.ph==1&&b.mvr){b.gt-=dt;if(b.gt<=0){const s=hsSpots(),c=s[Math.random()*s.length|0];if(c){const a=Math.atan2(c.z,c.x);b.hs={x:c.x+Math.cos(a)*(c.r+1.2),z:c.z+Math.sin(a)*(c.r+1.2)}}b.gt=rnd(10,20)}}
-b.tx=b.hs.x;b.tz=b.hs.z;if(Math.hypot(b.tx-b.x,b.tz-b.z)>1.2)sp=6}}
-if(sp){const ex=b.tx-b.x,ez=b.tz-b.z,ed=Math.hypot(ex,ez)||1;mv(b,ex/ed*sp*dt,ez/ed*sp*dt);b.g.rotation.y=Math.atan2(-ex,-ez)}
+if(HS.ph==2){if(b.dm)b.dm.visible=false;b.g.visible=true;b.g.position.set(b.x,0,b.z);anim(b.g,0,T+b.cd);return}
+if(b.sk){if(HS.ph==1){const dx=P.x-b.x,dz=P.z-b.z,d=Math.hypot(dx,dz),ds=HS.k>=0;
+if(d<(ds?(hsPv>1?10:3.5):(hsPv>1?16:8))&&los(new THREE.Vector3(b.x,1.4,b.z),new THREE.Vector3(P.x,1.4+P.y,P.z)))b.ch=3;b.ch=Math.max(0,b.ch-dt);
+if(b.ch>0){b.tx=P.x;b.tz=P.z;sp=6}else{b.gt-=dt;if(b.gt<=0||Math.hypot(b.tx-b.x,b.tz-b.z)<3){const s=hsSpots(),c=s[Math.random()*s.length|0];if(c){b.tx=c.x;b.tz=c.z}b.gt=rnd(4,8)}sp=4.4}
+if(b.ch>0&&d<2.6&&!(P.dead>0))hsEnd(0,'Você foi achado! 🙈')}}
+else if(b.hs){if(HS.ph==1&&b.mvr){b.gt-=dt;if(b.gt<=0){const s=hsSpots(),c=s[Math.random()*s.length|0];if(c)b.hs=hsHp(c);b.gt=rnd(10,20)}}
+b.tx=b.hs.x;b.tz=b.hs.z;if(Math.hypot(b.tx-b.x,b.tz-b.z)>1.3)sp=6;else{if(!b.dm)b.dm=hsProp(Math.random()*4|0);b.dm.position.set(b.x,b.dm.userData.y0,b.z);b.dm.visible=true;b.g.visible=false;return}}
+if(b.dm)b.dm.visible=false;b.g.visible=true;
+if(sp){const w=HM?hsNav(b.x,b.z,b.tx,b.tz):{x:b.tx,z:b.tz},ex=w.x-b.x,ez=w.z-b.z,ed=Math.hypot(ex,ez)||1;mv(b,ex/ed*sp*dt,ez/ed*sp*dt);b.g.rotation.y=Math.atan2(-ex,-ez)}
 b.g.position.set(b.x,sp?Math.abs(Math.sin(T*11+b.cd))*.12:0,b.z);anim(b.g,sp?1:0,T+b.cd)}
 
 let zct=0;const MU={tr:'',st:0,nt:0},MCH={m:[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],p:[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]]};
