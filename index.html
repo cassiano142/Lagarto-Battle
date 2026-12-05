@@ -383,7 +383,7 @@ const i=IS[Math.random()*IS.length|0],p=pt(i,6)||[i.x,i.z];Object.assign(P,{x:p[
 if(AM){P.hl=0;P.air=0;P.y=0;P.vy=0;{const R0=AM=='qm'?34:AM=='zn'?ZBS:AM=='fb'?20:26;let ix0=0,n0=1;if(mp&&GR){const q=GR.peers().filter(p=>p.presence.nm).sort((a,b)=>a.peer<b.peer?-1:1);n0=Math.max(1,q.length);ix0=Math.max(0,q.findIndex(p=>p.peer===myPeer));TM={};q.forEach((p,i)=>{TM[p.peer]=i%2})}P.tm=TMM()&&mp?ix0%2:(AM=='qt'?SQT:0);const a0=TMM()?(P.tm?4.71:1.57)+((ix0>>1)-((n0+1>>1)-1)/2)*.45:mp?ix0/n0*6.283+1.57:1.57;P.x=Math.cos(a0)*R0;P.z=Math.sin(a0)*R0;P.yaw=Math.atan2(P.x,P.z)}P.jw=0;P.g.visible=true;P.inv=AM=='fb'||AM=='qt'||AM=='hs'?[null,null,null,null]:TMM()?[{a:999},{a:999},{a:999},{a:999}]:[{a:999},null,null,null];setW(AM=='qm'||AM=='fb'||AM=='qt'||AM=='hs'?-1:0);if(TMM())dress(P.g,Object.assign({},EQ(),{sh:P.tm?'s1':'s2'}))}else{const a=(seed%628)/100,R=240,sp2=22;HL={g:mkHeli(),x0:-Math.cos(a)*R,z0:-Math.sin(a)*R,dx:Math.cos(a)*sp2,dz:Math.sin(a)*sp2,t:0,T:2*R/sp2,x:-Math.cos(a)*R,z:-Math.sin(a)*R,y:170};HL.g.rotation.y=Math.atan2(-HL.dx,-HL.dz);HL.g.position.set(HL.x,HL.y,HL.z);WG.add(HL.g);P.hl=1;P.jw=0;P.g.visible=false;P.x=HL.x;P.z=HL.z}
 {const z=MOD=='gg'?1.7:MOD=='mn'?.55:1;[P.g,...bots.map(b=>b.g)].forEach(g=>{g.sz=z;g.scale.set(z,z,z)})}
 if(MOD=='nt'){const nc=0x0b0b2a;BGC.setHex(nc);FOG.color.setHex(nc);FOG.near=6;FOG.far=95;sky.material=new THREE.MeshBasicMaterial({color:nc,side:THREE.BackSide,fog:false,depthWrite:false});sm.visible=hl.visible=cg.visible=false;S.children.forEach(o=>{if(o.isLight)o.intensity*=.3});window.NL=new THREE.PointLight(0xffeeaa,1.6,48);S.add(NL)}
-if(AM=='qm'){qmInit();document.body.classList.add('qmm');$('ch').style.display='none'}else{FB=null;qcd=0;cdShow('');document.body.classList.remove('qmm');$('ch').style.display=''}$('bF').textContent=AM=='hs'?'👆':AM=='fb'?'⚽':AM=='qt'?'🏐':'🔫';if(AM=='hs')hsInit();if(AM=='zn')znInit();if(AM=='fb'){fbInit();$('ch').style.display='none'}if(AM=='qt')qtInit();$('zs').style.display=AM=='zn'||AM=='fb'||AM=='qt'||AM=='hs'?'block':'none';state='play';T=0;kills=0;menuMode(0);document.body.classList.remove('m');$('bg').style.display='none';P.g.A1.rotation.x=0;$('menu').style.display='none';$('pnl').style.display='none';msg(AM=='qt'?'🏐 QUEIMADA TEAMS! '+(P.tm?'Você é do time 🔴 VERMELHO. ':'Você é do time 🔵 AZUL. ')+'Pegue uma bola no seu lado, segure 🏐 para mirar e solte para lançar (toque rápido = passe). Sem a bola, aperte 🏐 na hora certa para AGARRAR a bola do rival! Você é do time 🔵 AZUL!':AM=='qm'?'🔥 QUEIMADA! Rebata a bola de fogo (clique ou botão de tiro) e fique vivo!':AM=='fb'?'⚽ FUTEBOL 5v5! Corra até a bola para dominá-la. Segure ⚽ para carregar o chute (toque rápido = passe) e aperte perto do rival para roubar. Seu time: 🔵 AZUL! Posição: '+['meio-campo','⚡ atacante','🛡 zagueiro','🧤 goleiro'][FPOS|0]+'.':AM=='zn'?'🚩 ZONA ESTRATÉGICA! Conquiste mais bandeiras que o time inimigo em 3 minutos. Você é do time '+(P.tm?'🔴 VERMELHO':'🔵 AZUL')+'!':TMM()?(P.tm?'🔴 Você é do time VERMELHO! Elimine o time azul.':'🔵 Você é do time AZUL! Elimine o time vermelho.'):AM=='sn'?'🎯 DUELO DE SNIPER! Arena pequena, mire bem.':'🚁 Você está no helicóptero! Toque ⬆ ou aperte Espaço para pular!');if(!touch){try{R.domElement.requestPointerLock()}catch(e){}setTimeout(()=>{if(state=='play'&&!document.pointerLockElement&&!GPU)msg('Para olhar: segure o botão do mouse e arraste, ou use as setas ←→↑↓')},3200)}}
+if(AM=='qm'){qmInit();document.body.classList.add('qmm');$('ch').style.display='none'}else{FB=null;qcd=0;cdShow('');document.body.classList.remove('qmm');$('ch').style.display=''}$('bF').textContent=AM=='hs'?'👆':AM=='fb'?'⚽':AM=='qt'?'🏐':'🔫';if(AM=='hs')hsInit();if(AM=='zn')znInit();if(AM=='fb'){fbInit();$('ch').style.display='none'}if(AM=='qt')qtInit();$('zs').style.display=AM=='zn'||AM=='fb'||AM=='qt'||AM=='hs'?'block':'none';state='play';T=0;kills=0;menuMode(0);document.body.classList.remove('m');$('bg').style.display='none';P.g.A1.rotation.x=0;$('menu').style.display='none';$('pnl').style.display='none';msg(AM=='qt'?'🏐 QUEIMADA TEAMS! '+(P.tm?'Você é do time 🔴 VERMELHO. ':'Você é do time 🔵 AZUL. ')+'Pegue uma bola no seu lado, segure 🏐 e arraste o dedo no botão para mirar, solte para lançar (toque rápido = passe). Sem a bola, aperte 🏐 na hora certa para AGARRAR a bola do rival! Você é do time 🔵 AZUL!':AM=='qm'?'🔥 QUEIMADA! Rebata a bola de fogo (clique ou botão de tiro) e fique vivo!':AM=='fb'?'⚽ FUTEBOL 5v5! Corra até a bola para dominá-la. Segure ⚽ para carregar o chute e arraste o dedo no botão para mirar (toque rápido = passe) e aperte perto do rival para roubar. Seu time: 🔵 AZUL! Posição: '+['meio-campo','⚡ atacante','🛡 zagueiro','🧤 goleiro'][FPOS|0]+'.':AM=='zn'?'🚩 ZONA ESTRATÉGICA! Conquiste mais bandeiras que o time inimigo em 3 minutos. Você é do time '+(P.tm?'🔴 VERMELHO':'🔵 AZUL')+'!':TMM()?(P.tm?'🔴 Você é do time VERMELHO! Elimine o time azul.':'🔵 Você é do time AZUL! Elimine o time vermelho.'):AM=='sn'?'🎯 DUELO DE SNIPER! Arena pequena, mire bem.':'🚁 Você está no helicóptero! Toque ⬆ ou aperte Espaço para pular!');if(!touch){try{R.domElement.requestPointerLock()}catch(e){}setTimeout(()=>{if(state=='play'&&!document.pointerLockElement&&!GPU)msg('Para olhar: segure o botão do mouse e arraste, ou use as setas ←→↑↓')},3200)}}
 $('sg').onclick=()=>{au();snd('click');openPicker('SOLO: escolha o modo',id=>{const go2=()=>{RKD=0;MOD='';AM=id;$('v5').style.display='none';$('v0').style.display='block';startGame(Math.random()*1e9|0,0)};SQT=0;FPOS=0;
 if(id=='fb')optPick('⚽ ESCOLHA SUA POSIÇÃO',[['🎯','Meio-campo','Fica perto do centro e ajuda no ataque e na defesa.',0],['⚡','Atacante','Começa perto da bola, pronto para fazer gols.',1],['🛡','Zagueiro','Fica na defesa para roubar a bola dos rivais.',2],['🧤','Goleiro','Defende o gol: pega as bolas chutadas contra o seu time.',3]],v=>{FPOS=v;go2()});
 else if(id=='qt')optPick('🏐 ESCOLHA SEU TIME',[['🔵','Time Azul','Você começa no lado azul da quadra.',0],['🔴','Time Vermelho','Você começa no lado vermelho da quadra.',1]],v=>{SQT=v;go2()});
@@ -733,7 +733,15 @@ function fbTackle(o){const B=FBB,w=B.own;o.tk=o===P?.9:rnd(.9,1.3);if(!w||w.tm==
 const f=fbFw(w),dx=o.x-w.x,dz=o.z-w.z,dl=Math.hypot(dx,dz)||1,fr=(f[0]*dx+f[1]*dz)/dl;let c=fr>.3?.4:fr<-.3?.75:.55;if(Math.hypot(w.vx,w.vz)>5.5)c-=.1;if(w.r===2)c-=.15;if(o===P)c+=.1;
 if(Math.random()<c){fbTake(o);w.st=.9;w.pc=.9;o.pc=0;snd('hit');if(o===P)msg('🦶 Você roubou a bola!');else if(w===P)msg('😬 Roubaram sua bola!');return true}
 o.st=.45;snd('click');return false}
-function fbPlayerKick(c){const f=fbFw(P);let dx=f[0],dz=f[1];
+let fbAim=null;
+const aimFw=()=>{const r=P.yaw+(P.ao||0);return[-Math.sin(r),-Math.cos(r)]};
+function fbAimUpd(){
+if(!fbAim){const am=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,depthTest:false}),ag=new THREE.Group(),al=new THREE.Mesh(new THREE.PlaneGeometry(.3,1).rotateX(-Math.PI/2).translate(0,0,-.5),am),ar=new THREE.Mesh(new THREE.RingGeometry(.5,.8,24).rotateX(-Math.PI/2),am);al.renderOrder=ar.renderOrder=9;ag.add(al,ar);ag.visible=false;WG.add(ag);fbAim={g:ag,l:al,r:ar,m:am}}
+const A=fbAim,B=FBB,on=state=='play'&&B&&B.own===P&&fbp<=0;A.g.visible=!!on;if(!on)return;
+const f=aimFw(),len=8+P.chg*26;A.g.position.set(P.x,.15,P.z);A.g.rotation.y=P.yaw+(P.ao||0);A.l.scale.z=len;A.r.position.z=-len;
+let goal=false;if(f[1]<-.05){const t=(-FBL-P.z)/f[1],xa=P.x+f[0]*t;goal=Math.abs(xa)<FBG-.3}
+A.m.color.setHex(goal?0x3fe06a:P.chg>.6?0xffd21f:0xffffff)}
+function fbPlayerKick(c){const f=aimFw();P.ao=0;let dx=f[0],dz=f[1];
 if(c<.28){let best=null,bs=-1e9;for(const b of bots)if(b.tm===0){const x=b.x-P.x,z=b.z-P.z,d=Math.hypot(x,z);if(d<5)continue;const cs=(dx*x+dz*z)/d;if(cs<.82)continue;const sc=cs*30-d*.3;if(sc>bs){bs=sc;best=b}}
 if(best){const d=Math.hypot(best.x-P.x,best.z-P.z),pw=cl(11+d*.8,16,34),ld=d/pw*.7;fbRelease(P,best.x+best.vx*ld-P.x,best.z+best.vz*ld-P.z,pw,best,0)}else fbRelease(P,dx,dz,16,null,0)}
 else{const gx=-P.x,gz=-FBL-P.z,gl=Math.hypot(gx,gz)||1,cs=(dx*gx+dz*gz)/gl;if(cs>.95){const k=.5;dx=dx*(1-k)+gx/gl*k;dz=dz*(1-k)+gz/gl*k}fbRelease(P,dx,dz,14+c*30,null,0)}}
@@ -741,8 +749,8 @@ function fbPlayer(dt){const B=FBB,held=!!P.fh,press=held&&!P.fhp,rel=!held&&P.fh
 if(P.ig){if(!held)P.ig=0;P.chg=0}
 else if(B.own===P){if(held)P.chg=Math.min(1,P.chg+dt/1.2);if(rel){const c=P.chg;P.chg=0;fbPlayerKick(c)}}
 else{P.chg=0;if(press&&P.tk<=0&&P.st<=0)fbTackle(P)}
-const e=$('chg');if(e){e.style.display=P.chg>.02?'block':'none';$('chgi').style.width=(P.chg*100)+'%'}}
-function fbGoal(t){const B=FBB;fbs[t]++;fbp=3;cheer=3.2;B.own=null;B.tg=null;B.vx=B.vz=0;B.x=cl(B.x,-FBG+.8,FBG-.8);B.z=Math.sign(B.z)*(FBL+.6);P.chg=0;fbTxt='⚽ GOOOL do time '+(t?'🔴 VERMELHO':'🔵 AZUL')+'! ('+fbs[0]+' × '+fbs[1]+')';msg(fbTxt);fbGoalSfx();const e=$('gol');if(e){e.textContent=(t==P.tm?'⚽ GOOOL!':'😬 GOL DO RIVAL');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');e.style.display='block';setTimeout(()=>{e.style.display='none'},2600)}}
+const e=$('chg');if(e){e.style.display=P.chg>.02?'block':'none';$('chgi').style.width=(P.chg*100)+'%'}fbAimUpd()}
+function fbGoal(t){const B=FBB;if(fbAim)fbAim.g.visible=false;fbs[t]++;fbp=3;cheer=3.2;B.own=null;B.tg=null;B.vx=B.vz=0;B.x=cl(B.x,-FBG+.8,FBG-.8);B.z=Math.sign(B.z)*(FBL+.6);P.chg=0;fbTxt='⚽ GOOOL do time '+(t?'🔴 VERMELHO':'🔵 AZUL')+'! ('+fbs[0]+' × '+fbs[1]+')';msg(fbTxt);fbGoalSfx();const e=$('gol');if(e){e.textContent=(t==P.tm?'⚽ GOOOL!':'😬 GOL DO RIVAL');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');e.style.display='block';setTimeout(()=>{e.style.display='none'},2600)}}
 function fbKick(){}
 function fbUpd(dt){if(state!='play'||!FBB)return;const B=FBB,pp=[P,...bots];
 P.z=cl(P.z,-FBL-3,FBL+3);P.x=cl(P.x,-FBW-1.5,FBW+1.5);if(B.own===P)P.x=cl(P.x,-FBW+1.3,FBW-1.3);cheer=Math.max(0,cheer-dt);
@@ -763,7 +771,7 @@ else if(d<(rc?2.4:1.7)&&bs<(rc?30:22)){fbTake(o);break}}}
 if(Math.abs(B.z)>FBL&&Math.abs(B.x)<FBG-.3)fbGoal(B.z<0?0:1);
 if(fbt<=0){const a=fbs[0],b=fbs[1],sc=' ('+a+' × '+b+')';P.fh=0;fbWhistle();ztt=a>b?'SEU TIME VENCEU! 🏆'+sc:a==b?'EMPATE 🤝'+sc:'Seu time perdeu 😢'+sc;zdraw=a==b?1:0;end(a>b?1:0);return}}
 for(const o of pp){o.px=o.x;o.pz=o.z}
-const w=B.own;fbHint=fbp>0?'':w===P?(P.chg>0?'⚡ Solte para chutar!':'Segure ⚽ para carregar o chute · toque rápido = passe'):w&&w.tm!==P.tm?'Aperte ⚽ perto do rival para roubar a bola':w?'Seu time está com a bola':'Corra até a bola para dominá-la';
+const w=B.own;fbHint=fbp>0?'':w===P?(P.chg>0?'⚡ Solte para chutar!':'Segure ⚽ e arraste o dedo para mirar · toque rápido = passe'):w&&w.tm!==P.tm?'Aperte ⚽ perto do rival para roubar a bola':w?'Seu time está com a bola':'Corra até a bola para dominá-la';
 B.g.position.set(B.x,.9+(w?Math.abs(Math.sin(T*12))*.15:0),B.z);const rv=w||B;B.g.rotation.x+=rv.vz*dt/.9;B.g.rotation.z-=rv.vx*dt/.9;if(fanB&&(fbf++&1))fbFans();
 const tl=Math.max(0,Math.ceil(fbt)),h='<span'+(tl<=30?' style="color:#ff6a5a"':'')+'>⏱ '+(tl/60|0)+':'+String(tl%60).padStart(2,'0')+'</span><small>🔵 '+fbs[0]+' × '+fbs[1]+' 🔴</small><small>⚽ 5 contra 5</small>';if(h!==fbH){fbH=h;$('zs').innerHTML=h}}
 function fbBotBall(b){const B=FBB,atk=b.tm?FBL:-FBL,dg=Math.abs(atk-b.z),ops=fbOpps(b.tm),gk=ops.find(o=>o.r==2);let pr=1e9;for(const o of ops)pr=Math.min(pr,Math.hypot(o.x-b.x,o.z-b.z));
@@ -810,7 +818,7 @@ function qTake(o,b){b.own=o;b.fl=0;b.tg=null;b.vx=b.vz=0;o.hd=0;o.dl=rnd(.7,1.8)
 function qOut(o,by){const b=qHas(o);if(b){b.own=null;b.fl=0;b.vx=b.vz=0}snd('hit');
 if(o===P){P.out=1;P.dead=1e9;P.g.visible=false;P.chg=0;P.fh=0;msg('🔥 Você foi queimado! Torça pelo seu time!');snd('hurt')}
 else{o.alive=0;o.g.visible=false;if(by===P){kills++;msg('Queimou! 🔥');snd('kill')}}}
-function qPlayerThrow(c){const f=fbFw(P);let dx=f[0],dz=f[1];
+function qPlayerThrow(c){const f=aimFw();P.ao=0;let dx=f[0],dz=f[1];
 if(c<.25){let best=null,bs=-1e9;for(const m of qMates(P)){if(m===P||qHas(m))continue;const x=m.x-P.x,z=m.z-P.z,d=Math.hypot(x,z);if(d<3)continue;const cs=(dx*x+dz*z)/d;if(cs<.8)continue;const sc=cs*30-d*.3;if(sc>bs){bs=sc;best=m}}
 if(best){const d=Math.hypot(best.x-P.x,best.z-P.z);qThrow(P,best.x-P.x,best.z-P.z,cl(11+d*.8,14,28),2,best,0);msg('🤝 Passe!')}else qThrow(P,dx,dz,16,1,null,0);return}
 let best=null,bs=.955;for(const o of qFoes(P)){const x=o.x-P.x,z=o.z-P.z,d=Math.hypot(x,z)||1,cs=(dx*x+dz*z)/d;if(cs>bs){bs=cs;best=o}}
@@ -832,10 +840,10 @@ if(P.out||qtEnd||!hb)P.chg=0;else if(P.ig){if(!held)P.ig=0;P.chg=0}else{if(held)
 if(!P.out)qClamp(P);qtBalls(dt);
 for(const o of pp){o.px=o.x;o.pz=o.z;if(qAlive(o))o.g.A2.rotation.x=o.sw>0?-3+(.25-o.sw)*10:o.cw>0?-2.6:qHas(o)?-1.6:0}
 const e=$('chg');if(e){e.style.display=P.chg>.02?'block':'none';$('chgi').style.width=(P.chg*100)+'%'}
-const A=qtAim;A.g.visible=!!hb&&!P.out&&!qtEnd;if(A.g.visible){const f=fbFw(P),len=7+P.chg*26;A.g.position.set(P.x,.15,P.z);A.g.rotation.y=P.yaw;A.l.scale.z=len;A.r.position.z=-len;let hit=false;for(const o of qFoes(P)){const x=o.x-P.x,z=o.z-P.z,pr=x*f[0]+z*f[1];if(pr>0&&Math.abs(x*f[1]-z*f[0])<1.1)hit=true}A.m.color.setHex(hit?0xff4a4a:P.chg>.6?0xffd21f:0xffffff)}
+const A=qtAim;A.g.visible=!!hb&&!P.out&&!qtEnd;if(A.g.visible){const f=aimFw(),len=7+P.chg*26;A.g.position.set(P.x,.15,P.z);A.g.rotation.y=P.yaw+(P.ao||0);A.l.scale.z=len;A.r.position.z=-len;let hit=false;for(const o of qFoes(P)){const x=o.x-P.x,z=o.z-P.z,pr=x*f[0]+z*f[1];if(pr>0&&Math.abs(x*f[1]-z*f[0])<1.1)hit=true}A.m.color.setHex(hit?0xff4a4a:P.chg>.6?0xffd21f:0xffffff)}
 qts-=dt;const a0=pp.filter(o=>o.tm==0&&qAlive(o)).length,a1=pp.filter(o=>o.tm==1&&qAlive(o)).length,am=P.tm?a1:a0,ao=P.tm?a0:a1;
 if(!qtEnd&&(a0==0||a1==0||qts<=0)){qtEnd=1;const sc=' ('+am+' × '+ao+')',w=ao==0&&am>0||qts<=0&&am>ao;zdraw=qts<=0&&am==ao?1:0;ztt=w?'SEU TIME VENCEU! 🏆'+sc:zdraw?'EMPATE 🤝'+sc:'Seu time perdeu 😢'+sc;msg(ztt);snd(w?'win':'lose');P.fh=0;setTimeout(()=>{if(state=='play')end(w?1:0)},1600)}
-qtHint=P.out?'Você foi queimado — torça pelo seu time':hb?(P.chg>0?'⚡ Solte para arremessar!':'Segure 🏐 para mirar · toque rápido = passe'):'Aperte 🏐 na hora certa para agarrar a bola · ou desvie!';
+qtHint=P.out?'Você foi queimado — torça pelo seu time':hb?(P.chg>0?'⚡ Solte para arremessar!':'Segure 🏐 e arraste o dedo para mirar · toque rápido = passe'):'Aperte 🏐 na hora certa para agarrar a bola · ou desvie!';
 const tl=Math.max(0,Math.ceil(qts)),h='<span'+(tl<=30?' style="color:#ff6a5a"':'')+'>⏱ '+(tl/60|0)+':'+String(tl%60).padStart(2,'0')+'</span><small>🔵 '+a0+' × '+a1+' 🔴</small><small>🏐 10 contra 10</small>';if(h!==qtH){qtH=h;$('zs').innerHTML=h}}
 function qtBot(b,dt){if(!QB.length||qtEnd)return;const s=qSide(b),hb=qHas(b);let sp=0,mx=0,mz=0,fc=0;b.tw=(b.tw||0)-dt;
 if(hb){const fo=qFoes(b);
@@ -909,5 +917,98 @@ document.body.classList.add('m');menuMode(1);buildInv();setW(-1);showName();stat
 </script><script>try{if('serviceWorker' in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}</script><script>
 (function(){var d=document.documentElement;function fs(){try{if(document.fullscreenElement||window.matchMedia('(display-mode: standalone)').matches)return;var r=d.requestFullscreen||d.webkitRequestFullscreen;if(r){var p=r.call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(function(){})}catch(e){}}catch(e){}}
 var go=document.getElementById('go');if(go)go.addEventListener('click',fs,true);})();
+</script>
+
+<style>
+body.nocur,body.nocur *{cursor:none!important}
+#gpToast{position:fixed;z-index:99;left:50%;top:14px;transform:translateX(-50%);max-width:90vw;padding:8px 16px;border-radius:12px;background:#000c;color:#fff;font:700 15px system-ui,sans-serif;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+#gpToast.on{opacity:1}
+</style>
+<script>
+/* ===== COMPATIBILIDADE FIRE TV / TV BOX (controle sem virar cursor) ===== */
+(function(){
+var ua=navigator.userAgent||'';
+var TV=/AFT[A-Z0-9]*/.test(ua)||(/Silk|SmartTV|GoogleTV|Android.*TV|BRAVIA/i.test(ua)&&!('ontouchstart' in window));
+var seen=0,th,tt=document.createElement('div');
+tt.id='gpToast';document.body.appendChild(tt);
+function toast(t,ms){tt.textContent=t;tt.classList.add('on');clearTimeout(th);th=setTimeout(function(){tt.classList.remove('on')},ms||4000)}
+function hideCursor(){document.body.classList.add('nocur')}
+if(TV)hideCursor();
+
+/* controle detectado: esconde o cursor e mostra diagnostico */
+addEventListener('gamepadconnected',function(e){
+  seen=1;hideCursor();var g=e.gamepad;
+  toast('🎮 Controle conectado · mapeamento: '+(g.mapping||'não padrão')+' · '+g.axes.length+' eixos · '+g.buttons.length+' botões',6000);
+},true);
+/* se nada for detectado, avisa para apertar um botao (navegadores so expoem o controle apos um botao) */
+if(TV)setTimeout(function(){if(!seen)toast('🎮 Aperte qualquer botão do controle para ativá-lo',7000)},1500);
+
+/* bloqueia teclas que o Silk usa para mover cursor/rolar a pagina durante a partida */
+var BLK={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Space:1,Enter:1,NumpadEnter:1,MediaPlayPause:1,MediaRewind:1,MediaFastForward:1,ContextMenu:1,PageUp:1,PageDown:1,Backspace:1,Escape:1,BrowserBack:1};
+function inField(e){return /^(INPUT|SELECT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')}
+addEventListener('keydown',function(e){
+  if(!(TV||seen)||inField(e))return;
+  if(typeof state!='undefined'&&state=='play'&&(BLK[e.code]||BLK[e.key])){e.preventDefault()}
+},true);
+addEventListener('keyup',function(e){
+  if(!(TV||seen)||inField(e))return;
+  if(typeof state!='undefined'&&state=='play'&&(BLK[e.code]||BLK[e.key])){e.preventDefault()}
+},true);
+
+/* botao Voltar do controle/controle remoto: abre o menu de pausa em vez de sair do jogo */
+if(TV){
+  try{history.pushState({g:1},'');}catch(x){}
+  addEventListener('popstate',function(){
+    try{history.pushState({g:1},'');}catch(x){}
+    if(typeof state!='undefined'&&state=='play'){var b=document.getElementById('hbm');if(b)b.click()}
+  });
+}
+
+/* trava o ponteiro (esconde o cursor de vez) quando o navegador permitir */
+function lock(){
+  if((TV||seen)&&typeof state!='undefined'&&state=='play'&&!document.pointerLockElement){
+    try{var c=document.querySelector('canvas');c&&c.requestPointerLock&&c.requestPointerLock()}catch(x){}
+  }
+}
+addEventListener('keydown',lock,true);
+addEventListener('pointerdown',lock,true);
+addEventListener('click',lock,true);
+})();
+</script>
+
+<style>
+#aimRing,#aimKnob{position:fixed;z-index:70;pointer-events:none;border-radius:50%;display:none;transform:translate(-50%,-50%)}
+#aimRing{width:128px;height:128px;border:3px dashed #fff9;background:#0003}
+#aimKnob{width:44px;height:44px;background:#ffd21fcc;border:3px solid #fff}
+</style>
+<script>
+/* ===== MIRA POR ARRASTE no botão de tiro (Futebol e Queimada Teams) ===== */
+(function(){
+var b=document.getElementById('bF');if(!b)return;
+var ring=document.createElement('div'),knob=document.createElement('div');ring.id='aimRing';knob.id='aimKnob';document.body.append(ring,knob);
+var d=null,DZ=14,MAXR=60;
+function active(){return typeof AM!='undefined'&&(AM=='fb'||AM=='qt')&&typeof state!='undefined'&&state=='play'}
+function show(on){ring.style.display=knob.style.display=on?'block':'none'}
+function place(el,x,y){el.style.left=x+'px';el.style.top=y+'px'}
+b.addEventListener('pointerdown',function(e){
+  if(!active())return;
+  d={id:e.pointerId,x:e.clientX,y:e.clientY};
+  try{b.setPointerCapture(e.pointerId)}catch(x){}
+  place(ring,d.x,d.y);place(knob,d.x,d.y);show(true);
+},true);
+b.addEventListener('pointermove',function(e){
+  if(!d||e.pointerId!==d.id)return;
+  var dx=e.clientX-d.x,dy=e.clientY-d.y,m=Math.hypot(dx,dy);
+  if(m<DZ){P.ao=0}else{P.ao=-Math.atan2(dx,-dy)}   /* para cima = reto; direita = vira à direita; baixo = para trás */
+  var k=m>MAXR?MAXR/m:1;place(knob,d.x+dx*k,d.y+dy*k);
+},true);
+function end(e){
+  if(!d||(e&&e.pointerId!==d.id))return;
+  d=null;show(false);
+  setTimeout(function(){if(!P.fh)P.ao=0},220);   /* o chute/lançamento já usou a mira nesse intervalo */
+}
+b.addEventListener('pointerup',end,true);
+b.addEventListener('pointercancel',end,true);
+})();
 </script>
 </body></html>
