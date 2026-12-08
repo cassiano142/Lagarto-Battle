@@ -1752,7 +1752,7 @@ uR=function(){uR1();if(uM!='s')return;
 /* ===== MENU ☰ (configurações, eventos, atualizações...) + aba de ATUALIZAÇÕES ===== */
 (()=>{
 const st=document.createElement('style');
-st.textContent='#mrt{display:flex;align-items:center;gap:8px}#mnb{width:42px;height:42px;border-radius:50%;border:3px solid #1a1030;background:#1a1030b8;color:#fff;font:400 24px/1 var(--f);padding:0;display:flex;align-items:center;justify-content:center}#evb{display:none!important}#mnp{position:fixed;inset:0;z-index:98;display:none;align-items:center;justify-content:center;background:#140a2ccc}#mnp .pc{display:flex;flex-direction:column;touch-action:pan-y}#mnp .mc{margin-bottom:8px}#mnp .sm{align-self:center;margin-top:4px}.upc{background:#ffffff14;border:2px solid #ffd84a55;border-radius:12px;padding:8px 10px;margin:6px 0;text-align:left;font-size:14px}.upc b{display:block;font:400 17px var(--f);color:#ffd21f}.upc small{opacity:.8}.upc ul{margin:4px 0 0;padding-left:20px}.upc li{margin:2px 0}.upn{font:400 12px var(--f);color:#8fd3ff;margin:8px 0 0;text-align:left}.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stg div{background:#ffffff14;border:2px solid #1a1030;border-radius:12px;padding:8px;text-align:center;font:400 20px var(--f)}.stg small{display:block;font:12px var(--f);opacity:.8}@media (max-height:520px){#mnb{width:32px;height:32px;font-size:18px;border-width:2px}}';
+st.textContent='#mrt{display:flex;align-items:center;gap:8px}#mnb{width:42px;height:42px;border-radius:50%;border:3px solid #1a1030;background:#1a1030b8;color:#fff;font:400 24px/1 var(--f);padding:0;display:flex;align-items:center;justify-content:center}#evb,#evn{display:none!important}#mnp .pc>*{flex-shrink:0}#mnp .pc{overscroll-behavior:contain}#mnp .bdg{margin-left:auto;background:#e8232f;border:2px solid #1a1030;border-radius:99px;padding:0 8px;font:400 14px var(--f);color:#fff}#mnp{position:fixed;inset:0;z-index:98;display:none;align-items:center;justify-content:center;background:#140a2ccc}#mnp .pc{display:flex;flex-direction:column;touch-action:pan-y}#mnp .mc{margin-bottom:8px}#mnp .sm{align-self:center;margin-top:4px}.upc{background:#ffffff14;border:2px solid #ffd84a55;border-radius:12px;padding:8px 10px;margin:6px 0;text-align:left;font-size:14px}.upc b{display:block;font:400 17px var(--f);color:#ffd21f}.upc small{opacity:.8}.upc ul{margin:4px 0 0;padding-left:20px}.upc li{margin:2px 0}.upn{font:400 12px var(--f);color:#8fd3ff;margin:8px 0 0;text-align:left}.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stg div{background:#ffffff14;border:2px solid #1a1030;border-radius:12px;padding:8px;text-align:center;font:400 20px var(--f)}.stg small{display:block;font:12px var(--f);opacity:.8}@media (max-height:520px){#mnb{width:32px;height:32px;font-size:18px;border-width:2px}}';
 document.head.appendChild(st);
 
 /* ===== BANNER da próxima atualização (aba Atualizações) ===== */
@@ -1761,7 +1761,7 @@ bst.textContent='.upb{position:relative;overflow:hidden;margin:4px 0 10px;paddin
 bst.textContent+='.upb{padding:0 0 8px;background:#1a1030}.upb svg{display:block;width:100%;height:auto}.upb .bc{margin-top:8px}';
 document.head.appendChild(bst);
 const UPD_DATE=new Date(2026,11,12,0,0,0); /* sábado 12/12/2026 às 00:00 (hora do aparelho) — para mudar a data, edite aqui */
-const upBanner=()=>'<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagarto Battle: Novas armas de batalha, sábado 12/12"><defs>
+const upBanner=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagarto Battle: Novas armas de batalha, sábado 12/12"><defs>
 <linearGradient id="ubsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b0f6b"/><stop offset=".45" stop-color="#8a2fa8"/><stop offset=".78" stop-color="#ff7a3a"/><stop offset="1" stop-color="#ffc24a"/></linearGradient>
 <radialGradient id="ubsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffc34a" stop-opacity=".95"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
 <linearGradient id="ubgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a62"/><stop offset="1" stop-color="#150a2e"/></linearGradient>
@@ -1781,7 +1781,7 @@ const upBanner=()=>'<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://ww
 <text x="611" y="381" text-anchor="middle" font-size="24" textLength="318" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">SÁBADO 12/12 • ATUALIZAÇÃO</text></g>
 <g transform="rotate(-12 62 352)"><polygon points="62.0,308.0 69.6,318.9 81.1,312.4 83.2,325.4 96.4,324.6 92.6,337.2 104.9,342.2 96.0,352.0 104.9,361.8 92.6,366.8 96.4,379.4 83.2,378.6 81.1,391.6 69.6,385.1 62.0,396.0 54.4,385.1 42.9,391.6 40.8,378.6 27.6,379.4 31.4,366.8 19.1,361.8 28.0,352.0 19.1,342.2 31.4,337.2 27.6,324.6 40.8,325.4 42.9,312.4 54.4,318.9" fill="#ffd21f" stroke="#1a1030" stroke-width="4" stroke-linejoin="round"/>
 <text x="62" y="362" text-anchor="middle" font-size="28" textLength="64" lengthAdjust="spacingAndGlyphs" fill="#e8232f" stroke="#fff" stroke-width="4">NOVO!</text></g>
-</g></svg><div class="bc" id="upcd"></div></div>';
+</g></svg><div class="bc" id="upcd"></div></div>`;
 function upTick(){
  const el=document.getElementById('upcd');if(!el)return;
  let t=UPD_DATE-Date.now();
@@ -1811,7 +1811,7 @@ const fsOn=()=>!!document.fullscreenElement;
 function draw(){
  let h='';
  if(view=='m'){
-  h='<h2>☰ MENU</h2>'+mc('s','⚙','Configurações','Som, tela cheia e mais')+mc('e','🎄','Eventos','Natal Lagarto')+mc('u','📰','Atualizações','Novidades do jogo')+mc('t','📊','Estatísticas','Rank, abates, vitórias e passe')+mc('a','👤','Minha conta','Salvar e entrar na conta')+mc('h','❓','Como jogar','Controles');
+  h='<h2>☰ MENU</h2>'+mc('s','⚙','Configurações','Som, tela cheia e mais')+mc('e','🎄','Eventos','Natal Lagarto'+(()=>{const b=$('evn');const m=b&&b.textContent.match(/(\d+) presente/);return m?' · 🎀 '+m[1]+' presente(s)!':''})())+mc('u','📰','Atualizações','Novidades do jogo')+mc('t','📊','Estatísticas','Rank, abates, vitórias e passe')+mc('a','👤','Minha conta','Salvar e entrar na conta')+mc('h','❓','Como jogar','Controles');
  }else if(view=='s'){
   h='<h2>⚙ CONFIGURAÇÕES</h2>'+mc('snd',mute?'🔇':'🔊','Som: '+(mute?'desligado':'ligado'),'Toque para '+(mute?'ligar':'desligar'))+mc('fs','⛶','Tela cheia: '+(fsOn()?'ligada':'desligada'),'Toque para '+(fsOn()?'sair':'entrar'))+mc('rl','🔄','Recarregar o jogo','Use para pegar uma atualização nova');
  }else if(view=='u'){
