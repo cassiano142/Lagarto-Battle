@@ -378,7 +378,7 @@ if(any){snd('hit');pjHM()}pjFx(p,r,0xff7a1a,.35,.85);pjFx(p,r*.6,0xfff1a0,.25,.9
 function pjAim(o){if(P.tg&&P.tg.alive&&!(P.sz>.3))ray.set(C.position,v3.set(P.tg.x,1.4,P.tg.z).sub(C.position).normalize());else ray.setFromCamera({x:0,y:0},C);const ob=[...solids];targets().forEach(b=>b.alive&&ob.push(...b.meshes));const h=ray.intersectObjects(ob,false)[0],e=h?h.point.clone():ray.ray.at(80,new THREE.Vector3());return e.sub(o).normalize()}
 function pjAdd(q){const g=pjObj(q.k);g.position.copy(q.o);if(q.k!='bm')g.lookAt(q.o.clone().add(q.d));g.visible=!(q.dl>0);S.add(g);PJ.push({k:q.k,g,p:q.o.clone(),d:q.d.clone(),sp:q.sp,max:q.max,tr:0,dl:q.dl||0,ph:0,hit:new Set(),life:6,w:q.w,sm:0})}
 function pjFire(w,s){P.cd=w.r;P.rk=1;P.g.gun.getWorldPosition(v3);const o=v3.clone(),dir=pjAim(o);
-if(w.pj=='ar'){const n=Math.min(3,s.a);s.a-=n;snd('pjar');for(let i=0;i<n;i++){const a=(i-1)*.14,c=Math.cos(a),sn=Math.sin(a);pjAdd({k:'ar',o,d:new THREE.Vector3(dir.x*c+dir.z*sn,dir.y,-dir.x*sn+dir.z*c),sp:62,max:75,dl:i*.09,w})}}
+if(w.pj=='ar'){const n=Math.min(3,s.a);s.a-=n;snd('pjar');for(let i=0;i<n;i++){const k=i-(n-1)/2,a=k*.04,c=Math.cos(a),sn=Math.sin(a),hz=Math.hypot(dir.x,dir.z)||1,oo=o.clone();oo.x+=-dir.z/hz*k*.32;oo.z+=dir.x/hz*k*.32;pjAdd({k:'ar',o:oo,d:new THREE.Vector3(dir.x*c+dir.z*sn,dir.y,-dir.x*sn+dir.z*c),sp:62,max:75,dl:0,w})}}
 else{s.a--;snd(w.pj=='bm'?'pjbm':'pjrk');pjAdd(w.pj=='bm'?{k:'bm',o,d:dir,sp:34,max:30,w}:{k:'rk',o,d:dir,sp:36,max:110,w})}}
 function pjUpd(dt){
 if(state!='play'){if(PJ.length||PJX.length){PJ.forEach(p=>S.remove(p.g));PJ.length=0;PJX.forEach(x=>{S.remove(x.m);x.m.material.dispose()});PJX.length=0}return}
@@ -2076,7 +2076,7 @@ const DS={
  gl:'Dano médio com tiros bem precisos.',
  ls:'Sniper com laser: dano gigante e precisão total.',
  vz:'Exclusiva VIP. Choque de curta distância que continua causando dano.',
- ab:'Lança 3 flechas em leque que explodem ao acertar.',
+ ab:'Lança 3 flechas juntinhas, lado a lado, que explodem ao acertar.',
  bm:'Vai bem longe e volta, podendo acertar duas vezes.',
  lf:'Explosão em área, mas só 4 de munição.'
 };
@@ -2099,7 +2099,7 @@ function spec(w){
  const up=(a,b,fmt)=>a>b+1e-9?'<em>▲ '+(fmt?fmt(a-b):f1(a-b))+'</em>':'';
  const tags=[];
  if(w.p)tags.push('🌪 '+w.p+' chumbos por tiro');
- if(w.pj=='ar')tags.push('🏹 3 flechas em leque que explodem','Gasta 3 de munição por disparo');
+ if(w.pj=='ar')tags.push('🏹 3 flechas juntinhas que explodem','Gasta 3 de munição por disparo');
  if(w.pj=='bm')tags.push('🪃 Vai e volta: pode acertar 2 vezes');
  if(w.pj=='rk')tags.push('🚀 Explosão em área');
  if(w.mel)tags.push('⚡ Curta distância ('+w.mel+' m)','Choque continua causando dano por '+w.dt+'s');
