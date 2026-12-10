@@ -1810,12 +1810,12 @@ uR=function(){uR2();if(uM!='s'||Date.now()<NWD)return;
 /* ===== 🏅 MAESTRIAS DE ARMA (atualização 19/12) ===== */
 (function(){
 const on=()=>Date.now()>=NMD,MSM={k:{},u:{}};let dirty=0,uMs='pi';
-const MT={k:{n:L=>3+2*L,t:n=>'Abater '+n+' lagartos'},h:{n:L=>12+8*L,t:n=>'Acertar '+n+' tiros'},d:{n:L=>250+150*L,t:n=>'Causar '+n+' de dano'},w:{n:L=>1+Math.floor(L/4),t:n=>'Vencer '+n+(n>1?' partidas':' partida')},p:{n:L=>2+Math.floor(L/3),t:n=>'Jogar '+n+' partidas acertando tiros'},m:{n:L=>2+Math.floor(L/2),t:n=>'Abater '+n+' numa só partida'}};
+const MT={k:{n:L=>10+6*L,t:n=>'Abater '+n+' lagartos'},h:{n:L=>40+25*L,t:n=>'Acertar '+n+' tiros'},d:{n:L=>1200+500*L,t:n=>'Causar '+n+' de dano'},w:{n:L=>2+Math.floor(L/3),t:n=>'Vencer '+n+(n>1?' partidas':' partida')},p:{n:L=>3+Math.floor(L/2),t:n=>'Jogar '+n+' partidas acertando tiros'},m:{n:L=>4+Math.floor(L/2),t:n=>'Abater '+n+' numa só partida'}};
 const RW=[0,{c:30},{c:40},{c:50,t:'Aprendiz'},{c:60},{c:80,tr:1},{c:90,t:'Veterano'},{g:3},{c:100},{c:120,t:'Especialista'},{sk:1,t:'Mestre'}];
 const P10={pi:{r:.9,x:'cadência +10% extra'},rv:{r:.9,x:'cadência +10% extra'},fu:{s:.8,x:'precisão +20% extra'},sm:{s:.8,x:'precisão +20% extra'},ra:{s:.8,x:'precisão +20% extra'},sh:{s:.75,x:'chumbos mais agrupados (+25%)'},sn:{kx:2,x:'+2 balas por abate'},ls:{kx:2,x:'+2 balas por abate'},gl:{kx:2,x:'+2 balas por abate'},ab:{xr:1.25,x:'explosão 25% maior'},lf:{xr:1.25,x:'explosão 25% maior'},bm:{bs:1.4,x:'volta 40% mais rápido'},vz:{dt:1.5,x:'choque dura 50% mais'}};
 const gen=l=>Object.keys(MT).sort(()=>Math.random()-.5).slice(0,5).map(t=>({t,n:MT[t].n(l),p:0}));
-const one=(l,not)=>{const ks=Object.keys(MT).filter(k=>k!=not),t=ks[Math.random()*ks.length|0];return{t,n:MT[t].n(l),p:0}};
-const MD=id=>{if(!ST.ms||typeof ST.ms!='object')ST.ms={};return ST.ms[id]||(ST.ms[id]={l:0,k:0,q:gen(0)})};
+const SKC=l=>8*(l+1)+2*l*l;
+const MD=id=>{if(!ST.ms||typeof ST.ms!='object')ST.ms={};let m=ST.ms[id];if(!m)m=ST.ms[id]={l:0,k:0,q:gen(0),v:2};else if(m.v!=2){m.v=2;if((m.l|0)<10)m.q=gen(m.l|0)}return m};
 const LV=id=>on()&&ST.ms&&ST.ms[id]?ST.ms[id].l|0:0;
 const isW=id=>!!id&&!!WP.find(x=>x.id==id);
 function up(id){const m=MD(id),w=WP.find(x=>x.id==id);m.l++;const r=RW[m.l];let t='🏅 '+w.n+' · Maestria '+m.l+'!';
@@ -1824,6 +1824,7 @@ function up(id){const m=MD(id),w=WP.find(x=>x.id==id);m.l++;const r=RW[m.l];let 
  m.q=m.l>=10?[]:gen(m.l);sv();try{stat()}catch(e){}try{snd('win');msg(t)}catch(e){}}
 function prog(id,t,v,set){const m=MD(id);if(m.l>=10)return;let ch=0;m.q.forEach(q=>{if(q.t!=t||q.p>=q.n)return;q.p=Math.min(q.n,set?Math.max(q.p,v):q.p+v);ch=1});if(ch){dirty=1;if(m.q.every(q=>q.p>=q.n))up(id)}}
 setInterval(()=>{if(dirty){dirty=0;sv()}},3000);
+function skp(id,ix){const m=MD(id),l=m.l|0,pd=ix.filter(i=>m.q[i]&&m.q[i].p<m.q[i].n);if(!pd.length)return;const cost=SKC(l)*pd.length,have=+ST.cr||0;if(have<cost){try{msg('Faltam '+(cost-have)+' 💎 para pular');snd('hurt')}catch(e){}return}ST.cr=have-cost;pd.forEach(i=>{m.q[i].p=m.q[i].n});try{snd('chest')}catch(e){}if(m.q.every(q=>q.p>=q.n))up(id);else{sv();try{stat()}catch(e){}}}
 const cur=()=>{if(!on()||P.w<0||!W[P.w])return null;const id=W[P.w].id;return isW(id)?id:null};
 window.msH=d=>{const id=cur();if(!id)return d;const l=LV(id),nd=d*(1+Math.min(.08,.02*Math.ceil(l/2)));MSM.u[id]=1;prog(id,'h',1);prog(id,'d',nd);return nd};
 window.msK=()=>{const id=cur();if(!id)return;const m=MD(id);m.k=(m.k|0)+1;MSM.k[id]=(MSM.k[id]|0)+1;MSM.u[id]=1;prog(id,'k',1);prog(id,'m',MSM.k[id],1)};
@@ -1850,12 +1851,12 @@ uR=function(){uR3();if(!on())return;
  box.style.cssText='grid-column:1/-1;width:100%;text-align:left;padding:6px 10px;box-sizing:border-box';
  const bar=(a,b,c)=>'<div style="height:10px;border-radius:6px;background:#ffffff22;overflow:hidden"><div style="height:100%;width:'+Math.round(100*a/b)+'%;background:'+(c||'linear-gradient(90deg,#ffd84a,#ff9d1f)')+'"></div></div>';
  let h='<div style="font-size:20px">'+w.i+' '+w.n+' · <b style="color:#ffd84a">Maestria '+l+'/10</b></div><small style="opacity:.85">'+ttl(l)+' · 🦎 '+(m.k|0)+' abates</small>'+bar(l,10);
- if(l<10){h+='<div style="margin-top:8px;font-size:14px">Complete as 5 missões para subir de nível. Pode pular qualquer uma:</div>'}else h+='<div style="margin-top:8px;font-size:15px;color:#5dff8a">🏆 MAESTRIA MÁXIMA! Skin Maestre liberada na aba Skins de arma.</div>';
+ if(l<10){h+='<div style="margin-top:8px;font-size:14px">Complete as 5 missões para subir de nível (algumas levam várias partidas). Ou pague 💎 para pular: quanto maior a maestria, mais caro. A missão pulada conta como completa.</div>'}else h+='<div style="margin-top:8px;font-size:15px;color:#5dff8a">🏆 MAESTRIA MÁXIMA! Skin Maestre liberada na aba Skins de arma.</div>';
  box.innerHTML=h;
  m.q.forEach((q,i)=>{const ok=q.p>=q.n,row=mk('div','','<div style="flex:1"><div style="font-size:14px">'+(ok?'✔ ':'')+MT[q.t].t(q.n)+'</div>'+bar(q.p,q.n,ok?'#5dff8a':'')+'<small>'+Math.floor(q.p)+' / '+q.n+'</small></div>');
   row.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 0;background:#ffffff14;border:2px solid #ffd84a44;border-radius:10px;padding:6px 8px';
-  if(!ok){const b=mk('button','of','<b class="ofG">⏭ PULAR</b>',()=>{m.q[i]=one(l,q.t);sv();snd('click');uR()});b.style.cssText+=';min-width:90px;min-height:40px;flex:none';row.append(b)}box.append(row)});
- if(l<10){const sa=mk('button','of','<b class="ofG">🔄 PULAR TODAS</b>',()=>{m.q=m.q.map(q=>q.p>=q.n?q:one(l,q.t));sv();snd('click');uR()});sa.style.cssText+=';min-height:40px;margin:4px 0';box.append(sa);
+  if(!ok){const b=mk('button','of','<b class="ofG">⏭ PULAR<br>💎 '+SKC(l)+'</b>',()=>{skp(id,[i]);uR()});b.style.cssText+=';min-width:90px;min-height:40px;flex:none';row.append(b)}box.append(row)});
+ if(l<10){const pn=m.q.filter(q=>q.p<q.n).length,sa=mk('button','of','<b class="ofG">⏭ PULAR TODAS · 💎 '+pn*SKC(l)+'</b>',()=>{skp(id,m.q.map((q,i)=>i));uR()});if(!pn)sa.style.display='none';sa.style.cssText+=';min-height:40px;margin:4px 0';box.append(sa);
   box.append(mk('small','','🎁 Prêmio da Maestria '+(l+1)+': '+rwT(l+1)))}
  const b=[];if(l){b.push('💥 dano +'+Math.round(Math.min(.08,.02*Math.ceil(l/2))*100)+'%');b.push('⚡ cadência −'+l+'%');if(w.s)b.push('🎯 precisão +'+3*Math.floor(l/2)+'%');b.push('📦 munição de baú +'+Math.round(2.5*l)+'%');if(l>=3)b.push('♻️ +'+Math.floor(l/3)+' bala por abate')}
  const x=document.createElement('small');x.style.cssText='display:block;margin-top:8px;opacity:.9';x.textContent=(b.length?'Bônus ativos: '+b.join(' · '):'Suba de nível para liberar bônus na arma.')+(P10[id]?' · 🏆 Nível 10: '+P10[id].x:'');box.append(x);
@@ -1931,7 +1932,7 @@ setInterval(upTick,1000);
 
 /* >>> Para adicionar uma atualização nova: coloque um item NO COMEÇO desta lista <<< */
 const UPD=[
- ...(Date.now()>=NMD?[{d:'19/12/2026',t:'🏅 Maestrias de arma',l:['Nova aba 🏅 Maestrias na Loja e no Inventário: cada arma tem a sua maestria, do nível 1 ao 10','5 missões por nível: dá para pular uma ou todas (aparece outra no lugar)','Prêmios: moedas, 💎, título, cor de tiro exclusiva e a skin dourada Maestre (no nível 10)','Melhorias na arma: mais precisão, cadência, munição e dano (pequenas), e um bônus exclusivo no nível 10']}]:[]),
+ ...(Date.now()>=NMD?[{d:'19/12/2026',t:'🏅 Maestrias de arma',l:['Nova aba 🏅 Maestrias na Loja e no Inventário: cada arma tem a sua maestria, do nível 1 ao 10','5 missões por nível, mais difíceis (algumas levam várias partidas). Dá para pular qualquer missão pagando 💎: quanto maior a maestria, mais caro','Prêmios: moedas, 💎, título, cor de tiro exclusiva e a skin dourada Maestre (no nível 10)','Melhorias na arma: mais precisão, cadência, munição e dano (pequenas), e um bônus exclusivo no nível 10']}]:[]),
  ...(Date.now()>=NWD?[{d:'12/12/2026',t:'🆕 Novas armas de batalha',l:['🏹 Arco Explosivo: lança 3 flechas em leque que explodem ao acertar (1200 🪙)','🪃 Bumerangue: vai até longe e volta, podendo acertar duas vezes (800 🪙)','🚀 Lança-Foguete: explosão em área, só 4 de munição (1800 🪙)','Disponíveis na 🏪 Loja, aba Armas','🎟 Nova aba Códigos na Loja: resgate códigos promocionais para ganhar prêmios']}]:[]),
  {d:'08/12/2026',t:'🆕 Novo menu e aba de Atualizações',l:[
   'Botão ☰ no canto: Configurações, Eventos, Atualizações, Estatísticas, Minha conta e Como jogar',
@@ -2126,7 +2127,7 @@ function spec(w){
    h+='<div class="q"><b>Missões do nível '+(m.l+1)+'</b></div>'+m.q.map(q=>'<div class="q">'+(q.ok?'✔ ':'')+q.t+'<div class="bar'+(q.ok?' ok':'')+'"><div style="width:'+Math.round(100*q.p/q.n)+'%"></div></div><small>'+q.p+' / '+q.n+'</small></div>').join('')
     +'<div class="q">🎁 Prêmio: '+m.nx+'</div>';
   }else h+='<div class="q" style="color:#5dff8a">🏆 Maestria máxima! Skin Maestre liberada.</div>';
-  h+='<button class="sm bl" data-go="ms" style="margin-top:6px">🏅 Pular missões / ver todas</button></div>';
+  h+='<button class="sm bl" data-go="ms" style="margin-top:6px">🏅 Ver missões da maestria</button></div>';
  }else if(m&&!m.on){
   h+='<div class="ivg lk"><h4>🏅 Maestrias chegam dia 19/12</h4>Cada arma terá a sua maestria (níveis 1 a 10) com missões, prêmios, melhorias na arma e skin dourada. Os bônus vão aparecer aqui.</div>';
  }
