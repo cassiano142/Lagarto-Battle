@@ -197,18 +197,20 @@ const MODES=[{id:'',i:'⚔',n:'Battle Royale',d:'Salte do helicóptero, saqueie 
 const TMM=()=>AM==="zn"||AM==="fb"||AM==="qt",ZPOS=[[0,0],[-30,0],[30,0],[-17,-22],[17,-22],[-17,22],[17,22]],ZRD=7,ZBS=42,ZC=[0x2d7be0,0xe0392d],ZG=0xd0d0d0,ZY=0xffd43b,zk=new THREE.Color(),zk2=new THREE.Color(),zx=(x,z,m)=>AM=='zn'&&(ZPOS.some(p=>Math.hypot(x-p[0],z-p[1])<ZRD+m)||Math.hypot(x,Math.abs(z)-ZBS)<ZRD+m);let ZN=[],ZT=180,ztt='',zdraw=0,zlast='',znTxt='';
 const BALL={id:'qb',n:'Bola',d:100,r:.55,s:.01,m:999,c:0xff4a4a,sn:0,i:'🏐'};
 const RK=[[0,'Bronze','Filhote de Lagarto','🟤'],[120,'Prata','Lagartixa Esperta','⚪'],[300,'Ouro','Camaleão','🟡'],[560,'Platina','Jacaré do Pântano','🔷'],[730,'Esmeralda','Lagarto Esmeralda','🟢'],[900,'Diamante','Dragão de Komodo','💎'],[1300,'Mestre','Mestre Lagarto','🟣'],[1800,'Legend','Lenda Viva do Lagarto','👑']],rk=()=>{let i=0;RK.forEach((r,j)=>{if(ST.rp>=r[0])i=j});return i},MODS=[['g0','🌌 Gravidade Zero','Seus pulos viram voos longos!'],['hp','🐢 Pouca Vida','Todo mundo com só 50 de vida'],['zr','⚡ Zona Rápida','A zona fecha bem mais cedo'],['fg','🌫 Neblina','Quase não dá para ver longe'],['nt','🌙 Noite Escura','Tudo escuro: só você tem uma lanterna'],['gg','🦖 Lagartos Gigantes','Todo mundo fica enorme e fácil de acertar'],['mn','🐜 Lagartos Minis','Todo mundo fica minúsculo e difícil de acertar'],['ba','📦 Baús Turbo','Os baús dão munição x3'],['vl','💨 Super Velocidade','Você corre 50% mais rápido'],['bf','😡 Bots Furiosos','Os bots acertam muito mais'],['dd','💥 Dano Dobro','Você e os bots tomam o dobro de dano']];
-const sv=()=>{try{localStorage.setItem('lb',JSON.stringify(ST))}catch(e){}},has=x=>x.vx?VEV():x.lg?ST.lg:x.ms?!!ST.own[x.id]:x.pk?!!ST.own[x.id]:(!x.pr||ST.own[x.id]);
+const sv=()=>{try{localStorage.setItem('lb',JSON.stringify(ST))}catch(e){}},has=x=>x.vx?VEV():x.cr?!!ST.own[x.id]:x.lg?ST.lg:x.ms?!!ST.own[x.id]:x.pk?!!ST.own[x.id]:(!x.pr||ST.own[x.id]);
 const VIP=()=>(+ST.vip||0)>Date.now(),VEV=()=>!!ST.ve||(+ST.vip||0)>0,NS=()=>VIP()?5:4,VCOL=['#ffffff','#ffd84a','#ff5d5d','#4ac8ff','#5dff8a','#d36bff','#ff9a3c'];
 const VDC=.8,VDD=.7,vp=p=>VIP()?Math.round(p*VDC):p,vd=p=>VIP()?Math.round(p*VDD):p,vipIc=z=>'<svg width="'+z+'" height="'+z+'" viewBox="0 0 34 34" style="display:inline-block;vertical-align:middle"><circle cx="17" cy="17" r="15" fill="#1f6bff" stroke="#1a1030" stroke-width="2.4"/><circle cx="17" cy="15" r="11" fill="#4ac8ff" opacity=".55"/><path d="M8.5 23 7.5 12.5l5 4 4.5-6.5 4.5 6.5 5-4L25.5 23z" fill="#ffd84a" stroke="#1a1030" stroke-width="1.8" stroke-linejoin="round"/><rect x="8.5" y="23" width="17" height="3" rx="1" fill="#ffb800" stroke="#1a1030" stroke-width="1.8"/><circle cx="7.5" cy="12" r="1.6" fill="#fff" stroke="#1a1030" stroke-width="1.2"/><circle cx="17" cy="9.5" r="1.6" fill="#fff" stroke="#1a1030" stroke-width="1.2"/><circle cx="26.5" cy="12" r="1.6" fill="#fff" stroke="#1a1030" stroke-width="1.2"/></svg>';
 const rbS=new THREE.MeshLambertMaterial({color:0xff66cc}),rbG=new THREE.MeshLambertMaterial({color:0xff66cc});
 const NMD=new Date(2026,11,19,0,0,0).getTime(); /* Maestrias de arma: sábado 19/12 00:00 — para testar antes, troque por 0 */
+const crp=it=>VIP()&&it.crv?it.crv:it.cr; /* preço em 💎 (VIP tem preço próprio) */
+const SWD=new Date(2027,0,5,0,0,0).getTime(); /* Super Sword: 05/01/2027 00:00 — para testar antes, troque por 0 */
 const NWD=new Date(2026,11,12,0,0,0).getTime(); /* lançamento das armas novas: sábado 12/12 00:00 — para testar antes, troque por 0 */
 const WP=[{id:'pi',n:'Pistola',d:22,r:.35,s:.004,m:18,c:0xcccccc,sn:0,i:'🔫',pr:0},{id:'fu',n:'Fuzil',d:12,r:.1,s:.02,m:45,c:0x3fbf4f,sn:1,i:'💥',pr:0},{id:'sh',n:'Shotgun',d:9,p:7,r:.85,s:.08,m:10,c:0xc27a3a,sn:2,i:'🌪',pr:0},{id:'sn',n:'Sniper',d:85,r:1.3,s:0,m:6,c:0x4a7bff,sn:3,i:'🎯',pr:0},
 {id:'rv',n:'Revólver',d:45,r:.65,s:.006,m:12,c:0xd9a441,sn:0,i:'🤠',pr:300},{id:'sm',n:'Metralhadora',d:7,r:.06,s:.03,m:70,c:0xff6a3d,sn:1,i:'⚡',pr:500},{id:'ra',n:'Rifle Pesado',d:20,r:.16,s:.012,m:36,c:0x2d5a3d,sn:1,i:'🎖',pr:700},{id:'gl',n:'Lança-Gosma',d:30,r:.5,s:.012,m:20,c:0x7cff4f,sn:2,i:'🧪',pr:900},{id:'ls',n:'Sniper Laser',d:110,r:1.6,s:0,m:5,c:0xff3b8a,sn:3,i:'🔭',pr:1500},
 {id:'vz',n:'Cobra Elétrica',d:10,r:1.2,s:0,m:12,c:0x4ac8ff,sn:4,i:'🐍',pr:0,vx:1,mel:6,dot:6,dt:2}].concat(Date.now()>=NWD?[
 {id:'ab',n:'Arco Explosivo',d:14,r:.7,s:0,m:15,c:0xff8a3d,sn:0,i:'🏹',pr:1200,pj:'ar'},
 {id:'bm',n:'Bumerangue',d:28,r:.8,s:0,m:12,c:0xffd21f,sn:0,i:'🪃',pr:800,pj:'bm'},
-{id:'lf',n:'Lança-Foguete',d:70,r:1.6,s:0,m:4,c:0xff5a2a,sn:2,i:'🚀',pr:1800,pj:'rk'}]:[]);
+{id:'lf',n:'Lança-Foguete',d:70,r:1.6,s:0,m:4,c:0xff5a2a,sn:2,i:'🚀',pr:1800,pj:'rk'}]:[]).concat(Date.now()>=SWD?[{id:'ss',n:'Super Sword',d:55,r:.5,s:0,m:1,c:0xa24bff,sn:4,i:'🗡️',pr:0,cr:150,crv:100,sw:1,mel:4.5,dash:22}]:[]);
 const WS=[{id:'df',n:'Original',i:'⬜',pr:0},{id:'ro',n:'Rosa Neon',c:0xff4fa8,pr:150},{id:'ge',n:'Gelo',c:0x7fe8ff,pr:150},{id:'la',n:'Lava',c:0xff4a1a,pr:250},{id:'ou',n:'Ouro',c:0xffd21f,pr:300},{id:'ga',n:'Galáxia',c:0x7a2fe0,pr:350},{id:'rb',n:'Arco-íris',rb:1,pr:600}].concat(Date.now()>=NMD?[{id:'ms',n:'Maestre',c:0xfff176,ms:1,pr:0}]:[]);
 const IT=[{id:'s0',sl:'sh',n:'Camisa Roxa',c:0x8a3fd6,pr:0},{id:'s1',sl:'sh',n:'Vermelha',c:0xe0392d,pr:0},{id:'s2',sl:'sh',n:'Azul',c:0x2d7be0,pr:0},{id:'s3',sl:'sh',n:'Laranja',c:0xf0a020,pr:50},{id:'s4',sl:'sh',n:'Turquesa',c:0x20c0a0,pr:50},{id:'s5',sl:'sh',n:'Rosa',c:0xff6ab8,pr:50},{id:'s6',sl:'sh',n:'Preta',c:0x2a2a35,pr:80},{id:'s7',sl:'sh',n:'Dourada',c:0xffd21f,pr:300},{id:'s8',sl:'sh',n:'Arco-íris',rb:1,pr:500},
 {id:'p0',sl:'pa',n:'Calça Roxa',c:0x3a2a5a,pr:0},{id:'p1',sl:'pa',n:'Jeans',c:0x2a5aa8,pr:0},{id:'p2',sl:'pa',n:'Calça Preta',c:0x1f1f28,pr:40},{id:'p3',sl:'pa',n:'Calça Verde',c:0x2f8a55,pr:60},{id:'p4',sl:'pa',n:'Calça Rosa',c:0xe0457b,pr:80},{id:'p5',sl:'pa',n:'Calça Dourada',c:0xc9a227,pr:300},
@@ -246,6 +248,7 @@ sm:{b:[.16,.18,.55],mz:-.69,p:[[.12,.12,.34,0,.01,-.44,DK],[.06,.06,.08,0,.01,-.
 ra:{b:[.2,.22,.8],mz:-1,p:[[.16,.28,.4,0,-.03,.58,DK],[.15,.15,.5,0,.02,-.65,DK],[.18,.18,.1,0,.02,-.95,DK2],[.26,.26,.16,0,-.22,-.02,DK2],[.08,.08,.5,0,.16,-.02,DK2],[.04,.2,.04,.1,-.15,-.8,DK2],[.04,.2,.04,-.1,-.15,-.8,DK2],[.12,.2,.12,0,-.2,.2,DK2]]},
 gl:{b:[.22,.22,.75],mz:-.52,p:[[.32,.32,.14,0,0,-.43,DK],[.22,.22,.02,0,0,-.51,0x7cff4f,1],[.18,.22,.28,0,.21,.12,0x3fa02a],[.12,.26,.14,0,-.22,.15,DK],[.1,.2,.1,0,-.18,-.2,DK],[.05,.07,.1,0,.14,-.3,DK2],[.14,.18,.25,0,0,.5,DK]]},
 ls:{b:[.14,.14,.75],mz:-.93,p:[[.06,.06,.5,0,.02,-.62,0xff3b8a,1],[.13,.13,.06,0,.02,-.45,DK],[.13,.13,.06,0,.02,-.7,DK],[.1,.1,.06,0,.02,-.9,DK2],[.1,.1,.4,0,.17,-.08,DK],[.08,.08,.03,0,.17,-.3,0xff3b8a,1],[.12,.22,.36,0,-.03,.52,DK],[.1,.12,.2,0,-.12,.08,0x7fe8ff,1]]},
+ss:{b:[.06,.06,.1],mz:-1.35,p:[[.05,.15,1.2,0,.06,-.8,0x9b4dff,1],[.02,.03,1.2,0,.15,-.8,0xf0d9ff,1],[.03,.1,.12,0,.06,-1.42,0xf0d9ff,1],[.24,.05,.24,0,.03,-.2,0x2a1a4d],[.07,.07,.42,0,.03,.06,0x1b1230],[.075,.075,.06,0,.03,.26,0xd4a017],[.08,.02,.1,0,.05,.0,0xb06bff,1]]},
 vz:{b:[.2,.2,.45],mz:-.66,p:[[.05,.05,.38,.07,.05,-.4,MT],[.05,.05,.38,-.07,.05,-.4,MT],[.07,.07,.08,.07,.05,-.62,0xdff6ff,1],[.07,.07,.08,-.07,.05,-.62,0xdff6ff,1],[.2,.14,.12,0,.05,-.22,DK],[.14,.3,.16,0,-.22,.1,DK],[.16,.06,.1,0,.14,0,0x4ac8ff,1],[.16,.06,.1,0,.14,-.12,0x4ac8ff,1],[.16,.06,.1,0,.14,.12,0x4ac8ff,1],[.04,.08,.05,0,-.12,-.02,DK2],[.12,.1,.2,0,-.14,.28,DK2]]}
 };
 function gunBuild(gn,id){const m=GM[id]||GM.pi,u=gn.userData;(u.kids||[]).forEach(c=>{gn.remove(c);c.geometry.dispose();if(c.userData.own)c.material.dispose()});gn.geometry.dispose();gn.geometry=new THREE.BoxGeometry(m.b[0],m.b[1],m.b[2]);u.kids=[];u.sk=[];
@@ -358,6 +361,25 @@ P.cd=w.r;s.a--;snd('shot4');P.rk=1;P.g.gun.getWorldPosition(v3);const o=v3.clone
 if(MP&&GR)GR.emit('shot',{a:[+o.x.toFixed(1),+o.y.toFixed(1),+o.z.toFixed(1)],b:[+e.x.toFixed(1),+e.y.toFixed(1),+e.z.toFixed(1)],w:4}).catch(()=>{});
 dmg(t,w.d,1);snd('hit');$('ch').classList.add('ht');setTimeout(()=>$('ch').classList.remove('ht'),90);
 if(t.alive||t.rp){for(let i=SHK.length-1;i>=0;i--)if(SHK[i].b===t)SHK.splice(i,1);SHK.push({b:t,t:w.dt,tk:.25,vf:0,dm:w.dot})}}
+
+/* ===== SUPER SWORD (katana roxa): golpe a cada .5s e DASH na Maestria 10 ===== */
+let SDS=null;
+function swHit(w,t){P.g.gun.getWorldPosition(v3);const o=v3.clone(),e=new THREE.Vector3(t.x,1.4,t.z);bolt(o,e,0xb06bff);bolt(o,e,0xf0d9ff);
+if(MP&&GR)GR.emit('shot',{a:[+o.x.toFixed(1),+o.y.toFixed(1),+o.z.toFixed(1)],b:[+e.x.toFixed(1),+e.y.toFixed(1),+e.z.toFixed(1)],w:4}).catch(()=>{});
+dmg(t,w.d,1);snd('hit');$('ch').classList.add('ht');setTimeout(()=>$('ch').classList.remove('ht'),90)}
+function swordFire(w){let t=null,td=1e9,fr=null,fd=1e9;const can=typeof msD=='function'&&msD('ss');
+for(const b of targets()){if(!b.alive||b.hw>0||(TMM()&&(b.rp?TM[b.rp]:b.tm)===P.tm))continue;const dx=b.x-P.x,dz=b.z-P.z,d=Math.hypot(dx,dz);let da=Math.atan2(-dx,-dz)-P.yaw;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));
+const ok=()=>los(new THREE.Vector3(P.x,1.6+P.y,P.z),new THREE.Vector3(b.x,1.4,b.z));
+if(d<=w.mel&&da<=1.1){if(d<td&&ok()){t=b;td=d}}else if(d>w.mel&&d<=w.dash&&da<=.8){if(d<fd&&ok()){fr=b;fd=d}}}
+tone(1300,.13,'sawtooth',.07,260);P.rk=1;
+if(t){P.cd=w.r;swHit(w,t);return}
+if(fr&&can){if((P.sdc||0)>0){P.cd=.3;snd('empty');msg('Dash recarregando ⏳');return}
+const dx=fr.x-P.x,dz=fr.z-P.z,d=Math.hypot(dx,dz),k=Math.max(0,d-2.4)/d;SDS={t:0,T:.2,x0:P.x,z0:P.z,tx:P.x+dx*k,tz:P.z+dz*k,tg:fr,w};P.cd=w.r+.2;P.sdc=3.5;tone(500,.25,'triangle',.1,1800);msg('🌀 DASH!');return}
+P.g.gun.getWorldPosition(v3);const o=v3.clone();bolt(o,new THREE.Vector3(o.x-Math.sin(P.yaw)*3.2,1.4,o.z-Math.cos(P.yaw)*3.2),0xb06bff);P.cd=w.r;
+if(fr&&!can)msg('Chegue perto do adversário 🗡️ (Maestria 10 libera o DASH)');else if(!fr)msg('Chegue perto de um adversário 🗡️')}
+function swUpd(dt){if(P.sdc>0)P.sdc-=dt;if(!SDS)return;if(state!='play'||P.dead>0){SDS=null;return}const d=SDS;d.t+=dt;const p=Math.min(1,d.t/d.T);mv(P,d.x0+(d.tx-d.x0)*p-P.x,d.z0+(d.tz-d.z0)*p-P.z);
+if(Math.random()<.7)bolt(new THREE.Vector3(P.x+rnd(-.5,.5),.2,P.z+rnd(-.5,.5)),new THREE.Vector3(P.x+rnd(-.5,.5),2.6,P.z+rnd(-.5,.5)),0xb06bff);
+if(p>=1){const t=d.tg,w=d.w;SDS=null;if(t&&(t.alive||t.rp)&&Math.hypot(t.x-P.x,t.z-P.z)<=w.mel+1.5){swHit(w,t)}}}
 function shockUpd(dt){if(!SHK.length)return;if(state!='play'){SHK.length=0;return}for(let i=SHK.length-1;i>=0;i--){const f=SHK[i],b=f.b;if(!b.alive){SHK.splice(i,1);continue}f.t-=dt;f.tk-=dt;f.vf-=dt;
 if(f.vf<=0){f.vf=.06;for(let k=0;k<2;k++)bolt(new THREE.Vector3(b.x+rnd(-.7,.7),.1,b.z+rnd(-.7,.7)),new THREE.Vector3(b.x+rnd(-.7,.7),2.9,b.z+rnd(-.7,.7)),k?0xdff6ff:0x4ac8ff)}
 if(f.tk<=0){f.tk+=.25;dmg(b,f.dm,1);snd('shock',.7);if(!b.alive){SHK.splice(i,1);continue}}
@@ -458,14 +480,14 @@ function hurt(d){if(P.dead>0)return;if(d>1)snd('hurt');P.hp-=d*(MOD=='dd'?2:1);f
 function dmg(b,d,byP){if(TMM()&&byP&&(b.rp?TM[b.rp]:b.tm)===P.tm)return;if(byP)d=msH(d);if(b.rp){if(GR)GR.emit('hit',{to:b.rp,d:Math.round(d),by:myPeer}).catch(()=>{});return}if(!b.alive)return;b.hp-=d;if(b.hp<=0){b.alive=0;WG.remove(b.g);if(AM=='zn')b.rt=5;if(byP){kills++;msK();snd('kill');vipFx(b.g.position.x,b.g.position.y+1.5,b.g.position.z);msg(AM=='qm'?'Queimou! 🔥':'Você eliminou um lagarto! 🦎');const s=P.inv[P.w];if(s)s.a+=Math.ceil(W[P.w].m/3)+msX(W[P.w].id)}if(AM!='zn'&&!bots.some(x=>x.alive&&(!TMM()||x.tm!==P.tm))&&state=='play'&&!MP)end(1)}}
 function setW(i){P.w=i;P.g.gun.visible=i>=0;if(i>=0)gunSet(P.g,W[i].id,gmId(W[i].id))}
 function sw(i){if(!P.inv[i])return;setW(P.w==i?-1:i);snd('swap')}
-function fire(){if(P.dead>0)return;if(AM=='hs'){hsTag();return}if(AM=='fb'){fbKick();return}if(AM=='qt')return;if(AM=='qm'){if(state=='play'&&!(P.swc>0)){P.swt=.3;P.swc=.75;tone(300,.12,'sawtooth',.1,700)}return}if(state!='play'||P.cd>0||P.air)return;if(P.w<0){P.cd=.8;msg('Equipe uma arma no inventário 🎒');return}const w=msW(W[P.w]),s=P.inv[P.w];if(!s||s.a<=0){P.cd=.4;snd('empty');msg('Sem munição! Procure baús 📦');return}
+function fire(){if(P.dead>0)return;if(AM=='hs'){hsTag();return}if(AM=='fb'){fbKick();return}if(AM=='qt')return;if(AM=='qm'){if(state=='play'&&!(P.swc>0)){P.swt=.3;P.swc=.75;tone(300,.12,'sawtooth',.1,700)}return}if(state!='play'||P.cd>0||P.air)return;if(P.w<0){P.cd=.8;msg('Equipe uma arma no inventário 🎒');return}const w=msW(W[P.w]),s=P.inv[P.w];if(w.sw){swordFire(w);return}if(!s||s.a<=0){P.cd=.4;snd('empty');msg('Sem munição! Procure baús 📦');return}
 if(w.mel){tazer(w,s);return}
 if(w.pj){pjFire(w,s);return}
 P.cd=w.r;s.a--;snd('shot'+W[P.w].sn);P.rk=1;P.kk=P.sz>.5?(w.sn==3?.03:.008):0;const objs=[];targets().forEach(b=>b.alive&&objs.push(...b.meshes));objs.push(...solids);P.g.gun.getWorldPosition(v3);const o=v3.clone();
 for(let i=0;i<(w.p||1);i++){if(P.tg&&P.tg.alive&&!(P.sz>.3)){ray.set(C.position,v3.set(P.tg.x,1.4,P.tg.z).sub(C.position).add(new THREE.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(w.s*v3.length()*1.5)).normalize())}else ray.setFromCamera({x:rnd(-1,1)*w.s*4,y:rnd(-1,1)*w.s*4},C);let h=ray.intersectObjects(objs,false)[0],end=h?h.point:ray.ray.at(120,new THREE.Vector3());if(h){bR.set(o,v3.copy(end).sub(o).normalize());bR.far=Math.max(0,end.distanceTo(o)-.3);const bh=bR.intersectObjects(solids,false)[0];if(bh){h=bh;end=bh.point}}tr(o,end,msTr(w.id,ghId(w.id)==w.c?(w.sn==4?0x4ac8ff:0xfff2a0):ghId(w.id),ghId(w.id)==w.c));
 if(i==0&&MP&&GR)GR.emit('shot',{a:[+o.x.toFixed(1),+o.y.toFixed(1),+o.z.toFixed(1)],b:[+end.x.toFixed(1),+end.y.toFixed(1),+end.z.toFixed(1)],w:W[P.w].sn}).catch(()=>{});
 if(h&&h.object.userData.bot){dmg(h.object.userData.bot,w.d*(MOD=='dd'?2:1),1);snd('hit');$('ch').classList.add('ht');setTimeout(()=>$('ch').classList.remove('ht'),90)}}}
-function openChest(){if(!near||state!='play')return;const c=near;c.open=1;bpMis('c',1);{const dq=bpDm();if(Math.random()<.01&&(dq.f.cc||0)<2){dq.f.cc=(dq.f.cc||0)+1;bpCr(1,'cristal raro no baú!')}}snd('chest');c.lid.rotation.x=-1.3;c.g.remove(c.beam);const r=Math.random()*100,i=W.length>4&&Math.random()<.2?4:r<22?0:r<58?1:r<82?2:3;P.inv[i]=P.inv[i]||{a:0};const ba=Math.round(W[i].m*(MOD=='ba'?3:1)*msAm(W[i].id));P.inv[i].a+=ba;P.hp=Math.min(P.mh||100,P.hp+20);msg('Baú: '+W[i].n+' (+'+ba+' balas) e +20 de vida. Equipe no inventário 🎒');if(MP&&GR)GR.emit('chest',{i:chests.indexOf(c)}).catch(()=>{})}
+function openChest(){if(!near||state!='play')return;const c=near;c.open=1;bpMis('c',1);{const dq=bpDm();if(Math.random()<.01&&(dq.f.cc||0)<2){dq.f.cc=(dq.f.cc||0)+1;bpCr(1,'cristal raro no baú!')}}snd('chest');c.lid.rotation.x=-1.3;c.g.remove(c.beam);const r=Math.random()*100,i=W.length>4&&Math.random()<.2?4:r<22?0:r<58?1:r<82?2:3;P.inv[i]=P.inv[i]||{a:0};const ba=Math.round(W[i].m*(MOD=='ba'?3:1)*msAm(W[i].id));P.inv[i].a+=ba;P.hp=Math.min(P.mh||100,P.hp+20);msg(W[i].sw?'Baú: '+W[i].n+' 🗡️ (munição infinita) e +20 de vida. Equipe no inventário 🎒':'Baú: '+W[i].n+' (+'+ba+' balas) e +20 de vida. Equipe no inventário 🎒');if(MP&&GR)GR.emit('chest',{i:chests.indexOf(c)}).catch(()=>{})}
 function end(win){state='end';try{msEnd(win)}catch(e){}const bt=Math.floor(T),bd=bpDm(),g0=bt<60?kills*2:Math.round(3+Math.min(bt,300)/60*2+kills*4+(win?40:0)),rem=Math.max(0,120-bd.n),gn=rem>0?Math.min(g0,rem):Math.round(g0*.2),xpg=bt<60?kills*4:20+kills*8+(win?50:0)+Math.min(Math.floor(bt/60),5)*4;bd.n+=gn;ST.c+=gn;bpXp(xpg);bpMis('m',1);bpMis('k',kills);if(win)bpMis('w',1);const dq=bpDm(),cx=[];ST.wst=win?(ST.wst||0)+1:0;if(ST.wst>=3&&!dq.f.s3){dq.f.s3=1;ST.cr=(ST.cr||0)+10;cx.push('+10 💎 (3 vitórias seguidas)')}if(kills>=8&&!dq.f.k10){dq.f.k10=1;ST.cr=(ST.cr||0)+5;cx.push('+5 💎 (8 abates)')}if(win&&['fb','qt','zn','hs'].includes(AM)&&!ST.fm[AM]){ST.fm[AM]=1;ST.cr=(ST.cr||0)+5;cx.push('+5 💎 (1ª vitória no modo)')}{const nf=window.nlMatch?window.nlMatch(win,bt,kills):0;if(nf)cx.push('+'+nf+' ❄️ (Natal)')}let rkT=' · +'+xpg+' XP'+(rem<=0?' (limite diário de moedas)':'');cx.forEach(t=>rkT+=' · '+t);
 if(RKD){const pl=(MP?Object.values(rp).filter(r=>r.b.alive).length:bots.filter(b=>b.alive).length)+1,d=(win?45:(AM=='zn'||AM=='fb'||AM=='qt'||AM=='hs')&&zdraw?0:AM?-6:pl<=3?22:pl<=7?8:-6)+kills*4,a=rk();ST.rp=Math.max(0,ST.rp+d);const b=rk();let rcr=0;for(let j=1;j<=b;j++)if(!ST.rc[j]&&RKCR[j]){ST.rc[j]=1;rcr+=RKCR[j]}if(rcr){ST.cr=(ST.cr||0)+rcr;rkT+=' · +'+rcr+' 💎 (rank)'}rkT+=' · '+(d>=0?'+':'')+d+' RP · '+RK[b][3]+' '+RK[b][1]+(b>a?' ⬆ SUBIU!':'');if(ST.rp>=1800&&!ST.lg){ST.lg=1;rkT+=' 👑 Roupa Lenda T1 desbloqueada!'}}document.exitPointerLock&&document.exitPointerLock();if(MP&&GR)GR.presence({al:0}).catch(()=>{});$('tt').textContent=AM=='zn'||AM=='fb'||AM=='qt'||AM=='hs'?ztt:TMM()?(win?'SEU TIME VENCEU! 🏆':'Você foi eliminado'):AM=='qm'?(win?'VOCÊ GANHOU A QUEIMADA! 🏐':'Você foi queimado! 🔥'):(win?'VITÓRIA ROYALE! 🏆':'Você foi eliminado');$('sub').textContent='Abates: '+kills+' · +'+gn+' 🪙'+rkT+'. Pronto para mais uma partida?';$('go').textContent='Jogar de novo';$('mp').style.display='none';$('rk').style.display='none';$('go').onclick=()=>location.reload();$('mm').classList.add('re');$('menu').classList.add('e');$('menu').style.display='flex';snd(win?'win':'lose');save(win);['bF','bJ','bW','bS'].forEach(i=>$(i).style.display='none')}
 const mk=(t,c,h,f)=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;if(f)e.onclick=f;return e},hx=c=>'#'+c.toString(16).padStart(6,'0'),RBG='linear-gradient(135deg,#f33,#fd3,#3d5,#38f,#c4f)',un=t=>$('un').textContent=t;
@@ -478,9 +500,9 @@ if(uM=='i'&&uT=='w'){const r=mk('div','hr','<small>Suas '+NS()+' armas da partid
 if(uT=='k'){const r=mk('div','hr','<small>Skin para qual arma?</small>');WP.filter(has).forEach(w=>r.append(mk('button','it'+(uW==w.id?' on':''),'<i>'+w.i+'</i>'+w.n,()=>{uW=w.id;PVW=w.id;pv();uR()})));g.append(r)}
 const e=EQ();L.forEach(it=>{const own=has(it);if(uM=='i'&&!own)return;let on=0;if(uT=='w')on=ld.includes(it.id);else if(uT=='k')on=(ST.ws[uW]||'df')==it.id;else on=e[it.sl]==it.id;
 const ic=it.i&&!(uT=='k'&&(it.c||it.rb))?'<i>'+it.i+'</i>':'<span class="sw" style="background:'+(it.rb?RBG:hx(it.c))+'"></span>';
-g.append(mk('button','it'+(on?' on':'')+(own?'':' lk'),ic+it.n+'<small>'+(own?(on?'✔ Equipado':(uM=='s'?'✔ Seu':'')):(it.lg?'🔒 Legend':it.ms?'🔒 Maestria 10':it.vx?'🔒 Exclusiva VIP':'🪙 '+vp(it.pr)+(VIP()?' 👑-20%':'')))+'</small>',()=>uA(it)))})}
+g.append(mk('button','it'+(on?' on':'')+(own?'':' lk'),ic+it.n+'<small>'+(own?(on?'✔ Equipado':(uM=='s'?'✔ Seu':'')):(it.lg?'🔒 Legend':it.ms?'🔒 Maestria 10':it.vx?'🔒 Exclusiva VIP':it.cr?'💎 '+crp(it)+(VIP()?' 👑':''):'🪙 '+vp(it.pr)+(VIP()?' 👑-20%':'')))+'</small>',()=>uA(it)))})}
 function uA(it){const own=has(it);
-if(!own){if(it.vx){un('Exclusiva de quem já assinou o Lagarto VIP 👑');snd('hurt');return}if(it.ms){un('Chegue à Maestria 10 em qualquer arma para ganhar! 🏅');snd('hurt');return}if(it.lg){un('Chegue ao Legend no rankeado para ganhar! 👑');snd('hurt');return}if(ST.c<vp(it.pr)){un('Faltam '+(vp(it.pr)-ST.c)+' 🪙 — jogue partidas para ganhar moedas!');snd('hurt');return}ST.c-=vp(it.pr);ST.own[it.id]=1;snd('chest');un('Desbloqueou '+it.n+'! '+(uT=='w'?'Coloque no inventário 🎒':'Já equipado ✨'));stat();if(uT=='w'){sv();uR();return}}
+if(!own){if(it.vx){un('Exclusiva de quem já assinou o Lagarto VIP 👑');snd('hurt');return}if(it.ms){un('Chegue à Maestria 10 em qualquer arma para ganhar! 🏅');snd('hurt');return}if(it.lg){un('Chegue ao Legend no rankeado para ganhar! 👑');snd('hurt');return}if(it.cr){if((ST.cr||0)<crp(it)){un('Faltam '+(crp(it)-(ST.cr||0))+' 💎 — ganhe diamantes nas missões do dia e no passe!');snd('hurt');return}ST.cr-=crp(it);ST.own[it.id]=1;snd('chest');un('Desbloqueou '+it.n+'! Coloque no inventário 🎒');stat();sv();uR();return}if(ST.c<vp(it.pr)){un('Faltam '+(vp(it.pr)-ST.c)+' 🪙 — jogue partidas para ganhar moedas!');snd('hurt');return}ST.c-=vp(it.pr);ST.own[it.id]=1;snd('chest');un('Desbloqueou '+it.n+'! '+(uT=='w'?'Coloque no inventário 🎒':'Já equipado ✨'));stat();if(uT=='w'){sv();uR();return}}
 else if(uT=='w'&&uM=='s'){un('Você já tem! Coloque no inventário 🎒');return}else un('');
 if(uT=='w'){const a=LD(),j=a.indexOf(it.id);if(j>=0)[a[j],a[uS]]=[a[uS],a[j]];else a[uS]=it.id;ST.ld=a;uS=(uS+1)%NS();PVW=it.id}
 else if(uT=='k'){ST.ws[uW]=it.id;PVW=uW}
@@ -564,7 +586,7 @@ const w=+q.w;anim(g,+q.mv||0,T);g.chute.visible=!!q.ch&&q.a==1;g.rotation.x=q.a=
 for(const id in rp)if(!seen[id]){WG.remove(rp[id].g);delete rp[id]}}
 // ---- inputs ----
 const IV=[];function buildInv(){const o=$('inv');if(o)o.remove();IV.length=0;const d=document.createElement('div');d.id='inv';W.forEach((w,i)=>{const b=document.createElement('button');b.innerHTML='<i>'+w.i+'</i><span></span>';b.onpointerdown=e=>{e.preventDefault();sw(i)};d.appendChild(b);IV.push(b)});document.body.appendChild(d)}
-function invUpd(){IV.forEach((b,i)=>{const a=P.inv[i];b.className=(a?'has ':'')+(P.w==i?'on':'');b.lastChild.textContent=a?a.a:'—'})}
+function invUpd(){IV.forEach((b,i)=>{const a=P.inv[i];b.className=(a?'has ':'')+(P.w==i?'on':'');b.lastChild.textContent=a?(W[i]&&W[i].sw?'∞':a.a):'—'})}
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;k[e.code]=1;if(e.code=='KeyE')openChest();if(e.code=='KeyQ')setW(-1);if(e.code=='KeyZ')P.ads=P.ads?0:1;if(/^Digit[1-5]$/.test(e.code))sw(+e.code[5]-1)});addEventListener('keyup',e=>k[e.code]=0);
 addEventListener('mousemove',e=>{if(state=='play'&&(document.pointerLockElement||md)){const sf=C.fov/70;P.yaw-=e.movementX*.0025*sf;P.pitch=cl(P.pitch-e.movementY*.0025*sf,-.4,1.2)}});
 let md=0;addEventListener('contextmenu',e=>e.preventDefault());addEventListener('mousedown',e=>{if(state=='play'&&!touch&&!e.target.closest('button')){md=1;if(!document.pointerLockElement)try{R.domElement.requestPointerLock()}catch(x){}if(e.button==0)P.fh=1;if(e.button==2)P.ads=1}});addEventListener('mouseup',e=>{if(e.button==2){P.ads=0;if(!(e.buttons&1))md=0;return}md=0;P.fh=0});
@@ -737,7 +759,7 @@ $('pm2').onclick=()=>{$('snd').click();$('pm2').firstChild.textContent=mute?'�
 $('pm3').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 $('pm4').onclick=()=>{if(!sure){sure=1;snd('click');$('pm4').lastChild.textContent=RKD?'⚠ Toque de novo (rankeado: -6 RP)':'⚠ Toque de novo para sair';return}if(RKD)ST.rp=Math.max(0,ST.rp-6);save(0);location.reload()}})();
 let last=performance.now();
-function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1e3);last=n;if(VFX.length)vipFxUpd(dt);shockUpd(dt);if(!(PZ&&!MP))pjUpd(dt);rbS.color.setHSL(n/2e3%1,.8,.55);rbG.color.setHSL(n/1e3%1,.9,.55);
+function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1e3);last=n;if(VFX.length)vipFxUpd(dt);shockUpd(dt);swUpd(dt);if(!(PZ&&!MP))pjUpd(dt);rbS.color.setHSL(n/2e3%1,.8,.55);rbG.color.setHSL(n/1e3%1,.9,.55);
 if(state=='play'){if(!(PZ&&!MP))upd(dt)}else if(state=='menu'){const a=Math.sin(n/1500)*.5;C.position.set(Math.sin(a)*3,2.2,-Math.cos(a)*4.3);C.lookAt(0,1.8,0);P.g.position.set(0,0,0);P.g.rotation.y=Math.sin(n/900)*.3;anim(P.g,0,n/1000);P.g.A1.rotation.x=-2.9+Math.sin(n/140)*.25;P.g.A2.rotation.x=PVW?-1.45:0;P.g.position.y=Math.abs(Math.sin(n/420))*.14}else{const a=Math.sin(n/1500)*.7;C.position.set(P.x+Math.sin(a)*4.2,2.4,P.z-Math.cos(a)*4.2);C.lookAt(P.x,2,P.z);P.g.rotation.y=0}
 fo=Math.max(0,fo-dt*1.5);$('fl').style.opacity=fo;
 for(let i=trs.length-1;i>=0;i--){const t=trs[i];t.t-=dt;if(t.t<=0){S.remove(t.l);t.l.geometry.dispose();t.l.material.dispose();trs.splice(i,1)}}
@@ -1812,7 +1834,7 @@ uR=function(){uR2();if(uM!='s'||Date.now()<NWD)return;
 const on=()=>Date.now()>=NMD,MSM={k:{},u:{}};let dirty=0,uMs='pi';
 const MT={k:{n:L=>10+6*L,t:n=>'Abater '+n+' lagartos'},h:{n:L=>40+25*L,t:n=>'Acertar '+n+' tiros'},d:{n:L=>1200+500*L,t:n=>'Causar '+n+' de dano'},w:{n:L=>2+Math.floor(L/3),t:n=>'Vencer '+n+(n>1?' partidas':' partida')},p:{n:L=>3+Math.floor(L/2),t:n=>'Jogar '+n+' partidas acertando tiros'},m:{n:L=>4+Math.floor(L/2),t:n=>'Abater '+n+' numa só partida'}};
 const RW=[0,{c:30},{c:40},{c:50,t:'Aprendiz'},{c:60},{c:80,tr:1},{c:90,t:'Veterano'},{g:3},{c:100},{c:120,t:'Especialista'},{sk:1,t:'Mestre'}];
-const P10={pi:{r:.9,x:'cadência +10% extra'},rv:{r:.9,x:'cadência +10% extra'},fu:{s:.8,x:'precisão +20% extra'},sm:{s:.8,x:'precisão +20% extra'},ra:{s:.8,x:'precisão +20% extra'},sh:{s:.75,x:'chumbos mais agrupados (+25%)'},sn:{kx:2,x:'+2 balas por abate'},ls:{kx:2,x:'+2 balas por abate'},gl:{kx:2,x:'+2 balas por abate'},ab:{xr:1.25,x:'explosão 25% maior'},lf:{xr:1.25,x:'explosão 25% maior'},bm:{bs:1.4,x:'volta 40% mais rápido'},vz:{dt:1.5,x:'choque dura 50% mais'}};
+const P10={pi:{r:.9,x:'cadência +10% extra'},rv:{r:.9,x:'cadência +10% extra'},fu:{s:.8,x:'precisão +20% extra'},sm:{s:.8,x:'precisão +20% extra'},ra:{s:.8,x:'precisão +20% extra'},sh:{s:.75,x:'chumbos mais agrupados (+25%)'},sn:{kx:2,x:'+2 balas por abate'},ls:{kx:2,x:'+2 balas por abate'},gl:{kx:2,x:'+2 balas por abate'},ab:{xr:1.25,x:'explosão 25% maior'},lf:{xr:1.25,x:'explosão 25% maior'},bm:{bs:1.4,x:'volta 40% mais rápido'},vz:{dt:1.5,x:'choque dura 50% mais'},ss:{x:'🌀 DASH: clique em atacar longe do inimigo para avançar até ele'}};
 const gen=l=>Object.keys(MT).sort(()=>Math.random()-.5).slice(0,5).map(t=>({t,n:MT[t].n(l),p:0}));
 const SKC=l=>8*(l+1)+2*l*l;
 const MD=id=>{if(!ST.ms||typeof ST.ms!='object')ST.ms={};let m=ST.ms[id];if(!m)m=ST.ms[id]={l:0,k:0,q:gen(0),v:2};else if(m.v!=2){m.v=2;if((m.l|0)<10)m.q=gen(m.l|0)}return m};
@@ -1832,7 +1854,7 @@ window.msEnd=win=>{if(!on()||MSM.done)return;MSM.done=1;for(const id in MSM.u){p
 const WC={};
 window.msW=w=>{if(!on()||!w||!isW(w.id))return w;const l=LV(w.id);if(!l)return w;const k=w.id+l;if(WC[k])return WC[k];const q=l>=10?P10[w.id]||{}:{},c=Object.assign({},w);c.r=w.r*(1-.01*l)*(q.r||1);c.s=w.s*(1-.03*Math.floor(l/2))*(q.s||1);if(q.xr)c.xr=q.xr;if(q.bs)c.bs=q.bs;if(q.dt&&w.dt)c.dt=w.dt*q.dt;return WC[k]=c};
 window.msAm=id=>on()&&isW(id)?1+.025*LV(id):1;
-window.msX=id=>{if(!on()||!isW(id))return 0;const l=LV(id);return Math.floor(l/3)+(l>=10?(P10[id]||{}).kx||0:0)};
+window.msD=id=>on()&&LV(id)>=10;window.msX=id=>{if(!on()||!isW(id))return 0;const l=LV(id);return Math.floor(l/3)+(l>=10?(P10[id]||{}).kx||0:0)};
 window.msTr=(id,col,def)=>{if(!on()||!def||LV(id)<5)return col;return id=='pi'?0xff66cc:(WP.find(x=>x.id==id)||{}).c||col};
 const ttl=l=>l>=10?'Mestre':l>=9?'Especialista':l>=6?'Veterano':l>=3?'Aprendiz':'Novato';
 const rwT=l=>{const r=RW[l];if(!r)return'';const a=[];if(r.c)a.push('🪙 '+r.c);if(r.g)a.push('💎 '+r.g);if(r.t)a.push('título '+r.t);if(r.tr)a.push('cor de tiro exclusiva');if(r.sk)a.push('skin Maestre + bônus exclusivo');return a.join(' · ')};
@@ -1920,8 +1942,92 @@ const upBanner=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://ww
 <g transform="rotate(-12 62 352)"><polygon points="62.0,308.0 69.6,318.9 81.1,312.4 83.2,325.4 96.4,324.6 92.6,337.2 104.9,342.2 96.0,352.0 104.9,361.8 92.6,366.8 96.4,379.4 83.2,378.6 81.1,391.6 69.6,385.1 62.0,396.0 54.4,385.1 42.9,391.6 40.8,378.6 27.6,379.4 31.4,366.8 19.1,361.8 28.0,352.0 19.1,342.2 31.4,337.2 27.6,324.6 40.8,325.4 42.9,312.4 54.4,318.9" fill="#ffd21f" stroke="#1a1030" stroke-width="4" stroke-linejoin="round"/>
 <text x="62" y="362" text-anchor="middle" font-size="28" textLength="64" lengthAdjust="spacingAndGlyphs" fill="#e8232f" stroke="#fff" stroke-width="4">NOVO!</text></g>
 </g></svg><div class="bc" id="upcd"></div></div>`;
+const UPD_DATE2=new Date(2027,0,5,0,0,0); /* Super Sword: terça 05/01/2027 às 00:00 */
+const upBanner2=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagarto Battle: Super Sword, terça 05/01"><defs>
+<linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12062e"/><stop offset=".55" stop-color="#4a1590"/><stop offset="1" stop-color="#c13fd6"/></linearGradient>
+<linearGradient id="sbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#6a22d8"/></linearGradient>
+<linearGradient id="stt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff35c"/><stop offset="1" stop-color="#ff9d1f"/></linearGradient>
+<radialGradient id="smo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9ff"/><stop offset=".6" stop-color="#e29bff" stop-opacity=".8"/><stop offset="1" stop-color="#b06bff" stop-opacity="0"/></radialGradient>
+<filter id="sgl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="800" height="400" fill="url(#ssky)"/>
+<circle cx="610" cy="120" r="150" fill="url(#smo)" opacity=".55"/>
+<path d="M0 330 L60 280 L130 320 L210 265 L290 318 L380 275 L470 322 L560 280 L650 325 L730 285 L800 320 L800 400 L0 400Z" fill="#1d0a42"/>
+<path d="M0 360 L90 325 L180 355 L280 320 L380 358 L490 328 L590 360 L690 330 L800 355 L800 400 L0 400Z" fill="#0f0526"/>
+<path d="M60 191 L62.5 197.5 L69 200 L62.5 202.5 L60 209 L57.5 202.5 L51 200 L57.5 197.5Z" fill="#fff" opacity=".85"/><path d="M380 33 L382.0 38.0 L387 40 L382.0 42.0 L380 47 L378.0 42.0 L373 40 L378.0 38.0Z" fill="#fff" opacity=".85"/><path d="M560 110 L562.8 117.2 L570 120 L562.8 122.8 L560 130 L557.2 122.8 L550 120 L557.2 117.2Z" fill="#fff" opacity=".85"/><path d="M700 242 L702.2 247.8 L708 250 L702.2 252.2 L700 258 L697.8 252.2 L692 250 L697.8 247.8Z" fill="#fff" opacity=".85"/><path d="M250 254 L251.7 258.3 L256 260 L251.7 261.7 L250 266 L248.3 261.7 L244 260 L248.3 258.3Z" fill="#fff" opacity=".85"/><path d="M480 24 L481.7 28.3 L486 30 L481.7 31.7 L480 36 L478.3 31.7 L474 30 L478.3 28.3Z" fill="#fff" opacity=".85"/><path d="M760 141 L762.5 147.5 L769 150 L762.5 152.5 L760 159 L757.5 152.5 L751 150 L757.5 147.5Z" fill="#fff" opacity=".85"/><path d="M180 323 L182.0 328.0 L187 330 L182.0 332.0 L180 337 L178.0 332.0 L173 330 L178.0 328.0Z" fill="#fff" opacity=".85"/>
+<g transform="translate(430 372) rotate(-46)">
+<g filter="url(#sgl)" opacity=".95"><path d="M122 -9 L405 -9 L440 0 L405 9 L122 9Z" fill="#c07bff"/></g>
+<rect x="0" y="-9" width="112" height="18" rx="4" fill="#1b1230" stroke="#0a0418" stroke-width="3"/>
+<path d="M14 -9 L28 9 M36 -9 L50 9 M58 -9 L72 9 M80 -9 L94 9" stroke="#6a3fb5" stroke-width="3"/>
+<rect x="-10" y="-11" width="14" height="22" rx="4" fill="#ffd21f" stroke="#0a0418" stroke-width="3"/>
+<rect x="108" y="-26" width="16" height="52" rx="5" fill="#2a1a4d" stroke="#ffd21f" stroke-width="4"/>
+<path d="M124 -8 L402 -8 L440 0 L402 8 L124 8Z" fill="url(#sbl)" stroke="#1a0b3a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M130 -3 L410 -3 L430 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"/>
+</g>
+<g font-family="Impact,Haettenschweiler,Arial Black,sans-serif" stroke-linejoin="round" paint-order="stroke">
+<g transform="rotate(-2 34 90)">
+<text x="34" y="38" font-size="24" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#ffd21f" stroke="#1a1030" stroke-width="6">LAGARTO BATTLE</text>
+<text x="34" y="106" font-size="70" textLength="400" lengthAdjust="spacingAndGlyphs" fill="url(#stt)" stroke="#1a1030" stroke-width="11">SUPER</text>
+<text x="34" y="170" font-size="70" textLength="400" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#1a1030" stroke-width="11">SWORD</text>
+<text x="34" y="210" font-size="26" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#e9c9ff" stroke="#1a1030" stroke-width="7">A KATANA LENDÁRIA ROXA</text>
+</g>
+<g transform="rotate(-2 120 262)"><rect x="34" y="236" width="290" height="38" rx="9" fill="#2ecc71" stroke="#1a1030" stroke-width="5"/>
+<text x="179" y="265" text-anchor="middle" font-size="22" textLength="262" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">SÓ COM 💎 150 DIAMANTES</text></g>
+<g transform="rotate(-2 120 306)"><rect x="34" y="286" width="290" height="34" rx="9" fill="#1a1030" stroke="#b06bff" stroke-width="4"/>
+<text x="179" y="311" text-anchor="middle" font-size="19" textLength="262" lengthAdjust="spacingAndGlyphs" fill="#e9c9ff" stroke="none">MAESTRIA 10 = DASH 🌀</text></g>
+<g transform="rotate(-2 610 372)"><rect x="436" y="352" width="350" height="38" rx="9" fill="#e8232f" stroke="#1a1030" stroke-width="5"/>
+<text x="611" y="381" text-anchor="middle" font-size="24" textLength="318" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">TERÇA 05/01 • ATUALIZAÇÃO</text></g>
+<g transform="rotate(12 738 70)"><polygon points="738,26 748,52 776,46 760,70 780,92 752,92 738,116 724,92 696,92 716,70 700,46 728,52" fill="#ffd21f" stroke="#1a1030" stroke-width="4" stroke-linejoin="round"/>
+<text x="738" y="78" text-anchor="middle" font-size="22" textLength="56" lengthAdjust="spacingAndGlyphs" fill="#e8232f" stroke="#fff" stroke-width="4">NOVO!</text></g>
+</g></svg><div class="bc" id="upcd2"></div></div>`;
+const UPD_DATE3=new Date(2026,11,19,0,0,0); /* Maestrias: sábado 19/12/2026 às 00:00 */
+const upBanner3=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagarto Battle: Maestrias de arma, sábado 19/12"><defs>
+<linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f6b"/><stop offset=".55" stop-color="#b3267a"/><stop offset="1" stop-color="#ff8a2a"/></linearGradient>
+<linearGradient id="mtt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff35c"/><stop offset="1" stop-color="#ff9d1f"/></linearGradient>
+<radialGradient id="mgd" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc83a"/><stop offset="1" stop-color="#d9860e"/></radialGradient>
+<radialGradient id="mrg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb02a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="400" fill="url(#msky)"/>
+<circle cx="610" cy="170" r="190" fill="url(#mrg)"/>
+<g stroke="#ffe9a0" stroke-width="3" opacity=".25"><path d="M610 170 L610 -40 M610 170 L800 40 M610 170 L800 230 M610 170 L430 -10 M610 170 L420 260"/></g>
+<circle cx="60" cy="190" r="3" fill="#fff" opacity=".8"/><circle cx="400" cy="50" r="3" fill="#fff" opacity=".8"/><circle cx="470" cy="140" r="4" fill="#fff" opacity=".8"/><circle cx="720" cy="230" r="3" fill="#fff" opacity=".8"/><circle cx="300" cy="260" r="3" fill="#fff" opacity=".8"/><circle cx="560" cy="40" r="3" fill="#fff" opacity=".8"/><circle cx="650" cy="60" r="4" fill="#fff" opacity=".8"/><circle cx="120" cy="330" r="3" fill="#fff" opacity=".8"/>
+<path d="M0 340 L70 295 L150 330 L240 285 L330 332 L420 300 L520 340 L800 340 L800 400 L0 400Z" fill="#3a0f55"/>
+<path d="M0 370 L120 340 L240 366 L380 338 L520 368 L800 345 L800 400 L0 400Z" fill="#1a0833"/>
+<g transform="translate(610 175)">
+<path d="M-62 60 L-90 140 L-52 122 L-34 150 L-12 76Z" fill="#e8232f" stroke="#1a1030" stroke-width="5" stroke-linejoin="round"/>
+<path d="M62 60 L90 140 L52 122 L34 150 L12 76Z" fill="#c21a8a" stroke="#1a1030" stroke-width="5" stroke-linejoin="round"/>
+<circle r="96" fill="url(#mgd)" stroke="#1a1030" stroke-width="8"/>
+<circle r="74" fill="none" stroke="#b36a0a" stroke-width="5"/>
+<polygon points="0.0,-58.0 14.1,-21.4 53.3,-19.3 22.8,5.4 32.9,43.3 0.0,22.0 -32.9,43.3 -22.8,5.4 -53.3,-19.3 -14.1,-21.4" fill="#e8232f" stroke="#1a1030" stroke-width="6" stroke-linejoin="round"/>
+<text y="30" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="30" fill="#fff" stroke="#1a1030" stroke-width="6" paint-order="stroke">10</text>
+</g>
+<g font-family="Impact,Haettenschweiler,Arial Black,sans-serif" stroke-linejoin="round" paint-order="stroke">
+<g transform="rotate(-2 34 90)">
+<text x="34" y="38" font-size="24" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#ffd21f" stroke="#1a1030" stroke-width="6">LAGARTO BATTLE</text>
+<text x="34" y="106" font-size="62" textLength="390" lengthAdjust="spacingAndGlyphs" fill="url(#mtt)" stroke="#1a1030" stroke-width="11">MAESTRIAS</text>
+<text x="34" y="160" font-size="48" textLength="300" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#1a1030" stroke-width="10">DE ARMA</text>
+<text x="34" y="202" font-size="25" textLength="340" lengthAdjust="spacingAndGlyphs" fill="#ffe9c9" stroke="#1a1030" stroke-width="7">NÍVEL 1 ATÉ 10 • 5 MISSÕES POR NÍVEL</text>
+</g>
+<g transform="rotate(-2 180 262)"><rect x="34" y="236" width="300" height="38" rx="9" fill="#2ecc71" stroke="#1a1030" stroke-width="5"/>
+<text x="184" y="265" text-anchor="middle" font-size="21" textLength="272" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">GANHE 💎 MOEDAS E SKINS</text></g>
+<g transform="rotate(-2 180 306)"><rect x="34" y="286" width="300" height="34" rx="9" fill="#1a1030" stroke="#ffd21f" stroke-width="4"/>
+<text x="184" y="311" text-anchor="middle" font-size="19" textLength="272" lengthAdjust="spacingAndGlyphs" fill="#ffe9a0" stroke="none">SKIN DOURADA NO NÍVEL 10 🏅</text></g>
+<polygon points="446.0,317.0 449.5,325.1 458.4,326.0 451.7,331.9 453.6,340.5 446.0,336.0 438.4,340.5 440.3,331.9 433.6,326.0 442.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="480.0,317.0 483.5,325.1 492.4,326.0 485.7,331.9 487.6,340.5 480.0,336.0 472.4,340.5 474.3,331.9 467.6,326.0 476.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="514.0,317.0 517.5,325.1 526.4,326.0 519.7,331.9 521.6,340.5 514.0,336.0 506.4,340.5 508.3,331.9 501.6,326.0 510.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="548.0,317.0 551.5,325.1 560.4,326.0 553.7,331.9 555.6,340.5 548.0,336.0 540.4,340.5 542.3,331.9 535.6,326.0 544.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="582.0,317.0 585.5,325.1 594.4,326.0 587.7,331.9 589.6,340.5 582.0,336.0 574.4,340.5 576.3,331.9 569.6,326.0 578.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="616.0,317.0 619.5,325.1 628.4,326.0 621.7,331.9 623.6,340.5 616.0,336.0 608.4,340.5 610.3,331.9 603.6,326.0 612.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="650.0,317.0 653.5,325.1 662.4,326.0 655.7,331.9 657.6,340.5 650.0,336.0 642.4,340.5 644.3,331.9 637.6,326.0 646.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="684.0,317.0 687.5,325.1 696.4,326.0 689.7,331.9 691.6,340.5 684.0,336.0 676.4,340.5 678.3,331.9 671.6,326.0 680.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="718.0,317.0 721.5,325.1 730.4,326.0 723.7,331.9 725.6,340.5 718.0,336.0 710.4,340.5 712.3,331.9 705.6,326.0 714.5,325.1" fill="#ffd21f" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/><polygon points="752.0,317.0 755.5,325.1 764.4,326.0 757.7,331.9 759.6,340.5 752.0,336.0 744.4,340.5 746.3,331.9 739.6,326.0 748.5,325.1" fill="#fff35c" stroke="#1a1030" stroke-width="2.5" stroke-linejoin="round"/>
+<g transform="rotate(-2 610 372)"><rect x="436" y="352" width="350" height="38" rx="9" fill="#e8232f" stroke="#1a1030" stroke-width="5"/>
+<text x="611" y="381" text-anchor="middle" font-size="24" textLength="318" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">SÁBADO 19/12 • ATUALIZAÇÃO</text></g>
+<g transform="rotate(12 62 352)"><polygon points="62,310 70,328 90,324 80,342 98,354 78,362 82,382 62,372 42,382 46,362 26,354 44,342 34,324 54,328" fill="#ffd21f" stroke="#1a1030" stroke-width="4" stroke-linejoin="round"/>
+<text x="62" y="358" text-anchor="middle" font-size="24" textLength="56" lengthAdjust="spacingAndGlyphs" fill="#e8232f" stroke="#fff" stroke-width="4">NOVO!</text></g>
+</g></svg><div class="bc" id="upcd3"></div></div>`;
+function upTick3(){const el=document.getElementById('upcd3');if(!el)return;let t=UPD_DATE3-Date.now();
+ if(t<=0){el.innerHTML='<div style="font-size:15px;padding:6px 10px">🎉 Já disponível! Recarregue o jogo</div>';return}
+ const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3);
+ const b=(n,l)=>'<div>'+String(n).padStart(2,'0')+'<small>'+l+'</small></div>';el.innerHTML=b(d,'DIAS')+b(h,'HORAS')+b(m,'MIN')+b(sc,'SEG')}
+function upTick2(){const el=document.getElementById('upcd2');if(!el)return;let t=UPD_DATE2-Date.now();
+ if(t<=0){el.innerHTML='<div style="font-size:15px;padding:6px 10px">🎉 Já disponível! Recarregue o jogo</div>';return}
+ const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3);
+ const b=(n,l)=>'<div>'+String(n).padStart(2,'0')+'<small>'+l+'</small></div>';el.innerHTML=b(d,'DIAS')+b(h,'HORAS')+b(m,'MIN')+b(sc,'SEG')}
 function upTick(){
- const el=document.getElementById('upcd');if(!el)return;
+ upTick2();upTick3();const el=document.getElementById('upcd');if(!el)return;
  let t=UPD_DATE-Date.now();
  if(t<=0){el.innerHTML='<div style="font-size:15px;padding:6px 10px">🎉 Já disponível! Recarregue o jogo</div>';return}
  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3);
@@ -1933,6 +2039,7 @@ setInterval(upTick,1000);
 /* >>> Para adicionar uma atualização nova: coloque um item NO COMEÇO desta lista <<< */
 const UPD=[
  ...(Date.now()>=NMD?[{d:'19/12/2026',t:'🏅 Maestrias de arma',l:['Nova aba 🏅 Maestrias na Loja e no Inventário: cada arma tem a sua maestria, do nível 1 ao 10','5 missões por nível, mais difíceis (algumas levam várias partidas). Dá para pular qualquer missão pagando 💎: quanto maior a maestria, mais caro','Prêmios: moedas, 💎, título, cor de tiro exclusiva e a skin dourada Maestre (no nível 10)','Melhorias na arma: mais precisão, cadência, munição e dano (pequenas), e um bônus exclusivo no nível 10']}]:[]),
+ ...(Date.now()>=SWD?[{d:'05/01/2027',t:'🗡️ Super Sword',l:['Nova arma lendária: katana roxa com golpe a cada 0,5s e dano enorme','Só pode ser comprada com 💎 diamantes na 🏪 Loja, aba Armas','Munição infinita, corpo a corpo','Maestria 10: libera o 🌀 DASH. Clique em atacar longe de um inimigo para avançar até ele']}]:[]),
  ...(Date.now()>=NWD?[{d:'12/12/2026',t:'🆕 Novas armas de batalha',l:['🏹 Arco Explosivo: lança 3 flechas em leque que explodem ao acertar (1200 🪙)','🪃 Bumerangue: vai até longe e volta, podendo acertar duas vezes (800 🪙)','🚀 Lança-Foguete: explosão em área, só 4 de munição (1800 🪙)','Disponíveis na 🏪 Loja, aba Armas','🎟 Nova aba Códigos na Loja: resgate códigos promocionais para ganhar prêmios']}]:[]),
  {d:'08/12/2026',t:'🆕 Novo menu e aba de Atualizações',l:[
   'Botão ☰ no canto: Configurações, Eventos, Atualizações, Estatísticas, Minha conta e Como jogar',
@@ -1955,7 +2062,7 @@ function draw(){
  }else if(view=='s'){
   h='<h2>⚙ CONFIGURAÇÕES</h2>'+mc('snd',mute?'🔇':'🔊','Som: '+(mute?'desligado':'ligado'),'Toque para '+(mute?'ligar':'desligar'))+mc('fs','⛶','Tela cheia: '+(fsOn()?'ligada':'desligada'),'Toque para '+(fsOn()?'sair':'entrar'))+mc('rl','🔄','Recarregar o jogo','Use para pegar uma atualização nova');
  }else if(view=='u'){
-  h='<h2>📰 ATUALIZAÇÕES</h2>'+upBanner()+UPD.map(u=>'<div class="upc"><b>'+u.t+'</b><small>'+u.d+'</small><ul>'+u.l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+  h='<h2>📰 ATUALIZAÇÕES</h2>'+upBanner()+(Date.now()>=UPD_DATE?upBanner3():'')+(Date.now()>=UPD_DATE3?upBanner2():'')+UPD.map(u=>'<div class="upc"><b>'+u.t+'</b><small>'+u.d+'</small><ul>'+u.l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
  }else if(view=='t'){
   let r=['🟤','Bronze','',0],p=0,k=0,w=0,b=0;
   try{r=RK[rk()];p=ST.rp||0;k=ST.k||0;w=ST.w||0;b=bpLv()}catch(e){}
@@ -2067,6 +2174,7 @@ document.addEventListener('fullscreenchange',()=>{if(pn.style.display=='flex'&&v
 <script>
 (()=>{
 const DS={
+ ss:'Katana roxa lendária: um golpe a cada 0,5s com dano enorme e munição infinita. Só com 💎. Maestria 10 libera o DASH.',
  pi:'Leve e precisa. Boa para começar a partida.',
  fu:'Equilibrada: boa cadência e dano médio.',
  sh:'Dispara vários chumbos de uma vez. Letal de perto.',
@@ -2103,9 +2211,9 @@ function spec(w){
  if(w.pj=='ar')tags.push('🏹 3 flechas juntinhas que explodem','Gasta 3 de munição por disparo');
  if(w.pj=='bm')tags.push('🪃 Vai e volta: pode acertar 2 vezes');
  if(w.pj=='rk')tags.push('🚀 Explosão em área');
- if(w.mel)tags.push('⚡ Curta distância ('+w.mel+' m)','Choque continua causando dano por '+w.dt+'s');
+ if(w.sw)tags.push('🗡️ Corpo a corpo ('+w.mel+' m) · munição infinita','🌀 Maestria 10: DASH até o inimigo longe');else if(w.mel)tags.push('⚡ Curta distância ('+w.mel+' m)','Choque continua causando dano por '+w.dt+'s');
  if(!w.pj&&!w.mel&&!w.p)tags.push(w.sn==3?'🎯 Tiro único de longo alcance':'🔫 Tiro único');
- if(w.vx)tags.push('👑 Exclusiva VIP');else if(w.pr)tags.push('🏪 Vendida na Loja');
+ if(w.vx)tags.push('👑 Exclusiva VIP');else if(w.cr)tags.push('💎 Só com diamantes');else if(w.pr)tags.push('🏪 Vendida na Loja');
  let h='<div class="ivt"><div class="ic" style="--wc:'+hex(w.c)+'">'+w.i+'</div><div style="min-width:0"><h3>'+w.n+'</h3><p>'+(DS[w.id]||'')+'</p><div class="ivbd">'+(m&&m.on?'<span class="y">🏅 Maestria '+m.l+'/10 · '+m.t+'</span>':'')+'</div></div></div>';
  h+='<div class="ivs2">'
   +'<div class="ivr"><span>💥 Dano</span><div class="bar"><div style="width:'+pc(dmg*ns,MX.dmg)+'%"></div></div><b>'+f1(dmg)+(ns>1?' ×'+ns:'')+up(mul,1,x=>'+'+Math.round(x*100)+'%')+'</b></div>'
