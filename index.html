@@ -203,14 +203,14 @@ const VDC=.8,VDD=.7,vp=p=>VIP()?Math.round(p*VDC):p,vd=p=>VIP()?Math.round(p*VDD
 const rbS=new THREE.MeshLambertMaterial({color:0xff66cc}),rbG=new THREE.MeshLambertMaterial({color:0xff66cc});
 const NMD=new Date(2026,11,19,0,0,0).getTime(); /* Maestrias de arma: sábado 19/12 00:00 — para testar antes, troque por 0 */
 const crp=it=>VIP()&&it.crv?it.crv:it.cr; /* preço em 💎 (VIP tem preço próprio) */
-const SWD=new Date(2027,0,5,0,0,0).getTime(); /* Super Sword: 05/01/2027 00:00 — para testar antes, troque por 0 */
+const SWD=new Date(2027,0,5,0,0,0).getTime(); /* Super Katana: 05/01/2027 00:00 — para testar antes, troque por 0 */
 const NWD=new Date(2026,11,12,0,0,0).getTime(); /* lançamento das armas novas: sábado 12/12 00:00 — para testar antes, troque por 0 */
 const WP=[{id:'pi',n:'Pistola',d:22,r:.35,s:.004,m:18,c:0xcccccc,sn:0,i:'🔫',pr:0},{id:'fu',n:'Fuzil',d:12,r:.1,s:.02,m:45,c:0x3fbf4f,sn:1,i:'💥',pr:0},{id:'sh',n:'Shotgun',d:9,p:7,r:.85,s:.08,m:10,c:0xc27a3a,sn:2,i:'🌪',pr:0},{id:'sn',n:'Sniper',d:85,r:1.3,s:0,m:6,c:0x4a7bff,sn:3,i:'🎯',pr:0},
 {id:'rv',n:'Revólver',d:45,r:.65,s:.006,m:12,c:0xd9a441,sn:0,i:'🤠',pr:300},{id:'sm',n:'Metralhadora',d:7,r:.06,s:.03,m:70,c:0xff6a3d,sn:1,i:'⚡',pr:500},{id:'ra',n:'Rifle Pesado',d:20,r:.16,s:.012,m:36,c:0x2d5a3d,sn:1,i:'🎖',pr:700},{id:'gl',n:'Lança-Gosma',d:30,r:.5,s:.012,m:20,c:0x7cff4f,sn:2,i:'🧪',pr:900},{id:'ls',n:'Sniper Laser',d:110,r:1.6,s:0,m:5,c:0xff3b8a,sn:3,i:'🔭',pr:1500},
 {id:'vz',n:'Cobra Elétrica',d:10,r:1.2,s:0,m:12,c:0x4ac8ff,sn:4,i:'🐍',pr:0,vx:1,mel:6,dot:6,dt:2}].concat(Date.now()>=NWD?[
 {id:'ab',n:'Arco Explosivo',d:14,r:.7,s:0,m:15,c:0xff8a3d,sn:0,i:'🏹',pr:1200,pj:'ar'},
 {id:'bm',n:'Bumerangue',d:28,r:.8,s:0,m:12,c:0xffd21f,sn:0,i:'🪃',pr:800,pj:'bm'},
-{id:'lf',n:'Lança-Foguete',d:70,r:1.6,s:0,m:4,c:0xff5a2a,sn:2,i:'🚀',pr:1800,pj:'rk'}]:[]).concat(Date.now()>=SWD?[{id:'ss',n:'Super Sword',d:55,r:.5,s:0,m:1,c:0xa24bff,sn:4,i:'🗡️',pr:0,cr:150,crv:100,sw:1,mel:4.5,dash:22}]:[]);
+{id:'lf',n:'Lança-Foguete',d:70,r:1.6,s:0,m:4,c:0xff5a2a,sn:2,i:'🚀',pr:1800,pj:'rk'}]:[]).concat(Date.now()>=SWD?[{id:'ss',n:'Super Katana',d:80,r:.5,s:0,m:1,c:0xa24bff,sn:4,i:'🗡️',pr:0,cr:150,crv:100,sw:1,mel:6.5,arc:1.4,dash:28}]:[]);
 const WS=[{id:'df',n:'Original',i:'⬜',pr:0},{id:'ro',n:'Rosa Neon',c:0xff4fa8,pr:150},{id:'ge',n:'Gelo',c:0x7fe8ff,pr:150},{id:'la',n:'Lava',c:0xff4a1a,pr:250},{id:'ou',n:'Ouro',c:0xffd21f,pr:300},{id:'ga',n:'Galáxia',c:0x7a2fe0,pr:350},{id:'rb',n:'Arco-íris',rb:1,pr:600}].concat(Date.now()>=NMD?[{id:'ms',n:'Maestre',c:0xfff176,ms:1,pr:0}]:[]);
 const IT=[{id:'s0',sl:'sh',n:'Camisa Roxa',c:0x8a3fd6,pr:0},{id:'s1',sl:'sh',n:'Vermelha',c:0xe0392d,pr:0},{id:'s2',sl:'sh',n:'Azul',c:0x2d7be0,pr:0},{id:'s3',sl:'sh',n:'Laranja',c:0xf0a020,pr:50},{id:'s4',sl:'sh',n:'Turquesa',c:0x20c0a0,pr:50},{id:'s5',sl:'sh',n:'Rosa',c:0xff6ab8,pr:50},{id:'s6',sl:'sh',n:'Preta',c:0x2a2a35,pr:80},{id:'s7',sl:'sh',n:'Dourada',c:0xffd21f,pr:300},{id:'s8',sl:'sh',n:'Arco-íris',rb:1,pr:500},
 {id:'p0',sl:'pa',n:'Calça Roxa',c:0x3a2a5a,pr:0},{id:'p1',sl:'pa',n:'Jeans',c:0x2a5aa8,pr:0},{id:'p2',sl:'pa',n:'Calça Preta',c:0x1f1f28,pr:40},{id:'p3',sl:'pa',n:'Calça Verde',c:0x2f8a55,pr:60},{id:'p4',sl:'pa',n:'Calça Rosa',c:0xe0457b,pr:80},{id:'p5',sl:'pa',n:'Calça Dourada',c:0xc9a227,pr:300},
@@ -362,24 +362,49 @@ if(MP&&GR)GR.emit('shot',{a:[+o.x.toFixed(1),+o.y.toFixed(1),+o.z.toFixed(1)],b:
 dmg(t,w.d,1);snd('hit');$('ch').classList.add('ht');setTimeout(()=>$('ch').classList.remove('ht'),90);
 if(t.alive||t.rp){for(let i=SHK.length-1;i>=0;i--)if(SHK[i].b===t)SHK.splice(i,1);SHK.push({b:t,t:w.dt,tk:.25,vf:0,dm:w.dot})}}
 
-/* ===== SUPER SWORD (katana roxa): golpe a cada .5s e DASH na Maestria 10 ===== */
+/* ===== SUPER KATANA (espada roxa): golpe a cada .5s e DASH na Maestria 10 ===== */
 let SDS=null;
 function swHit(w,t){P.g.gun.getWorldPosition(v3);const o=v3.clone(),e=new THREE.Vector3(t.x,1.4,t.z);bolt(o,e,0xb06bff);bolt(o,e,0xf0d9ff);
 if(MP&&GR)GR.emit('shot',{a:[+o.x.toFixed(1),+o.y.toFixed(1),+o.z.toFixed(1)],b:[+e.x.toFixed(1),+e.y.toFixed(1),+e.z.toFixed(1)],w:4}).catch(()=>{});
 dmg(t,w.d,1);snd('hit');$('ch').classList.add('ht');setTimeout(()=>$('ch').classList.remove('ht'),90)}
-function swordFire(w){let t=null,td=1e9,fr=null,fd=1e9;const can=typeof msD=='function'&&msD('ss');
+function swScan(w,ls){const hits=[];let fr=null,fd=1e9;
 for(const b of targets()){if(!b.alive||b.hw>0||(TMM()&&(b.rp?TM[b.rp]:b.tm)===P.tm))continue;const dx=b.x-P.x,dz=b.z-P.z,d=Math.hypot(dx,dz);let da=Math.atan2(-dx,-dz)-P.yaw;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));
-const ok=()=>los(new THREE.Vector3(P.x,1.6+P.y,P.z),new THREE.Vector3(b.x,1.4,b.z));
-if(d<=w.mel&&da<=1.1){if(d<td&&ok()){t=b;td=d}}else if(d>w.mel&&d<=w.dash&&da<=.8){if(d<fd&&ok()){fr=b;fd=d}}}
-tone(1300,.13,'sawtooth',.07,260);P.rk=1;
-if(t){P.cd=w.r;swHit(w,t);return}
-if(fr&&can){if((P.sdc||0)>0){P.cd=.3;snd('empty');msg('Dash recarregando ⏳');return}
-const dx=fr.x-P.x,dz=fr.z-P.z,d=Math.hypot(dx,dz),k=Math.max(0,d-2.4)/d;SDS={t:0,T:.2,x0:P.x,z0:P.z,tx:P.x+dx*k,tz:P.z+dz*k,tg:fr,w};P.cd=w.r+.2;P.sdc=3.5;tone(500,.25,'triangle',.1,1800);msg('🌀 DASH!');return}
+const ok=()=>!ls||los(new THREE.Vector3(P.x,1.6+P.y,P.z),new THREE.Vector3(b.x,1.4,b.z));
+if(d<=w.mel&&da<=w.arc){if(ok())hits.push(b)}else if(ls&&d>w.mel&&d<=w.dash&&da<=1){if(d<fd&&ok()){fr=b;fd=d}}}
+return{hits,fr}}
+function swordFire(w){const {hits,fr}=swScan(w,1),can=typeof msD=='function'&&msD('ss');
+tone(1300,.13,'sawtooth',.07,260);swSwing();
+if(hits.length){P.cd=w.r;hits.forEach(b=>swHit(w,b));return}
+if(can){if((P.sdc||0)>0){P.cd=.3;snd('empty');msg('Dash recarregando ⏳');return}
+let tx,tz,tg=null;
+if(fr){const dx=fr.x-P.x,dz=fr.z-P.z,d=Math.hypot(dx,dz),k=Math.max(0,d-2.4)/d;tx=P.x+dx*k;tz=P.z+dz*k;tg=fr}
+else{tx=P.x-Math.sin(P.yaw)*10;tz=P.z-Math.cos(P.yaw)*10}
+const dd=Math.hypot(tx-P.x,tz-P.z);SDS={t:0,T:Math.max(.15,dd/55),x0:P.x,z0:P.z,tx,tz,tg,w};P.cd=w.r+.1;P.sdc=2.5;tone(500,.25,'triangle',.1,1800);msg('🌀 DASH!');return}
 P.g.gun.getWorldPosition(v3);const o=v3.clone();bolt(o,new THREE.Vector3(o.x-Math.sin(P.yaw)*3.2,1.4,o.z-Math.cos(P.yaw)*3.2),0xb06bff);P.cd=w.r;
-if(fr&&!can)msg('Chegue perto do adversário 🗡️ (Maestria 10 libera o DASH)');else if(!fr)msg('Chegue perto de um adversário 🗡️')}
-function swUpd(dt){if(P.sdc>0)P.sdc-=dt;if(!SDS)return;if(state!='play'||P.dead>0){SDS=null;return}const d=SDS;d.t+=dt;const p=Math.min(1,d.t/d.T);mv(P,d.x0+(d.tx-d.x0)*p-P.x,d.z0+(d.tz-d.z0)*p-P.z);
+msg('Chegue perto de um adversário 🗡️ (Maestria 10: dash livre 🌀)')}
+
+/* animação do golpe: levanta, corta de um lado ao outro e volta + rastro roxo */
+let SWT=null;
+function swSwing(){P.ssw=.32;if(!SWT){const mt=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide}),a0=Math.PI/2-.5,al=1,g=new THREE.Group(),o=new THREE.Mesh(new THREE.RingGeometry(3,6.4,28,1,a0,al),mt(0xb06bff,.5)),i=new THREE.Mesh(new THREE.RingGeometry(5.7,6.4,28,1,a0,al),mt(0xffffff,.95));o.rotation.x=i.rotation.x=-Math.PI/2;i.position.y=.02;g.add(o,i);g.userData={o,i};g.visible=false;S.add(g);SWT=g}SWT.userData.t=.3;SWT.visible=true}
+function swPose(){const g=P.g,k=P.ssw||0;
+if(k>0){const u=1-k/.32,L=(a,b,t)=>a+(b-a)*t;let ax,gz,ty;
+if(u<.25){const t=u/.25;ax=L(-1.45,-2.7,t);gz=L(0,-1,t);ty=L(0,-.5,t)}
+else if(u<.6){const t=(u-.25)/.35;ax=L(-2.7,-.7,t);gz=L(-1,1.1,t);ty=L(-.5,.6,t)}
+else{const t=(u-.6)/.4;ax=L(-.7,-1.45,t);gz=L(1.1,0,t);ty=L(.6,0,t)}
+g.A2.rotation.x=ax;g.gun.rotation.z=gz;g.rotation.y=P.yaw+ty;P.swp=1}
+else if(P.swp){g.gun.rotation.z=0;P.swp=0}}
+let SWA=null;
+function swArc(on){if(!SWA){if(!on)return;const d=WP.find(x=>x.id=='ss'),R=d.mel,A=d.arc,a0=Math.PI/2-A,al=2*A,mt=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide});
+const g=new THREE.Group(),m1=mt(0xb06bff,.2),m2=mt(0xe9c9ff,.85),f=new THREE.Mesh(new THREE.CircleGeometry(R,40,a0,al),m1),r=new THREE.Mesh(new THREE.RingGeometry(R-.2,R,40,1,a0,al),m2);
+f.rotation.x=r.rotation.x=-Math.PI/2;r.position.y=.02;g.add(f,r);g.userData={m1,m2};g.renderOrder=5;S.add(g);SWA=g}SWA.visible=!!on}
+function swUpd(dt){if(P.sdc>0)P.sdc-=dt;if(P.ssw>0)P.ssw=Math.max(0,P.ssw-dt);
+if(SWT&&SWT.visible){const u=SWT.userData;u.t-=dt;if(u.t<=0)SWT.visible=false;else{const p=1-u.t/.3;SWT.position.set(P.x,P.y+1.1,P.z);SWT.rotation.y=P.yaw-.9+1.8*p;u.o.material.opacity=.5*(1-p);u.i.material.opacity=.95*(1-p*p)}}
+
+const w0=P.w>=0?W[P.w]:null,eq=state=='play'&&!(P.dead>0)&&w0&&w0.sw;swArc(eq);
+if(eq&&SWA){SWA.position.set(P.x,P.y+.08,P.z);SWA.rotation.y=P.yaw;const hot=swScan(w0,0).hits.length>0,u=SWA.userData;u.m1.color.setHex(hot?0xff4d6d:0xb06bff);u.m1.opacity=hot?.34:.2;u.m2.color.setHex(hot?0xffffff:0xe9c9ff)}
+if(!SDS)return;if(state!='play'||P.dead>0){SDS=null;return}const d=SDS;d.t+=dt;const p=Math.min(1,d.t/d.T);mv(P,d.x0+(d.tx-d.x0)*p-P.x,d.z0+(d.tz-d.z0)*p-P.z);
 if(Math.random()<.7)bolt(new THREE.Vector3(P.x+rnd(-.5,.5),.2,P.z+rnd(-.5,.5)),new THREE.Vector3(P.x+rnd(-.5,.5),2.6,P.z+rnd(-.5,.5)),0xb06bff);
-if(p>=1){const t=d.tg,w=d.w;SDS=null;if(t&&(t.alive||t.rp)&&Math.hypot(t.x-P.x,t.z-P.z)<=w.mel+1.5){swHit(w,t)}}}
+if(p>=1){const w=d.w;SDS=null;swScan(w,1).hits.forEach(b=>swHit(w,b))}}
 function shockUpd(dt){if(!SHK.length)return;if(state!='play'){SHK.length=0;return}for(let i=SHK.length-1;i>=0;i--){const f=SHK[i],b=f.b;if(!b.alive){SHK.splice(i,1);continue}f.t-=dt;f.tk-=dt;f.vf-=dt;
 if(f.vf<=0){f.vf=.06;for(let k=0;k<2;k++)bolt(new THREE.Vector3(b.x+rnd(-.7,.7),.1,b.z+rnd(-.7,.7)),new THREE.Vector3(b.x+rnd(-.7,.7),2.9,b.z+rnd(-.7,.7)),k?0xdff6ff:0x4ac8ff)}
 if(f.tk<=0){f.tk+=.25;dmg(b,f.dm,1);snd('shock',.7);if(!b.alive){SHK.splice(i,1);continue}}
@@ -645,9 +670,9 @@ function upd(dt){T+=dt;if(HL)updHeli(dt);P.yaw+=((k.ArrowLeft?1:0)-(k.ArrowRight
 const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw),mvp=Math.min(1,l);
 P.jw-=dt;if(P.hl){P.x=HL.x;P.z=HL.z;P.y=HL.y-.5;P.vy=0;if(k.Space||P.jp){P.hl=0;P.jw=.7;P.vy=-3;P.g.visible=true;msg('Pulou! Toque ⬆ ou Espaço para abrir o paraquedas 🪂')}}else if(P.air){if((k.Space||P.jp)&&!P.ch&&!(P.jw>0)){P.ch=1;snd('chute')}const spd=P.ch?13:10;P.vy+=((P.ch?-6:-24)-P.vy)*Math.min(1,dt*2.5);P.y+=P.vy*dt;P.x+=(ix*cy+iz*sy)*spd*dt;P.z+=(-ix*sy+iz*cy)*spd*dt;if(P.y<45&&!P.ch){P.ch=1;snd('chute')}
 if(P.y<=0){P.y=0;P.vy=0;P.air=0;P.ch=0;if(!gy(P.x,P.z))snap(P);mv(P,0,0);msg('Aterrissou! Procure baús 📦')}}
-else{const s=(k.ShiftLeft?11:(touch?8:7))*(MOD=='vl'?1.5:1);mv(P,(ix*cy+iz*sy)*s*dt,(-ix*sy+iz*cy)*s*dt);if((k.Space||P.jp)&&P.y<=.01&&P.vy<=0){P.vy=8;snd('jump')}P.vy-=22*GF*dt;P.y=Math.max(0,P.y+P.vy*dt);if(P.y==0)P.vy=0}
+else{const s=(k.ShiftLeft?11:(touch?8:7))*(MOD=='vl'?1.5:1)*(W[P.w]&&W[P.w].sw?1.2:1);mv(P,(ix*cy+iz*sy)*s*dt,(-ix*sy+iz*cy)*s*dt);if((k.Space||P.jp)&&P.y<=.01&&P.vy<=0){P.vy=8;snd('jump')}P.vy-=22*GF*dt;P.y=Math.max(0,P.y+P.vy*dt);if(P.y==0)P.vy=0}
 if(AM=='qm'){const d=Math.hypot(P.x,P.z);if(d>47){P.x*=47/d;P.z*=47/d}}P.g.position.set(P.x,P.y+(!P.air&&P.y<.05?Math.abs(Math.sin(T*11))*.1*mvp:0),P.z);P.g.rotation.y=P.yaw;anim(P.g,P.air?0:(P.y>.05?.3:mvp),T);P.g.bs.position.y=.03-P.g.position.y;
-P.rk=Math.max(0,P.rk-dt*9);P.g.A2.rotation.x=P.swt>0?-3+(.32-P.swt)*7.5:P.w>=0?-1.45-.4*P.rk:Math.sin(T*11)*.81*mvp;P.g.gun.position.z=-.5+.18*P.rk;P.g.rotation.x=P.air&&!P.ch?-1.1:.07*P.rk;P.g.mf.visible=P.rk>.6;P.g.chute.visible=!!(P.air&&P.ch);
+P.rk=Math.max(0,P.rk-dt*9);P.g.A2.rotation.x=P.swt>0?-3+(.32-P.swt)*7.5:P.w>=0?-1.45-.4*P.rk:Math.sin(T*11)*.81*mvp;P.g.gun.position.z=-.5+.18*P.rk;P.g.rotation.x=P.air&&!P.ch?-1.1:.07*P.rk;swPose();P.g.mf.visible=P.rk>.6;P.g.chute.visible=!!(P.air&&P.ch);
 if(mvp>.2&&!P.air&&P.y<.05&&(fs-=dt)<=0){fs=k.ShiftLeft?.25:.34;noise(.05,.07,500)}P.cd-=dt;lock(dt);if(P.fh)fire();
 Zr=AM=='qm'?48:AM=='zn'?(window.CAON?98:50):AM=='hs'?52:AM=='fb'||AM=='qt'?140:AM?34:Math.max(22,210-Math.max(0,T-(MOD=='zr'?15:50))*(MOD=='zr'?2:.7));ring.scale.set(Zr,1,Zr);const out=Math.hypot(P.x,P.z)>Zr;if(out&&!P.air)hurt(4*dt);
 for(const b of bots){if(!b.alive)continue;if(AM=='qm'){qmBot(b,dt);continue}if(AM=='zn'){znBot(b,dt);continue}if(AM=='fb'){fbBot(b,dt);continue}if(AM=='qt'){qtBot(b,dt);continue}if(AM=='hs'){hsBot(b,dt);continue}if(TMM()){tmBot(b,dt);continue}
@@ -1834,16 +1859,16 @@ uR=function(){uR2();if(uM!='s'||Date.now()<NWD)return;
 const on=()=>Date.now()>=NMD,MSM={k:{},u:{}};let dirty=0,uMs='pi';
 const MT={k:{n:L=>10+6*L,t:n=>'Abater '+n+' lagartos'},h:{n:L=>40+25*L,t:n=>'Acertar '+n+' tiros'},d:{n:L=>1200+500*L,t:n=>'Causar '+n+' de dano'},w:{n:L=>2+Math.floor(L/3),t:n=>'Vencer '+n+(n>1?' partidas':' partida')},p:{n:L=>3+Math.floor(L/2),t:n=>'Jogar '+n+' partidas acertando tiros'},m:{n:L=>4+Math.floor(L/2),t:n=>'Abater '+n+' numa só partida'}};
 const RW=[0,{c:30},{c:40},{c:50,t:'Aprendiz'},{c:60},{c:80,tr:1},{c:90,t:'Veterano'},{g:3},{c:100},{c:120,t:'Especialista'},{sk:1,t:'Mestre'}];
-const P10={pi:{r:.9,x:'cadência +10% extra'},rv:{r:.9,x:'cadência +10% extra'},fu:{s:.8,x:'precisão +20% extra'},sm:{s:.8,x:'precisão +20% extra'},ra:{s:.8,x:'precisão +20% extra'},sh:{s:.75,x:'chumbos mais agrupados (+25%)'},sn:{kx:2,x:'+2 balas por abate'},ls:{kx:2,x:'+2 balas por abate'},gl:{kx:2,x:'+2 balas por abate'},ab:{xr:1.25,x:'explosão 25% maior'},lf:{xr:1.25,x:'explosão 25% maior'},bm:{bs:1.4,x:'volta 40% mais rápido'},vz:{dt:1.5,x:'choque dura 50% mais'},ss:{x:'🌀 DASH: clique em atacar longe do inimigo para avançar até ele'}};
-const gen=l=>Object.keys(MT).sort(()=>Math.random()-.5).slice(0,5).map(t=>({t,n:MT[t].n(l),p:0}));
+const P10={pi:{r:.9,x:'cadência +10% extra'},rv:{r:.9,x:'cadência +10% extra'},fu:{s:.8,x:'precisão +20% extra'},sm:{s:.8,x:'precisão +20% extra'},ra:{s:.8,x:'precisão +20% extra'},sh:{s:.75,x:'chumbos mais agrupados (+25%)'},sn:{kx:2,x:'+2 balas por abate'},ls:{kx:2,x:'+2 balas por abate'},gl:{kx:2,x:'+2 balas por abate'},ab:{xr:1.25,x:'explosão 25% maior'},lf:{xr:1.25,x:'explosão 25% maior'},bm:{bs:1.4,x:'volta 40% mais rápido'},vz:{dt:1.5,x:'choque dura 50% mais'},ss:{x:'🌀 DASH LIVRE: clique em atacar sem inimigo na zona para avançar'}};
+const gen=(l,id)=>Object.keys(MT).sort(()=>Math.random()-.5).slice(0,5).map(t=>({t,n:id=='ss'?Math.max(1,Math.ceil(MT[t].n(l)/2)):MT[t].n(l),p:0}));
 const SKC=l=>8*(l+1)+2*l*l;
-const MD=id=>{if(!ST.ms||typeof ST.ms!='object')ST.ms={};let m=ST.ms[id];if(!m)m=ST.ms[id]={l:0,k:0,q:gen(0),v:2};else if(m.v!=2){m.v=2;if((m.l|0)<10)m.q=gen(m.l|0)}return m};
+const MD=id=>{if(!ST.ms||typeof ST.ms!='object')ST.ms={};let m=ST.ms[id];if(!m)m=ST.ms[id]={l:0,k:0,q:gen(0,id),v:2};else if(m.v!=2){m.v=2;if((m.l|0)<10)m.q=gen(m.l|0,id)}return m};
 const LV=id=>on()&&ST.ms&&ST.ms[id]?ST.ms[id].l|0:0;
 const isW=id=>!!id&&!!WP.find(x=>x.id==id);
 function up(id){const m=MD(id),w=WP.find(x=>x.id==id);m.l++;const r=RW[m.l];let t='🏅 '+w.n+' · Maestria '+m.l+'!';
  if(r.c){ST.c=(+ST.c||0)+r.c;t+=' +'+r.c+' 🪙'}if(r.g){ST.cr=(+ST.cr||0)+r.g;t+=' +'+r.g+' 💎'}
  if(r.sk){if(!ST.own)ST.own={};ST.own.ms=1;t+=' · Skin Maestre!'}if(r.tr)t+=' · Cor de tiro nova!';
- m.q=m.l>=10?[]:gen(m.l);sv();try{stat()}catch(e){}try{snd('win');msg(t)}catch(e){}}
+ m.q=m.l>=10?[]:gen(m.l,id);sv();try{stat()}catch(e){}try{snd('win');msg(t)}catch(e){}}
 function prog(id,t,v,set){const m=MD(id);if(m.l>=10)return;let ch=0;m.q.forEach(q=>{if(q.t!=t||q.p>=q.n)return;q.p=Math.min(q.n,set?Math.max(q.p,v):q.p+v);ch=1});if(ch){dirty=1;if(m.q.every(q=>q.p>=q.n))up(id)}}
 setInterval(()=>{if(dirty){dirty=0;sv()}},3000);
 function skp(id,ix){const m=MD(id),l=m.l|0,pd=ix.filter(i=>m.q[i]&&m.q[i].p<m.q[i].n);if(!pd.length)return;const cost=SKC(l)*pd.length,have=+ST.cr||0;if(have<cost){try{msg('Faltam '+(cost-have)+' 💎 para pular');snd('hurt')}catch(e){}return}ST.cr=have-cost;pd.forEach(i=>{m.q[i].p=m.q[i].n});try{snd('chest')}catch(e){}if(m.q.every(q=>q.p>=q.n))up(id);else{sv();try{stat()}catch(e){}}}
@@ -1942,8 +1967,8 @@ const upBanner=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://ww
 <g transform="rotate(-12 62 352)"><polygon points="62.0,308.0 69.6,318.9 81.1,312.4 83.2,325.4 96.4,324.6 92.6,337.2 104.9,342.2 96.0,352.0 104.9,361.8 92.6,366.8 96.4,379.4 83.2,378.6 81.1,391.6 69.6,385.1 62.0,396.0 54.4,385.1 42.9,391.6 40.8,378.6 27.6,379.4 31.4,366.8 19.1,361.8 28.0,352.0 19.1,342.2 31.4,337.2 27.6,324.6 40.8,325.4 42.9,312.4 54.4,318.9" fill="#ffd21f" stroke="#1a1030" stroke-width="4" stroke-linejoin="round"/>
 <text x="62" y="362" text-anchor="middle" font-size="28" textLength="64" lengthAdjust="spacingAndGlyphs" fill="#e8232f" stroke="#fff" stroke-width="4">NOVO!</text></g>
 </g></svg><div class="bc" id="upcd"></div></div>`;
-const UPD_DATE2=new Date(2027,0,5,0,0,0); /* Super Sword: terça 05/01/2027 às 00:00 */
-const upBanner2=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagarto Battle: Super Sword, terça 05/01"><defs>
+const UPD_DATE2=new Date(2027,0,5,0,0,0); /* Super Katana: terça 05/01/2027 às 00:00 */
+const upBanner2=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagarto Battle: Super Katana, terça 05/01"><defs>
 <linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12062e"/><stop offset=".55" stop-color="#4a1590"/><stop offset="1" stop-color="#c13fd6"/></linearGradient>
 <linearGradient id="sbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcff"/><stop offset=".5" stop-color="#b06bff"/><stop offset="1" stop-color="#6a22d8"/></linearGradient>
 <linearGradient id="stt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff35c"/><stop offset="1" stop-color="#ff9d1f"/></linearGradient>
@@ -1968,8 +1993,8 @@ const upBanner2=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://w
 <g transform="rotate(-2 34 90)">
 <text x="34" y="38" font-size="24" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#ffd21f" stroke="#1a1030" stroke-width="6">LAGARTO BATTLE</text>
 <text x="34" y="106" font-size="70" textLength="400" lengthAdjust="spacingAndGlyphs" fill="url(#stt)" stroke="#1a1030" stroke-width="11">SUPER</text>
-<text x="34" y="170" font-size="70" textLength="400" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#1a1030" stroke-width="11">SWORD</text>
-<text x="34" y="210" font-size="26" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#e9c9ff" stroke="#1a1030" stroke-width="7">A KATANA LENDÁRIA ROXA</text>
+<text x="34" y="170" font-size="70" textLength="400" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#1a1030" stroke-width="11">KATANA</text>
+<text x="34" y="210" font-size="26" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#e9c9ff" stroke="#1a1030" stroke-width="7">A ESPADA LENDÁRIA ROXA</text>
 </g>
 <g transform="rotate(-2 120 262)"><rect x="34" y="236" width="290" height="38" rx="9" fill="#2ecc71" stroke="#1a1030" stroke-width="5"/>
 <text x="179" y="265" text-anchor="middle" font-size="22" textLength="262" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">SÓ COM 💎 150 DIAMANTES</text></g>
@@ -2039,7 +2064,7 @@ setInterval(upTick,1000);
 /* >>> Para adicionar uma atualização nova: coloque um item NO COMEÇO desta lista <<< */
 const UPD=[
  ...(Date.now()>=NMD?[{d:'19/12/2026',t:'🏅 Maestrias de arma',l:['Nova aba 🏅 Maestrias na Loja e no Inventário: cada arma tem a sua maestria, do nível 1 ao 10','5 missões por nível, mais difíceis (algumas levam várias partidas). Dá para pular qualquer missão pagando 💎: quanto maior a maestria, mais caro','Prêmios: moedas, 💎, título, cor de tiro exclusiva e a skin dourada Maestre (no nível 10)','Melhorias na arma: mais precisão, cadência, munição e dano (pequenas), e um bônus exclusivo no nível 10']}]:[]),
- ...(Date.now()>=SWD?[{d:'05/01/2027',t:'🗡️ Super Sword',l:['Nova arma lendária: katana roxa com golpe a cada 0,5s e dano enorme','Só pode ser comprada com 💎 diamantes na 🏪 Loja, aba Armas','Munição infinita, corpo a corpo','Maestria 10: libera o 🌀 DASH. Clique em atacar longe de um inimigo para avançar até ele']}]:[]),
+ ...(Date.now()>=SWD?[{d:'05/01/2027',t:'🗡️ Super Katana',l:['Nova arma lendária: katana roxa com golpe a cada 0,5s e dano enorme','Só pode ser comprada com 💎 diamantes na 🏪 Loja, aba Armas','Munição infinita, corpo a corpo','Maestria 10: libera o 🌀 DASH livre. Clique em atacar sem ninguém na zona para avançar, com ou sem inimigo']}]:[]),
  ...(Date.now()>=NWD?[{d:'12/12/2026',t:'🆕 Novas armas de batalha',l:['🏹 Arco Explosivo: lança 3 flechas em leque que explodem ao acertar (1200 🪙)','🪃 Bumerangue: vai até longe e volta, podendo acertar duas vezes (800 🪙)','🚀 Lança-Foguete: explosão em área, só 4 de munição (1800 🪙)','Disponíveis na 🏪 Loja, aba Armas','🎟 Nova aba Códigos na Loja: resgate códigos promocionais para ganhar prêmios']}]:[]),
  {d:'08/12/2026',t:'🆕 Novo menu e aba de Atualizações',l:[
   'Botão ☰ no canto: Configurações, Eventos, Atualizações, Estatísticas, Minha conta e Como jogar',
@@ -2174,7 +2199,7 @@ document.addEventListener('fullscreenchange',()=>{if(pn.style.display=='flex'&&v
 <script>
 (()=>{
 const DS={
- ss:'Katana roxa lendária: um golpe a cada 0,5s com dano enorme e munição infinita. Só com 💎. Maestria 10 libera o DASH.',
+ ss:'Katana roxa lendária: um golpe a cada 0,5s com dano enorme em área, +20% de velocidade e munição infinita. Maestria com metas pela metade. Só com 💎. Maestria 10 libera o DASH livre.',
  pi:'Leve e precisa. Boa para começar a partida.',
  fu:'Equilibrada: boa cadência e dano médio.',
  sh:'Dispara vários chumbos de uma vez. Letal de perto.',
@@ -2211,7 +2236,7 @@ function spec(w){
  if(w.pj=='ar')tags.push('🏹 3 flechas juntinhas que explodem','Gasta 3 de munição por disparo');
  if(w.pj=='bm')tags.push('🪃 Vai e volta: pode acertar 2 vezes');
  if(w.pj=='rk')tags.push('🚀 Explosão em área');
- if(w.sw)tags.push('🗡️ Corpo a corpo ('+w.mel+' m) · munição infinita','🌀 Maestria 10: DASH até o inimigo longe');else if(w.mel)tags.push('⚡ Curta distância ('+w.mel+' m)','Choque continua causando dano por '+w.dt+'s');
+ if(w.sw)tags.push('🗡️ Corpo a corpo ('+w.mel+' m) · munição infinita','🌀 Maestria 10: DASH livre (qualquer direção)');else if(w.mel)tags.push('⚡ Curta distância ('+w.mel+' m)','Choque continua causando dano por '+w.dt+'s');
  if(!w.pj&&!w.mel&&!w.p)tags.push(w.sn==3?'🎯 Tiro único de longo alcance':'🔫 Tiro único');
  if(w.vx)tags.push('👑 Exclusiva VIP');else if(w.cr)tags.push('💎 Só com diamantes');else if(w.pr)tags.push('🏪 Vendida na Loja');
  let h='<div class="ivt"><div class="ic" style="--wc:'+hex(w.c)+'">'+w.i+'</div><div style="min-width:0"><h3>'+w.n+'</h3><p>'+(DS[w.id]||'')+'</p><div class="ivbd">'+(m&&m.on?'<span class="y">🏅 Maestria '+m.l+'/10 · '+m.t+'</span>':'')+'</div></div></div>';
