@@ -201,6 +201,7 @@ const sv=()=>{try{localStorage.setItem('lb',JSON.stringify(ST))}catch(e){}},has=
 const VIP=()=>(+ST.vip||0)>Date.now(),VEV=()=>!!ST.ve||(+ST.vip||0)>0,NS=()=>VIP()?5:4,VCOL=['#ffffff','#ffd84a','#ff5d5d','#4ac8ff','#5dff8a','#d36bff','#ff9a3c'];
 const VDC=.8,VDD=.7,vp=p=>VIP()?Math.round(p*VDC):p,vd=p=>VIP()?Math.round(p*VDD):p,vipIc=z=>'<svg width="'+z+'" height="'+z+'" viewBox="0 0 34 34" style="display:inline-block;vertical-align:middle"><circle cx="17" cy="17" r="15" fill="#1f6bff" stroke="#1a1030" stroke-width="2.4"/><circle cx="17" cy="15" r="11" fill="#4ac8ff" opacity=".55"/><path d="M8.5 23 7.5 12.5l5 4 4.5-6.5 4.5 6.5 5-4L25.5 23z" fill="#ffd84a" stroke="#1a1030" stroke-width="1.8" stroke-linejoin="round"/><rect x="8.5" y="23" width="17" height="3" rx="1" fill="#ffb800" stroke="#1a1030" stroke-width="1.8"/><circle cx="7.5" cy="12" r="1.6" fill="#fff" stroke="#1a1030" stroke-width="1.2"/><circle cx="17" cy="9.5" r="1.6" fill="#fff" stroke="#1a1030" stroke-width="1.2"/><circle cx="26.5" cy="12" r="1.6" fill="#fff" stroke="#1a1030" stroke-width="1.2"/></svg>';
 const rbS=new THREE.MeshLambertMaterial({color:0xff66cc}),rbG=new THREE.MeshLambertMaterial({color:0xff66cc});
+const NKG=new Date(2027,0,12,0,0,0).getTime(); /* Kage: terça 12/01/2027 00:00 — para testar antes, troque por 0 */
 const NS2=new Date(2027,0,1,0,0,0).getTime(); /* Temporada 2 · Lendas Ninjas: 01/01/2027 (códigos e atualização) */
 const NSY=new Date(2026,11,25,0,0,0).getTime(); /* Estilos: sexta 25/12 00:00 — para testar antes, troque por 0 */
 const NMD=new Date(2026,11,19,0,0,0).getTime(); /* Maestrias de arma: sábado 19/12 00:00 — para testar antes, troque por 0 */
@@ -796,12 +797,12 @@ const STY={g:{n:'Guardian',ic:'🛡',c:'#3da9ff',l:'#bfe3ff',b1:'#06182e',b2:'#0
 const SYD={g:'Levante o escudo e proteja tiros. Depois ele recarrega. Com o escudo levantado você não atira.',i:'Fique invisível e mais rápido por alguns segundos. Atirar cancela e os bots não te acertam.',t:'Teletransporte instantâneo para a frente, deixando um rastro de sombras. Cada teleporte recarrega em 10 segundos. Maestria 5 e 10 liberam +1 teleporte cada.'};
 const SYR={g:['Escudo básico','+1 tiro de escudo (16)','Recarga de 9 segundos','+1 tiro de escudo (17)','Brilho azul mais forte na tela','+1 tiro de escudo (18)','Recarga de 8 segundos','+1 tiro de escudo (19)','Escudo dourado na tela','+1 tiro de escudo (20)'],i:['Invis básico','+0,5 s de invisibilidade','Recarga de 22 segundos','+0,5 s de invisibilidade','Velocidade de +17%','Recarga de 20 segundos','Velocidade de +20%','Recarga de 18 segundos','+0,5 s de invisibilidade','+1 s e brilho dourado'],t:['Teleporte básico (1 carga)','Mais fumaça de sombra','Rastro de sombras mais longo','Brilho roxo mais forte na tela','+1 teleporte (2 cargas)','Mais fumaça de sombra','Rastro de sombras mais longo','Brilho roxo mais forte na tela','Sombras maiores','+1 teleporte (3 cargas)']};
 const SYC={g:[['x','Bloqueie {n} tiros com o escudo',L=>40*L],['m','Jogue {n} partidas com o Guardian',L=>2+L],['w','Vença {n} partidas com o Guardian',L=>1+(L>>1)],['u','Levante o escudo {n} vezes',L=>10*L]],i:[['x','Passe {n} segundos invisível',L=>20*L],['m','Jogue {n} partidas com o Invis',L=>2+L],['w','Vença {n} partidas com o Invis',L=>1+(L>>1)],['u','Fique invisível {n} vezes',L=>5+3*L]],t:[['x','Teletransporte {n} vezes',L=>3+2*L],['m','Jogue {n} partidas com o Kage',L=>2+L],['w','Vença {n} partidas com o Kage',L=>1+(L>>1)],['u','Percorra {n} metros teleportando',L=>60*L]]};
-const syOn=()=>Date.now()>=NSY,syEq=()=>syOn()?SY().eq:'';
+const syOn=()=>Date.now()>=NSY,syKg=()=>Date.now()>=NKG,syEq=()=>syOn()?(SY().eq=='t'&&!syKg()?'':SY().eq):'';
 let SYK='g';
 function SY(){const s=ST.sty=ST.sty||{};s.fr=s.fr||0;s.eq=s.eq||'';s.own=s.own||{};s.lv=s.lv||{g:1,i:1,t:1};s.pg=s.pg||{g:{},i:{},t:{}};return s}
 function syLv(k){return Math.min(10,SY().lv[k]||1)}
 function syT(k,j){return SYC[k][j][2](syLv(k))}
-function syAdd(k,t,n){if(!syOn())return;const s=SY();if(!k||!s.own[k]||syLv(k)>=10)return;const p=s.pg[k]=s.pg[k]||{};p[t]=(p[t]||0)+n;if(SYC[k].every((c,j)=>(p[c[0]]||0)>=syT(k,j))){s.lv[k]=syLv(k)+1;s.pg[k]={};s.up=[k,s.lv[k]]}}
+function syAdd(k,t,n){if(!syOn()||(k=='t'&&!syKg()))return;const s=SY();if(!k||!s.own[k]||syLv(k)>=10)return;const p=s.pg[k]=s.pg[k]||{};p[t]=(p[t]||0)+n;if(SYC[k].every((c,j)=>(p[c[0]]||0)>=syT(k,j))){s.lv[k]=syLv(k)+1;s.pg[k]={};s.up=[k,s.lv[k]]}}
 function SYP(){return VIP()?70:100}
 function SYF(){return VIP()?18:25}
 function gMax(){return 15+(syLv('g')>>1)}
@@ -857,9 +858,9 @@ if(k=='g')return '<div style="left:50%;top:50%;width:110px;height:110px;margin:-
 const q='<circle cx="32" cy="20" r="11" FILL stroke="#COL" stroke-width="3" stroke-dasharray="6 5"/><path d="M12 58C12 42 20 34 32 34C44 34 52 42 52 58" FILL stroke="#COL" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>';
 if(k=='t'){const sv=(c,f,o)=>q.replace(/FILL/g,f).replace(/COL/g,c);return '<div style="left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#7a2fe066;filter:blur(16px);animation:syP 2.6s infinite"></div><svg style="left:50%;top:50%;margin:-58px 0 0 -92px;opacity:.35;animation:syT 2s ease-in-out infinite" width="92" height="116" viewBox="0 0 64 64">'+sv('b04dff','fill="#b04dff" fill-opacity=".2"')+'</svg><svg style="left:50%;top:50%;margin:-58px 0 0 0;opacity:.35;animation:syT 2s ease-in-out .6s infinite" width="92" height="116" viewBox="0 0 64 64">'+sv('b04dff','fill="#b04dff" fill-opacity=".2"')+'</svg><svg style="left:50%;top:50%;margin:-58px 0 0 -46px" width="92" height="116" viewBox="0 0 64 64">'+sv('e0b8ff','fill="#0a0418"')+'</svg>'+sp([[26,86,0],[50,92,.9],[74,84,1.6]],1,'#e0b8ff')}
 return '<div style="left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:#b6ff3b44;filter:blur(16px);animation:syP 3s infinite"></div><svg style="left:50%;top:50%;margin:-58px 0 0 -46px;animation:syT 3s ease-in-out infinite" width="92" height="116" viewBox="0 0 64 64">'+q.replace(/FILL/g,'fill="none"').replace(/COL/g,'b6ff3b')+'</svg><svg style="left:50%;top:50%;margin:-58px 0 0 -46px;animation:syF 3s linear infinite" width="92" height="116" viewBox="0 0 64 64">'+q.replace(/FILL/g,'fill="#b6ff3b" fill-opacity=".25"').replace(/COL/g,'e6ffb0')+'</svg>'+sp([[28,86,0],[52,92,1],[74,84,1.6]],1,'#e6ffb0')}
-function styTab(){const g=$('gr'),s=SY(),k=SYK,t=STY[k],shop=uM=='s',own=s.own[k],L=syLv(k),f=x=>String(x).replace('.',',');g.textContent='';g.className='';if(s.up){un('🎉 '+STY[s.up[0]].n+' subiu para o nível '+s.up[1]+'!');s.up=0;sv()}
+function styTab(){if(SYK=='t'&&!syKg())SYK='g';const g=$('gr'),s=SY(),k=SYK,t=STY[k],shop=uM=='s',own=s.own[k],L=syLv(k),f=x=>String(x).replace('.',',');g.textContent='';g.className='';if(s.up){un('🎉 '+STY[s.up[0]].n+' subiu para o nível '+s.up[1]+'!');s.up=0;sv()}
 const p=mk('div','syP','');p.style.cssText='--a:'+t.c+';background:linear-gradient(135deg,'+t.b1+','+t.b2+')';
-const l=mk('div','syL','');for(const q in STY)l.append(mk('button',q==k?'on':'','<span style="font-size:24px">'+STY[q].ic+'</span><br>'+STY[q].n,()=>{SYK=q;snd('click');styTab()}));
+const l=mk('div','syL','');for(const q in STY)if(q!='t'||syKg())l.append(mk('button',q==k?'on':'','<span style="font-size:24px">'+STY[q].ic+'</span><br>'+STY[q].n,()=>{SYK=q;snd('click');styTab()}));
 const e=mk('div','syE',syArt(k));e.style.background='radial-gradient(circle at 50% 55%,'+t.c+' 0%,transparent 62%),#00000033';
 const st=k=='g'?[['Proteção',gMax()+' tiros'],['Recarga',gRc()+' s']]:k=='t'?[['Teleportes',tMax()],['Recarga','10 s']]:[['Duração',f(ivDur())+' s'],['Recarga',ivCd()+' s']];
 const i=mk('div','syI','<div><div style="display:flex;justify-content:space-between;align-items:center"><span style="background:'+t.c+';color:#06130e;border-radius:99px;padding:1px 10px;font:400 11px var(--f);letter-spacing:1px">'+t.t+'</span><b style="font:400 13px var(--f)">🧩 '+s.fr+'</b></div><div style="font:400 28px var(--f);color:'+t.l+'">'+t.n.toUpperCase()+'</div><div style="font-size:12px;line-height:1.35">'+SYD[k]+'</div></div><div style="font-size:13px">'+st.map(x=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid #ffffff33;padding:2px 0"><span style="color:#bcd3e6">'+x[0]+'</span><b style="color:'+t.l+'">'+x[1]+'</b></div>').join('')+(own?'<div style="margin-top:4px;color:'+t.l+'">Nível '+L+(L<10?' / 10':' (máximo)')+'</div>':'')+'</div>');
@@ -1927,6 +1928,7 @@ const CD={
  /* Update 6 · 19/12 Maestrias */ UPDATE6:{c:500,t:()=>NMD},MAESTRIA10:{g:50,t:()=>NMD},LAGARTOMESTRE:{g:20,t:()=>NMD},
  /* Update 7 · 25/12 Estilos */ UPDATE7:{c:500,t:()=>NSY},NOVOSESTILOS:{g:50,t:()=>NSY},LAGARTOGUARDIAN:{g:20,t:()=>NSY},
  /* Update 8 · 05/01 Super Katana */ UPDATE8:{c:500,t:()=>SWD},SUPERKATANA:{g:50,t:()=>SWD},LAGARTONINJA:{g:20,t:()=>SWD},
+ /* Kage · 12/01 */ UPDATEKAGE:{c:500,t:()=>NKG},NOVOKAGE:{g:50,t:()=>NKG},LAGARTOSOMBRA:{g:20,t:()=>NKG},
  /* Temporada 2 · 01/01 Lendas Ninjas */ LENDASNINJAS:{c:500,t:()=>NS2},NINJAPASS:{g:50,t:()=>NS2},LAGARTOSHURIKEN:{g:20,t:()=>NS2},
  /* Natal Lagarto */ FELIZNATAL:{c:500},LAGARTONOEL:{g:50},PRESENTELAGARTO:{g:20}
 }; /* para criar um código novo, adicione aqui: NOME:{c:moedas,g:diamantes,t:()=>data de liberação (opcional)} */ /* para criar um código novo, adicione aqui: NOME:{c:moedas,g:diamantes} */
@@ -2167,8 +2169,47 @@ function upTick2(){const el=document.getElementById('upcd2');if(!el)return;let t
  if(t<=0){el.innerHTML='<div style="font-size:15px;padding:6px 10px">🎉 Já disponível! Recarregue o jogo</div>';return}
  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3);
  const b=(n,l)=>'<div>'+String(n).padStart(2,'0')+'<small>'+l+'</small></div>';el.innerHTML=b(d,'DIAS')+b(h,'HORAS')+b(m,'MIN')+b(sc,'SEG')}
+const UPD_DATE4=NKG; /* Kage: terça 12/01/2027 às 00:00 */
+const upBanner4=()=>`<div class="upb"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagarto Battle: novo estilo Kage, terça 12/01"><defs>
+<linearGradient id="kgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06020f"/><stop offset=".55" stop-color="#1d0a42"/><stop offset="1" stop-color="#5a1fb0"/></linearGradient>
+<linearGradient id="kgtt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9a8ff"/></linearGradient>
+<radialGradient id="kgmo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3dcff"/><stop offset=".55" stop-color="#b06bff" stop-opacity=".85"/><stop offset="1" stop-color="#7a2fe0" stop-opacity="0"/></radialGradient>
+<radialGradient id="kgsm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0a0418" stop-opacity=".95"/><stop offset=".6" stop-color="#2a0f55" stop-opacity=".7"/><stop offset="1" stop-color="#7a2fe0" stop-opacity="0"/></radialGradient>
+<g id="kgn"><rect x="-28" y="-10" width="22" height="64" rx="8" fill="#0a0418"/><rect x="6" y="-10" width="22" height="64" rx="8" fill="#0a0418"/><path d="M-36 -52 L-64 -22 L-52 -10 L-28 -38Z" fill="#0a0418"/><path d="M-30 -62 Q0 -76 30 -62 L36 -8 L-36 -8Z" fill="#0a0418"/><rect x="-18" y="-34" width="36" height="8" fill="#e8232f"/><circle cx="0" cy="-92" r="24" fill="#0a0418"/><rect x="-24" y="-103" width="48" height="9" fill="#e8232f"/><rect x="-15" y="-93" width="30" height="7" rx="3" fill="#e0b8ff"/></g>
+</defs>
+<rect width="800" height="400" fill="url(#kgsky)"/>
+<circle cx="560" cy="120" r="150" fill="url(#kgmo)" opacity=".6"/>
+<circle cx="560" cy="120" r="70" fill="#f3dcff" opacity=".85"/>
+<path d="M0 330 L60 280 L130 320 L210 265 L290 318 L380 275 L470 322 L560 280 L650 325 L730 285 L800 320 L800 400 L0 400Z" fill="#150733"/>
+<path d="M0 360 L90 325 L180 355 L280 320 L380 358 L490 328 L590 360 L690 330 L800 355 L800 400 L0 400Z" fill="#0a0418"/>
+<path d="M60 191 L62.5 197.5 L69 200 L62.5 202.5 L60 209 L57.5 202.5 L51 200 L57.5 197.5Z" fill="#fff" opacity=".85"/><path d="M380 33 L382 38 L387 40 L382 42 L380 47 L378 42 L373 40 L378 38Z" fill="#fff" opacity=".85"/><path d="M730 200 L732.5 206.5 L739 209 L732.5 211.5 L730 218 L727.5 211.5 L721 209 L727.5 206.5Z" fill="#fff" opacity=".85"/><path d="M250 254 L251.7 258.3 L256 260 L251.7 261.7 L250 266 L248.3 261.7 L244 260 L248.3 258.3Z" fill="#fff" opacity=".85"/>
+<g stroke="#b04dff" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M360 200 L560 200"/><path d="M380 236 L580 236"/><path d="M350 270 L540 270"/></g>
+<circle cx="380" cy="250" r="60" fill="url(#kgsm)"/><circle cx="470" cy="270" r="70" fill="url(#kgsm)"/><circle cx="560" cy="255" r="60" fill="url(#kgsm)"/>
+<use href="#kgn" transform="translate(410 262) scale(1.35)" stroke="#b04dff" stroke-width="3" opacity=".18"/>
+<use href="#kgn" transform="translate(490 262) scale(1.35)" stroke="#b04dff" stroke-width="3" opacity=".32"/>
+<use href="#kgn" transform="translate(570 262) scale(1.35)" stroke="#b04dff" stroke-width="3" opacity=".55"/>
+<use href="#kgn" transform="translate(650 262) scale(1.35)" stroke="#e0b8ff" stroke-width="3.5"/>
+<g font-family="Impact,Haettenschweiler,Arial Black,sans-serif" stroke-linejoin="round" paint-order="stroke">
+<g transform="rotate(-2 34 90)">
+<text x="34" y="38" font-size="24" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#ffd21f" stroke="#1a1030" stroke-width="6">LAGARTO BATTLE</text>
+<text x="34" y="140" font-size="112" textLength="330" lengthAdjust="spacingAndGlyphs" fill="url(#kgtt)" stroke="#1a1030" stroke-width="12">KAGE</text>
+<text x="34" y="190" font-size="26" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#e0b8ff" stroke="#1a1030" stroke-width="7">O ESTILO DO TELETRANSPORTE</text>
+</g>
+<g transform="rotate(-2 120 262)"><rect x="34" y="226" width="290" height="38" rx="9" fill="#2ecc71" stroke="#1a1030" stroke-width="5"/>
+<text x="179" y="255" text-anchor="middle" font-size="22" textLength="262" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">TELEPORTE INSTANTÂNEO 🌑</text></g>
+<g transform="rotate(-2 120 306)"><rect x="34" y="276" width="290" height="34" rx="9" fill="#1a1030" stroke="#b04dff" stroke-width="4"/>
+<text x="179" y="301" text-anchor="middle" font-size="19" textLength="262" lengthAdjust="spacingAndGlyphs" fill="#e0b8ff" stroke="none">MAESTRIA 5 E 10 = +1 TELEPORTE</text></g>
+<g transform="rotate(-2 610 372)"><rect x="436" y="352" width="350" height="38" rx="9" fill="#e8232f" stroke="#1a1030" stroke-width="5"/>
+<text x="611" y="381" text-anchor="middle" font-size="24" textLength="318" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none">TERÇA 12/01 • ATUALIZAÇÃO</text></g>
+<g transform="rotate(12 738 70)"><polygon points="738,26 748,52 776,46 760,70 780,92 752,92 738,116 724,92 696,92 716,70 700,46 728,52" fill="#ffd21f" stroke="#1a1030" stroke-width="4" stroke-linejoin="round"/>
+<text x="738" y="78" text-anchor="middle" font-size="22" textLength="56" lengthAdjust="spacingAndGlyphs" fill="#e8232f" stroke="#fff" stroke-width="4">NOVO!</text></g>
+</g></svg><div class="bc" id="upcd4"></div></div>`;
+function upTick4(){const el=document.getElementById('upcd4');if(!el)return;let t=UPD_DATE4-Date.now();
+ if(t<=0){el.innerHTML='<div style="font-size:15px;padding:6px 10px">🎉 Já disponível! Recarregue o jogo</div>';return}
+ const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3);
+ const b=(n,l)=>'<div>'+String(n).padStart(2,'0')+'<small>'+l+'</small></div>';el.innerHTML=b(d,'DIAS')+b(h,'HORAS')+b(m,'MIN')+b(sc,'SEG')}
 function upTick(){
- upTick2();upTick3();const el=document.getElementById('upcd');if(!el)return;
+ upTick2();upTick3();upTick4();const el=document.getElementById('upcd');if(!el)return;
  let t=UPD_DATE-Date.now();
  if(t<=0){el.innerHTML='<div style="font-size:15px;padding:6px 10px">🎉 Já disponível! Recarregue o jogo</div>';return}
  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3);
@@ -2179,8 +2220,9 @@ setInterval(upTick,1000);
 
 /* >>> Para adicionar uma atualização nova: coloque um item NO COMEÇO desta lista <<< */
 const UPD=[
+ ...(Date.now()>=NKG?[{d:'12/01/2027',t:'🌑 Novo estilo: Kage',l:['Novo estilo na aba ✨ Estilos: Kage, o estilo do teletransporte','Teletransporta instantaneamente para a frente, deixando um rastro de sombras','Cada teleporte recarrega em 10 segundos','Maestria 5 e Maestria 10 liberam +1 teleporte cada, até 3 teleportes','🎟 Códigos: Update_Kage (500 🪙) · Novo_Kage (50 💎) · Lagarto_Sombra (20 💎)']}]:[]),
  ...(Date.now()>=NS2?[{d:'01/01/2027',t:'🥷 Temporada 2 · Lendas Ninjas',l:['Nova temporada do 🎟 Passe de batalha: Lendas Ninjas','Skin ninja completa liberada aos poucos no ⭐ Premium: bandana, máscara, camisa, calça, katana nas costas e o Capuz Lendário','As peças ficam suas para sempre, mesmo depois que a temporada acabar','🎟 Códigos: Lendas_Ninjas (500 🪙) · Ninja_Pass (50 💎) · Lagarto_Shuriken (20 💎)']}]:[]),
- ...(syOn()?[{d:'25/12/2026',t:'✨ Estilos',l:['Nova aba ✨ Estilos no 🎒 Inventário e na 🏪 Loja: habilidades que você equipa e usa durante a partida no botão 🔁','🛡 Guardian: levanta um escudo que bloqueia tiros e depois recarrega','👻 Invis: fica invisível e mais rápido por alguns segundos, depois recarrega','🌑 Kage: teletransporta instantaneamente com um rastro de sombras e recarrega em 10 segundos. Maestria 5 e 10 liberam +1 teleporte cada (até 3)','🧩 Fragmentos de estilo: ganhe jogando partidas, fazendo missões e no 🎟 Passe. 50 🧩 desbloqueiam um estilo','Cada estilo tem Maestria do nível 1 ao 10, com desafios e melhorias. Dá para pular desafios (um ou todos) pagando 💎','🎟 Códigos: Update_7 (500 🪙) · Novos_Estilos (50 💎) · Lagarto_Guardian (20 💎)']}]:[]),
+ ...(syOn()?[{d:'25/12/2026',t:'✨ Estilos',l:['Nova aba ✨ Estilos no 🎒 Inventário e na 🏪 Loja: habilidades que você equipa e usa durante a partida no botão 🔁','🛡 Guardian: levanta um escudo que bloqueia tiros e depois recarrega','👻 Invis: fica invisível e mais rápido por alguns segundos, depois recarrega','🧩 Fragmentos de estilo: ganhe jogando partidas, fazendo missões e no 🎟 Passe. 50 🧩 desbloqueiam um estilo','Cada estilo tem Maestria do nível 1 ao 10, com desafios e melhorias. Dá para pular desafios (um ou todos) pagando 💎','🎟 Códigos: Update_7 (500 🪙) · Novos_Estilos (50 💎) · Lagarto_Guardian (20 💎)']}]:[]),
  ...(Date.now()>=NMD?[{d:'19/12/2026',t:'🏅 Maestrias de arma',l:['Nova aba 🏅 Maestrias na Loja e no Inventário: cada arma tem a sua maestria, do nível 1 ao 10','5 missões por nível, mais difíceis (algumas levam várias partidas). Dá para pular qualquer missão pagando 💎: quanto maior a maestria, mais caro','Prêmios: moedas, 💎, título, cor de tiro exclusiva e a skin dourada Maestre (no nível 10)','Melhorias na arma: mais precisão, cadência, munição e dano (pequenas), e um bônus exclusivo no nível 10','🎟 Códigos: Update_6 (500 🪙) · Maestria_10 (50 💎) · Lagarto_Mestre (20 💎)']}]:[]),
  ...(Date.now()>=SWD?[{d:'05/01/2027',t:'🗡️ Super Katana',l:['Nova arma lendária: katana roxa com golpe a cada 0,5s e dano enorme','Só pode ser comprada com 💎 diamantes na 🏪 Loja, aba Armas','Munição infinita, corpo a corpo','Maestria 10: libera o 🌀 DASH livre. Clique em atacar sem ninguém na zona para avançar, com ou sem inimigo','🎟 Códigos: Update_8 (500 🪙) · Super_Katana (50 💎) · Lagarto_Ninja (20 💎)']}]:[]),
  ...(Date.now()>=NWD?[{d:'12/12/2026',t:'🆕 Novas armas de batalha',l:['🏹 Arco Explosivo: lança 3 flechas em leque que explodem ao acertar (1200 🪙)','🪃 Bumerangue: vai até longe e volta, podendo acertar duas vezes (800 🪙)','🚀 Lança-Foguete: explosão em área, só 4 de munição (1800 🪙)','Disponíveis na 🏪 Loja, aba Armas','🎟 Nova aba Códigos na Loja: resgate códigos promocionais para ganhar prêmios','🎟 Códigos: Update_5 (500 🪙) · New_weapons (50 💎) · Lagarto_Boom (20 💎)']}]:[]),
@@ -2205,7 +2247,7 @@ function draw(){
  }else if(view=='s'){
   h='<h2>⚙ CONFIGURAÇÕES</h2>'+mc('snd',mute?'🔇':'🔊','Som: '+(mute?'desligado':'ligado'),'Toque para '+(mute?'ligar':'desligar'))+mc('fs','⛶','Tela cheia: '+(fsOn()?'ligada':'desligada'),'Toque para '+(fsOn()?'sair':'entrar'))+mc('rl','🔄','Recarregar o jogo','Use para pegar uma atualização nova');
  }else if(view=='u'){
-  h='<h2>📰 ATUALIZAÇÕES</h2>'+upBanner()+(Date.now()>=UPD_DATE?upBanner3():'')+(Date.now()>=UPD_DATE3?upBanner2():'')+UPD.map(u=>'<div class="upc"><b>'+u.t+'</b><small>'+u.d+'</small><ul>'+u.l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+  h='<h2>📰 ATUALIZAÇÕES</h2>'+upBanner()+(Date.now()>=UPD_DATE?upBanner3():'')+(Date.now()>=UPD_DATE3?upBanner2():'')+(Date.now()>=NSY?upBanner4():'')+UPD.map(u=>'<div class="upc"><b>'+u.t+'</b><small>'+u.d+'</small><ul>'+u.l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
  }else if(view=='t'){
   let r=['🟤','Bronze','',0],p=0,k=0,w=0,b=0;
   try{r=RK[rk()];p=ST.rp||0;k=ST.k||0;w=ST.w||0;b=bpLv()}catch(e){}
